@@ -74,6 +74,46 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 .door.ghost .mark{display:block}
 @media (prefers-reduced-motion:reduce){.bub{display:none}.door{transition:none}}
 @media (max-width:480px){.ico{width:64px;height:64px}}
+
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px 8px 14px;font-size:14.5px;font-weight:600}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px}
+.steps li+li b{background:#d9981a}
+.sec{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:22px;font-weight:800}
+.sec small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:2px}
+.sec .n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-size:19px}
+.sec.g .n{background:#d9981a}
+.sec.l{margin-top:8px;margin-bottom:26px}
+.gamewrap{margin:0 0 54px}
+.big{--c:#d9981a;display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:18px;padding:26px 24px 0;border-radius:26px;text-decoration:none;color:inherit;background:linear-gradient(135deg,color-mix(in srgb,#f6c453 34%,var(--surface)),color-mix(in srgb,var(--warm) 14%,var(--surface)));border:1.5px solid color-mix(in srgb,#d9981a 55%,var(--line));box-shadow:0 22px 40px -26px #d9981a;transition:transform .35s;overflow:hidden}
+.big:hover,.big:focus-visible{transform:translateY(-4px)}
+.big:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.bigdoor{position:relative;width:260px;height:210px;flex:none;border:7px solid color-mix(in srgb,#d9981a 60%,var(--line));border-bottom:0;border-radius:18px 18px 0 0;background:radial-gradient(circle at 50% 70%,#ffe08a,#e8805a 95%);perspective:800px;overflow:hidden}
+.bigdoor .lf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(100deg,#fff6d8,#f3c867);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.bigdoor .lf.a{right:0;transform-origin:right center;border-radius:0 12px 0 0}
+.bigdoor .lf.b{left:0;transform-origin:left center;border-radius:12px 0 0 0}
+.bigdoor .lf::before{content:"";position:absolute;left:18%;right:18%;top:20px;height:70px;border-radius:30px 30px 6px 6px;background:rgba(217,152,26,.25);border:3px solid rgba(217,152,26,.45)}
+.bigdoor .lf::after{content:"";position:absolute;top:56%;width:8px;height:38px;border-radius:4px;background:linear-gradient(90deg,#7d8894,#e6ecf1,#7d8894)}
+.bigdoor .lf.a::after{left:10px}.bigdoor .lf.b::after{right:10px}
+.big:hover .lf.a,.big:focus-visible .lf.a{transform:rotateY(-58deg)}
+.big:hover .lf.b,.big:focus-visible .lf.b{transform:rotateY(58deg)}
+.bigdoor svg{position:absolute;left:50%;top:50%;width:100px;height:100px;transform:translate(-50%,-50%);color:#fff;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.bigtxt{flex:1 1 260px;min-width:0;padding-bottom:26px}
+.bigtxt .nm{direction:ltr;text-align:right;font-weight:800;font-size:clamp(34px,6vw,50px);line-height:1.1;letter-spacing:-1px;color:var(--fg)}
+.bigtxt .fa{font-size:19px;font-weight:800;color:#a8710b;margin:4px 0 8px}
+.bigtxt p{margin:0;line-height:1.9;color:var(--muted);font-size:15.5px}
+.prog{display:inline-block;margin-top:12px;background:var(--surface);border:1.5px solid color-mix(in srgb,#d9981a 50%,var(--line));border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:600}
+.cta{display:inline-block;margin-top:12px;margin-inline-start:8px;font-weight:800;color:#8f5d06}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,25,45,.55)}
+.modal.on{display:flex}
+.card{background:var(--surface);color:var(--fg);max-width:400px;width:100%;border-radius:24px;padding:24px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card h2{margin:0 0 8px;font-size:22px}
+.card p{margin:0 0 18px;line-height:1.9;color:var(--muted)}
+.card .row{display:flex;flex-direction:column;gap:10px}
+.card button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;padding:13px;cursor:pointer;background:var(--teal);color:#fff}
+.card button.alt{background:transparent;color:var(--muted);font-weight:600}
+@media (max-width:480px){.bigdoor{width:220px;height:176px}.big{padding-top:20px}.bigtxt .nm{text-align:center}.bigtxt{text-align:center}}
+@media (prefers-reduced-motion:reduce){.big,.bigdoor .lf{transition:none}}
 </style>
 </head>
 <body>
@@ -82,7 +122,8 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 <div>
 <div class="eyebrow"><i></i>دستگاه‌ها و تجهیزات</div>
 <h1>آزمایشگاه من</h1>
-<p class="lede">در هر اتاق یک دستگاه است. وارد شو، کار دستگاه را ببین و خودت با آن آزمایش کن.</p>
+<p class="lede">اول در هر اتاق وارد شو و کار دستگاه را یاد بگیر. بعد به اتاق تمرین برو و همان دستگاه را تمرین کن.</p>
+<ol class="steps"><li><b>۱</b>یاد بگیر: وارد در دستگاه شو</li><li><b>۲</b>تمرین کن: برو Game Lab</li></ol>
 </div>
 <div class="search">
 <div class="field"><input id="q" type="search" placeholder="نام دستگاه را جست‌وجو کن" aria-label="جست‌وجوی دستگاه" autocomplete="off">
@@ -90,24 +131,50 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 <div class="count" id="count" aria-live="polite"></div>
 </div>
 </header>
+<section id="gameSec" class="gamewrap"></section>
+<div id="learnHead" class="sec l"><div>اول یاد بگیر<small>یکی از درهای دستگاه‌ها را باز کن و درس و آزمایش آن را ببین.</small></div></div>
 <main id="hall"></main>
 <p class="foot">دستگاه‌ها به ترتیب حروف الفبای فارسی چیده شده‌اند و به‌مرور درهای جدید اضافه می‌شود.</p>
 </div>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><h2 id="mt">اول یک دستگاه را یاد بگیر</h2><p>اتاق تمرین برای تمرین چیزهایی است که در درهای دستگاه‌ها یاد می‌گیری. بهتر است اول وارد یکی از آن درها شوی.</p><div class="row"><button id="mLearn" type="button">باشه، می‌روم یاد بگیرم</button><button id="mGo" type="button" class="alt">با این حال وارد شو</button></div></div></div>
 <script src="devices.js"></script>
 <script>
 (function(){
 'use strict';
 var hall=document.getElementById('hall'),q=document.getElementById('q'),count=document.getElementById('count');
 var nf=new Intl.NumberFormat('fa-IR');
+var KEY='labdoor-learned';
+function learned(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function markLearned(id){try{var l=learned();if(l.indexOf(id)<0){l.push(id);localStorage.setItem(KEY,JSON.stringify(l))}}catch(e){}}
 function norm(s){return String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u064b-\u065f]/g,' ').replace(/\s+/g,' ').toLowerCase().trim()}
 var list=(window.DEVICES||[]).slice().sort(function(a,b){return a.fa.localeCompare(b.fa,'fa')});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function door(d){
- var a=el('a','door');a.href=d.path;if(d.color)a.style.setProperty('--c',d.color);a.setAttribute('aria-label','ورود به '+d.fa);
+ var a=el('a','door');a.href=d.path;a.addEventListener('click',function(){markLearned(d.id)});if(d.color)a.style.setProperty('--c',d.color);a.setAttribute('aria-label','ورود به '+d.fa);
  var p=el('div','plate');p.appendChild(el('b',null,d.fa));p.appendChild(el('span',null,d.en));a.appendChild(p);
  var f=el('div','frame');var rm=el('div','room');f.appendChild(rm);var ic=document.createElementNS('http://www.w3.org/2000/svg','svg');ic.setAttribute('viewBox','0 0 64 64');ic.setAttribute('class','ico');ic.setAttribute('fill','none');ic.setAttribute('stroke','currentColor');ic.setAttribute('stroke-width','2.6');ic.setAttribute('stroke-linecap','round');ic.setAttribute('stroke-linejoin','round');ic.innerHTML=d.icon||'<circle cx="32" cy="32" r="14"/>';f.appendChild(ic);f.appendChild(el('div','leaf'));a.appendChild(f);
  a.appendChild(el('div','floor'));return a;
 }
+var GAME_SVG='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="22" width="48" height="26" rx="13"/><path d="M20 30v10M15 35h10"/><circle cx="42" cy="32" r="2.6"/><circle cx="48" cy="38" r="2.6"/></svg>';
+var gameSec=document.getElementById('gameSec'),modal=document.getElementById('modal');
+function drawGame(){
+ gameSec.textContent='';if(q.value.trim()){gameSec.hidden=true;document.getElementById('learnHead').hidden=true;return}
+ gameSec.hidden=false;document.getElementById('learnHead').hidden=false;
+ var hd=el('div','sec g');var hx=el('div');hx.appendChild(document.createTextNode('بعد تمرین کن'));hx.appendChild(el('small',null,'وقتی دستگاهی را یاد گرفتی، اینجا در یک بازی کوتاه امتحانش کن.'));hd.appendChild(hx);gameSec.appendChild(hd);
+ var a=el('a','big');a.href='game.html';a.setAttribute('aria-label','ورود به Game Lab، اتاق تمرین');
+ var dr=el('div','bigdoor');dr.innerHTML=GAME_SVG+'<div class="lf a"></div><div class="lf b"></div>';a.appendChild(dr);
+ var t=el('div','bigtxt');t.appendChild(el('div','nm','Game Lab'));t.appendChild(el('div','fa','اتاق تمرین'));
+ t.appendChild(el('p',null,'اینجا درس نیست، بازی است. لوله‌ها را در سانتریفیوژ بچین و بیوراکتور را زنده نگه دار. بهتر است اول در دستگاه‌ها را ببینی.'));
+ var n=learned().length;t.appendChild(el('span','prog',n?nf.format(Math.min(n,list.length))+' از '+nf.format(list.length)+' دستگاه را دیده‌ای':'هنوز دری باز نکرده‌ای'));
+ t.appendChild(el('span','cta','ورود به اتاق تمرین ←'));a.appendChild(t);
+ a.addEventListener('click',function(e){if(learned().length)return;e.preventDefault();modal.classList.add('on');document.getElementById('mLearn').focus()});
+ gameSec.appendChild(a);
+}
+document.getElementById('mLearn').addEventListener('click',function(){modal.classList.remove('on');document.getElementById('learnHead').scrollIntoView({behavior:'smooth'})});
+document.getElementById('mGo').addEventListener('click',function(){location.href='game.html'});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('on')});
+window.addEventListener('pageshow',drawGame);
 function ghost(){
  var a=el('div','door ghost');a.setAttribute('aria-hidden','true');
  var p=el('div','plate');p.appendChild(el('b',null,'به‌زودی'));p.appendChild(el('span',null,'Coming soon'));a.appendChild(p);
@@ -126,6 +193,7 @@ function render(){
   var g=el('div','hall');groups[L].forEach(function(d){g.appendChild(door(d))});hall.appendChild(g);
  });}
  if(!n&&shown.length){var tail=el('div','hall');if(list.length<8){hall.firstChild.appendChild(ghost())}else{tail.style.marginTop='40px';tail.appendChild(ghost());hall.appendChild(tail)}}
+ drawGame();
  count.textContent=n?nf.format(shown.length)+' نتیجه':nf.format(list.length)+' دستگاه در آزمایشگاه';
 }
 q.addEventListener('input',render);render();
