@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمایشگاه من</title>
+<meta name="description" content="آزمایشگاه مجازی دستگاه‌های بیوتکنولوژی و داروسازی؛ وارد هر در شو و کار دستگاه را ببین.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f3f7fa;--bg2:#e2ebf2;--bg3:#d3e1eb;--fg:#0f2a4a;--muted:#46607a;--teal:#0e7c86;--ink:#0b6870;--warm:#e8805a;--surface:#fff;--line:#b5c6d6;--wall:#eaf1f6;--door1:#fdfefe;--door2:#cfdce6;--glow:rgba(255,255,255,.9);--shadow:rgba(15,42,74,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0d1b2a;--bg2:#10253a;--bg3:#0b1724;--fg:#e8f0f7;--muted:#9fb6cb;--teal:#4fc3cd;--ink:#7fd6de;--warm:#f09a78;--surface:#16293d;--line:#2b4259;--wall:#12263a;--door1:#2a4560;--door2:#1b3047;--glow:rgba(120,210,220,.55);--shadow:rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#0d1b2a;--bg2:#10253a;--bg3:#0b1724;--fg:#e8f0f7;--muted:#9fb6cb;--teal:#4fc3cd;--ink:#7fd6de;--warm:#f09a78;--surface:#16293d;--line:#2b4259;--wall:#12263a;--door1:#2a4560;--door2:#1b3047;--glow:rgba(120,210,220,.55);--shadow:rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;color:var(--fg);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--ink)}
+.eyebrow i{display:block;width:38px;height:3px;background:var(--teal)}
+h1{margin:4px 0 6px;font-size:clamp(40px,8vw,72px);line-height:1.15;font-weight:800;letter-spacing:-1px}
+.lede{margin:0;max-width:46ch;color:var(--muted);line-height:1.9;font-size:16.5px}
+.search{position:relative;flex:1 1 300px;max-width:420px}
+.field{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:14px 50px 14px 20px}
+.search input:focus{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);border-color:var(--teal)}
+.search svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.count{margin:10px 6px 0;font-size:13.5px;color:var(--muted);min-height:1.4em}
+.letter{display:flex;align-items:center;gap:16px;margin:34px 0 18px;font-size:30px;font-weight:800;color:var(--teal)}
+.letter::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:40px 26px}
+.door{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;outline:none}
+.plate{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 18px;text-align:center;min-width:150px;box-shadow:0 6px 14px -8px var(--shadow);z-index:2;margin-bottom:-6px}
+.plate b{display:block;font-size:20px;font-weight:800;line-height:1.5}
+.plate span{display:block;direction:ltr;font-size:11.5px;letter-spacing:2.5px;font-weight:600;color:var(--ink);text-transform:uppercase}
+.frame{position:relative;width:170px;height:250px;background:var(--wall);border:6px solid var(--line);border-bottom-width:0;border-radius:14px 14px 0 0;perspective:700px;overflow:hidden}
+.room{position:absolute;inset:0}
+.leaf{position:absolute;inset:0;transform-origin:right center;background:linear-gradient(100deg,var(--door1),var(--door2));border-radius:8px 8px 0 0;transition:transform .45s cubic-bezier(.3,.7,.2,1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 24px -6px var(--shadow)}
+.leaf::before{content:"";position:absolute;left:50%;top:22px;width:62px;height:84px;transform:translateX(-50%);border-radius:30px 30px 8px 8px;background:linear-gradient(180deg,rgba(14,124,134,.28),rgba(14,124,134,.1));border:3px solid var(--line)}
+.leaf::after{content:"";position:absolute;left:18px;top:56%;width:10px;height:44px;border-radius:5px;background:linear-gradient(90deg,#7d8894,#e6ecf1,#7d8894)}
+.mark{position:absolute;left:50%;top:128px;transform:translateX(-50%);font-size:46px;font-weight:300;color:var(--teal);opacity:.55;z-index:1}
+.door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(-52deg)}
+
+.door:focus-visible .frame{outline:3px solid var(--warm);outline-offset:3px}
+.floor{width:200px;height:10px;border-radius:50%;background:var(--shadow);filter:blur(5px);margin-top:-4px}
+.door.ghost{opacity:.55;pointer-events:none}
+.door.ghost .frame{border-style:dashed;background:transparent}
+.door.ghost .leaf{display:none}
+.door.ghost .mark{opacity:.35;top:96px}
+.empty{padding:50px 10px;text-align:center;color:var(--muted);line-height:1.9}
+.foot{margin-top:56px;color:var(--muted);font-size:14px;line-height:1.9;border-top:1.5px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){.leaf,.room{transition:none}}
+@media (max-width:480px){.hall{grid-template-columns:repeat(2,1fr);gap:34px 14px}.frame{width:136px;height:204px}.leaf::before{width:48px;height:64px}.mark{top:104px;font-size:36px}.plate{min-width:120px;padding:6px 10px}.plate b{font-size:17px}}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(520px 420px at 88% 8%,color-mix(in srgb,var(--warm) 26%,transparent),transparent 70%),radial-gradient(620px 520px at 6% 30%,color-mix(in srgb,var(--teal) 24%,transparent),transparent 70%),radial-gradient(520px 420px at 70% 100%,color-mix(in srgb,#1c6fd1 18%,transparent),transparent 70%)}
+.bub{position:fixed;z-index:-1;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--teal) 38%,transparent);background:color-mix(in srgb,var(--teal) 8%,transparent);animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0) scale(1);opacity:0}15%{opacity:1}to{transform:translateY(-110vh) scale(1.25);opacity:0}}
+h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow i{background:linear-gradient(90deg,var(--teal),var(--warm))}
+.door{--c:var(--teal);transition:transform .35s}
+.door:hover,.door:focus-visible{transform:translateY(-6px)}
+.plate{border-color:color-mix(in srgb,var(--c) 55%,var(--line));position:relative;overflow:hidden}
+.plate::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.plate b{margin-top:3px}
+.plate span{color:var(--c)}
+.frame{border-color:color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 14%,var(--wall));box-shadow:0 18px 30px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+.room{background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--c) 60%,#fff),color-mix(in srgb,var(--c) 85%,#000) 85%);opacity:1}
+.ico{position:absolute;left:50%;top:46%;width:84px;height:84px;transform:translate(-50%,-50%);color:#fff;opacity:.95;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.leaf{background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,var(--door1)),color-mix(in srgb,var(--c) 42%,var(--door2)))}
+.leaf::before{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),color-mix(in srgb,var(--c) 35%,transparent));border-color:color-mix(in srgb,var(--c) 50%,var(--line));box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+.floor{background:color-mix(in srgb,var(--c) 40%,var(--shadow))}
+.door.ghost{--c:var(--muted)}
+.door.ghost .frame{background:transparent;box-shadow:none}
+.door.ghost .room{display:none}
+.door.ghost .mark{display:block}
+@media (prefers-reduced-motion:reduce){.bub{display:none}.door{transition:none}}
+@media (max-width:480px){.ico{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<div class="eyebrow"><i></i>دستگاه‌ها و تجهیزات</div>
+<h1>آزمایشگاه من</h1>
+<p class="lede">در هر اتاق یک دستگاه است. وارد شو، کار دستگاه را ببین و خودت با آن آزمایش کن.</p>
+</div>
+<div class="search">
+<div class="field"><input id="q" type="search" placeholder="نام دستگاه را جست‌وجو کن" aria-label="جست‌وجوی دستگاه" autocomplete="off">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+<div class="count" id="count" aria-live="polite"></div>
+</div>
+</header>
+<main id="hall"></main>
+<p class="foot">دستگاه‌ها به ترتیب حروف الفبای فارسی چیده شده‌اند و به‌مرور درهای جدید اضافه می‌شود.</p>
+</div>
+<script src="devices.js"></script>
+<script>
+(function(){
+'use strict';
+var hall=document.getElementById('hall'),q=document.getElementById('q'),count=document.getElementById('count');
+var nf=new Intl.NumberFormat('fa-IR');
+function norm(s){return String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u064b-\u065f]/g,' ').replace(/\s+/g,' ').toLowerCase().trim()}
+var list=(window.DEVICES||[]).slice().sort(function(a,b){return a.fa.localeCompare(b.fa,'fa')});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function door(d){
+ var a=el('a','door');a.href=d.path;if(d.color)a.style.setProperty('--c',d.color);a.setAttribute('aria-label','ورود به '+d.fa);
+ var p=el('div','plate');p.appendChild(el('b',null,d.fa));p.appendChild(el('span',null,d.en));a.appendChild(p);
+ var f=el('div','frame');var rm=el('div','room');f.appendChild(rm);var ic=document.createElementNS('http://www.w3.org/2000/svg','svg');ic.setAttribute('viewBox','0 0 64 64');ic.setAttribute('class','ico');ic.setAttribute('fill','none');ic.setAttribute('stroke','currentColor');ic.setAttribute('stroke-width','2.6');ic.setAttribute('stroke-linecap','round');ic.setAttribute('stroke-linejoin','round');ic.innerHTML=d.icon||'<circle cx="32" cy="32" r="14"/>';f.appendChild(ic);f.appendChild(el('div','leaf'));a.appendChild(f);
+ a.appendChild(el('div','floor'));return a;
+}
+function ghost(){
+ var a=el('div','door ghost');a.setAttribute('aria-hidden','true');
+ var p=el('div','plate');p.appendChild(el('b',null,'به‌زودی'));p.appendChild(el('span',null,'Coming soon'));a.appendChild(p);
+ var f=el('div','frame');f.appendChild(el('div','mark','؟'));a.appendChild(f);a.appendChild(el('div','floor'));return a;
+}
+function render(){
+ var n=norm(q.value),shown=list.filter(function(d){return !n||norm(d.fa+' '+d.en+' '+(d.tags||'')).indexOf(n)>-1});
+ hall.textContent='';
+ if(!shown.length){var e=el('div','empty','دستگاهی با این نام پیدا نشد. هنوز در این آزمایشگاه نیست، اما شاید به‌زودی اضافه شود.');hall.appendChild(e)}
+ if(list.length<8){var g0=el('div','hall');shown.forEach(function(d){g0.appendChild(door(d))});if(shown.length)hall.appendChild(g0)}
+ else{
+ var groups={},order=[];
+ shown.forEach(function(d){var L=d.fa.charAt(0);if(!groups[L]){groups[L]=[];order.push(L)}groups[L].push(d)});
+ order.forEach(function(L){
+  hall.appendChild(el('div','letter',L));
+  var g=el('div','hall');groups[L].forEach(function(d){g.appendChild(door(d))});hall.appendChild(g);
+ });}
+ if(!n&&shown.length){var tail=el('div','hall');if(list.length<8){hall.firstChild.appendChild(ghost())}else{tail.style.marginTop='40px';tail.appendChild(ghost());hall.appendChild(tail)}}
+ count.textContent=n?nf.format(shown.length)+' نتیجه':nf.format(list.length)+' دستگاه در آزمایشگاه';
+}
+q.addEventListener('input',render);render();
+for(var i=0;i<14;i++){var b=document.createElement('i');b.className='bub';var s=10+Math.random()*34;b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*100)+'%;bottom:-60px;animation-duration:'+(14+Math.random()*18)+'s;animation-delay:'+(-Math.random()*20)+'s';document.body.appendChild(b)}
+})();
+</script>
+</body>
+</html>
