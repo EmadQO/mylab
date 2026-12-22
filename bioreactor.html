@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بیوراکتور در حرکت</title>
+<meta name="claude:search" content="انیمیشن آموزشی فارسی که کار بیوراکتور (فرمانتور) را قدم‌به‌قدم نشان می‌دهد: استریل کردن، هم‌زدن و هوادهی، کنترل دما و pH و اکسیژن، و برداشت محصول. می‌توان سرعت هم‌زن، مقدار هوا و دما را تغییر داد، کنترل خودکار را خاموش کرد و اثرش را روی سلامت سلول‌ها و میزان محصول دید. شبیه یک شبیه‌ساز ساده و اینفوگرافیک متحرک است.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a large realistic bioreactor on a soft lit stage, with a quiet hairline control panel beside it. Teal = control, warm coral = culture medium. */
+:root{
+  --bg:#edf2f6; --surface:#ffffff; --fg:#0f2a4a; --muted:#46607a;
+  --teal:#0e7c86; --teal-ink:#0b6870; --warm:#e8805a; --warm-ink:#a8481f;
+  --line:#c9d6e2; --halo:#ffffff; --ring:rgba(14,124,134,.28);
+  --chip:#e4ebf2; --pill:rgba(255,255,255,.95); --shadow:0 18px 50px rgba(15,42,74,.12);
+  --good:#1c8a5c; --bad:#c0392b; --bad-ink:#fff; --cell:#ffe9b0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08141f; --surface:#0f2233; --fg:#e7eff6; --muted:#9db3c7;
+    --teal:#4cc2cb; --teal-ink:#6fd3da; --warm:#f29a76; --warm-ink:#f6b08f;
+    --line:#25415a; --halo:#1a3a52; --ring:rgba(76,194,203,.3);
+    --chip:#18304a; --pill:rgba(15,34,51,.94); --shadow:0 18px 50px rgba(0,0,0,.45);
+    --good:#4fd39b; --bad:#f07a68; --bad-ink:#2a0a05; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08141f; --surface:#0f2233; --fg:#e7eff6; --muted:#9db3c7;
+  --teal:#4cc2cb; --teal-ink:#6fd3da; --warm:#f29a76; --warm-ink:#f6b08f;
+  --line:#25415a; --halo:#1a3a52; --ring:rgba(76,194,203,.3);
+  --chip:#18304a; --pill:rgba(15,34,51,.94); --shadow:0 18px 50px rgba(0,0,0,.45);
+  --good:#4fd39b; --bad:#f07a68; --bad-ink:#2a0a05; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px;line-height:1.75;
+  padding-block:22px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1140px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal-ink);font-weight:600;font-size:15px}
+.eyebrow i{display:block;width:38px;height:3px;background:var(--teal);border-radius:2px}
+h1{margin:2px 0 6px;font-size:clamp(40px,9vw,76px);line-height:1.15;font-weight:800;letter-spacing:-1px;text-wrap:balance}
+.lede{margin:0 0 22px;max-width:60ch;color:var(--muted);font-size:17px}
+.wrap{display:grid;gap:22px}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start;gap:40px}.stage{position:sticky;top:16px}}
+
+/* stage */
+.stage{position:relative;border-radius:34px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+  background:radial-gradient(circle at 50% 44%,var(--halo) 0%,transparent 66%),var(--surface)}
+.stage::before{content:"";position:absolute;left:50%;top:44%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid var(--ring);pointer-events:none}
+.stage::after{content:"";position:absolute;left:50%;top:44%;width:100%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--ring);opacity:.7;pointer-events:none}
+.stage svg{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:90vh}
+.play{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);
+  font:600 15px/1 'Vazirmatn',Tahoma,sans-serif;padding:12px 18px 12px 16px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 6px 18px rgba(15,42,74,.15)}
+.play:hover{border-color:var(--teal)}
+.play:focus-visible,.step:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.play svg{width:18px;height:18px;max-height:none}
+.tag{opacity:0;transition:opacity .6s ease}
+.tag.on{opacity:1}
+.tag rect{fill:var(--pill);stroke:var(--teal);stroke-width:1.3}
+.tag text{fill:var(--fg);font:700 13px 'Vazirmatn',Tahoma,sans-serif}
+.tag line{stroke:var(--teal);stroke-width:1.5}
+.tag circle{fill:var(--surface);stroke:var(--teal);stroke-width:2.2}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--line)}
+.step{position:relative;text-align:right;background:none;border:0;padding:14px 8px 10px 4px;cursor:pointer;color:var(--muted);font:600 14px/1.45 'Vazirmatn',Tahoma,sans-serif;min-height:68px}
+.step b{display:block;font-size:34px;font-weight:300;line-height:1.1;color:var(--muted)}
+.step::after{content:"";position:absolute;right:0;top:-2.5px;height:3.5px;width:0;background:var(--teal);border-radius:2px}
+.step[aria-current="step"]{color:var(--fg)}
+.step[aria-current="step"] b{color:var(--teal)}
+.step[aria-current="step"]::after{width:var(--p,0%)}
+.step:hover{color:var(--fg)}
+
+/* caption */
+.caption{padding:18px 0 6px;transition:opacity .35s ease,transform .35s ease}
+.caption.swap{opacity:0;transform:translateY(6px)}
+.caption h2{margin:0 0 6px;font-size:30px;font-weight:800;line-height:1.35}
+.caption p{margin:0 0 12px;font-size:17px;line-height:1.95;color:var(--fg)}
+.tip{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.8;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.tip strong{color:var(--warm-ink);white-space:nowrap}
+
+/* gauges */
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:10px}
+.gauge{padding:14px 0 12px;border-top:1.5px solid var(--line);min-width:0}
+.g-label{font-size:14.5px;font-weight:600;color:var(--muted)}
+.g-val{display:flex;align-items:baseline;gap:6px;font-size:44px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}
+.g-val small{font-size:16px;color:var(--muted);font-weight:400}
+.g-target{font-size:13.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 12px 3px 10px;font-size:13.5px;font-weight:600;min-height:28px;transition:background .25s,color .25s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--muted);transition:background .25s}
+.chip.on{background:var(--warm);color:#2a1206}
+.chip.on i{background:#2a1206}
+.chip.ok{color:var(--good)}
+.chip.ok i{background:var(--good)}
+.chip.bad{background:var(--bad);color:var(--bad-ink)}
+.chip.bad i{background:var(--bad-ink)}
+.bar{height:8px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--warm));border-radius:5px}
+
+/* lab */
+.lab{margin-top:16px;padding-top:20px;border-top:1.5px solid var(--line)}
+.lab h3{margin:0 0 4px;font-size:26px;font-weight:800;line-height:1.4}
+.lab-p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.9;max-width:62ch}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.try-b{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 16px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.try-b:hover{border-color:var(--teal)}
+.try-b:focus-visible,.free button:focus-visible,.sw input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--chip);border-radius:16px;padding:8px 14px;font-size:14px;line-height:1.7;margin-bottom:10px}
+.free[hidden]{display:none}
+.free button{min-height:40px;border:1px solid var(--teal);background:transparent;color:var(--teal-ink);border-radius:999px;padding:4px 14px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.ctl{padding:12px 0 14px;border-top:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:16px}
+.ctl output{color:var(--teal-ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28px}
+.fx{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.85;margin:0;color:var(--fg)}
+.fx i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--muted)}
+.fx.good i{background:var(--good)}
+.fx.warn i{background:#d99a1e}
+.fx.bad i{background:var(--bad)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;min-height:44px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--teal);margin:0}
+.outcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;border-top:1.5px solid var(--line);padding-top:12px;margin-top:2px}
+.out{min-width:0;padding-bottom:6px}
+.note{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.8}
+@media (max-width:480px){.outcome{grid-template-columns:1fr}.g-val{font-size:38px}}
+
+/* chart */
+.chart{margin-top:18px;padding-top:14px;border-top:1.5px solid var(--line)}
+.chart h3{margin:0 0 2px;font-size:19px;font-weight:800}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font:400 11.5px 'Vazirmatn',Tahoma,sans-serif;fill:var(--muted)}
+.foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
+@media (prefers-reduced-motion: reduce){.caption,.tag,.chip,.chip i{transition:none}}
+</style>
+
+</head>
+<body>
+<a href="./" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<div class="app" dir="rtl" lang="fa">
+<header>
+<h1>بیوراکتور در حرکت</h1>
+<p class="lede">ببین داخل بیوراکتور چه خبر است؛ از استریل کردن تا برداشت محصول. بعد خودت پشت دستگاه بنشین و ببین هر تغییر چه اثری دارد.</p>
+</header>
+
+<div class="wrap">
+
+<section class="stage" aria-label="انیمیشن بیوراکتور">
+<svg id="scene" viewBox="20 80 490 800" role="img" aria-label="بیوراکتور آزمایشگاهی شیشه‌ای در حال کار، با هم‌زن، حباب‌های هوا و محیط کشت">
+<defs>
+<linearGradient id="steel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7f8b97"/><stop offset=".18" stop-color="#e6ecf1"/><stop offset=".38" stop-color="#fff"/><stop offset=".62" stop-color="#a9b4bf"/><stop offset=".86" stop-color="#6b7683"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>
+<linearGradient id="steelDark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2c333b"/><stop offset=".3" stop-color="#7d8894"/><stop offset=".5" stop-color="#b9c1c9"/><stop offset=".75" stop-color="#555f6a"/><stop offset="1" stop-color="#262d34"/></linearGradient>
+<linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".07" stop-color="#d4e7f0" stop-opacity=".3"/><stop offset=".5" stop-color="#dcecf4" stop-opacity=".1"/><stop offset=".93" stop-color="#c9dfeb" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+<linearGradient id="liq" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#c24f3a"/><stop offset=".22" stop-color="#e97b60"/><stop offset=".5" stop-color="#f6a086"/><stop offset=".82" stop-color="#df6e55"/><stop offset="1" stop-color="#b3412c"/></linearGradient>
+<linearGradient id="liqShade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a1f12" stop-opacity="0"/><stop offset="1" stop-color="#6a1a0f" stop-opacity=".4"/></linearGradient>
+<radialGradient id="bub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></radialGradient>
+<filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+<clipPath id="vclip"><path d="M133 332 V744 A127 33 0 0 0 387 744 V332 Z"/></clipPath>
+<clipPath id="vialClip"><path d="M468 746 V796 Q468 806 478 806 H490 Q500 806 500 796 V746 Z"/></clipPath>
+</defs>
+
+<ellipse cx="260" cy="838" rx="235" ry="26" fill="#0f2a4a" opacity=".38" filter="url(#blur)"/>
+
+<!-- base -->
+<path d="M60 778 V808 A200 34 0 0 0 460 808 V778 Z" fill="url(#steelDark)"/>
+<ellipse cx="260" cy="778" rx="200" ry="34" fill="url(#steel)"/>
+<ellipse cx="260" cy="777" rx="156" ry="25" fill="#2b343d" opacity=".5"/>
+<ellipse id="heatGlow" cx="260" cy="772" rx="142" ry="30" fill="none" stroke="#ff8a4c" stroke-width="6" opacity="0" filter="url(#glow)"/>
+
+<!-- glass -->
+<path d="M130 330 V745 A130 34 0 0 0 390 745 V330 A130 28 0 0 1 130 330 Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+
+<!-- inside (clipped) -->
+<g clip-path="url(#vclip)">
+  <rect id="liqBody" x="128" y="790" width="264" height="10" fill="url(#liq)" opacity=".93"/>
+  <rect id="liqShade" x="128" y="790" width="264" height="10" fill="url(#liqShade)"/>
+  <ellipse id="surf" cx="260" cy="790" rx="127" ry="24" fill="#f8b9a2" opacity="0"/>
+  <ellipse id="surfHi" cx="260" cy="790" rx="100" ry="15" fill="#fff" opacity="0"/>
+  <ellipse id="swirl" cx="260" cy="790" rx="78" ry="12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="26 54" stroke-linecap="round"/>
+  <g id="cellG"></g>
+  <g id="steamG"></g>
+  <g id="dropG"></g>
+</g>
+
+<!-- rods inside -->
+<rect x="318" y="332" width="7" height="382" fill="url(#steel)"/>
+<rect x="211" y="332" width="9" height="235" fill="url(#steel)"/>
+<rect x="212.5" y="548" width="6" height="42" rx="3" fill="#eef6fa" stroke="#9fb0bd" stroke-width="1" opacity=".92"/>
+<rect x="345" y="332" width="9" height="195" fill="url(#steelDark)"/>
+<rect x="346.5" y="512" width="6" height="36" rx="3" fill="#eef6fa" stroke="#9fb0bd" stroke-width="1" opacity=".92"/>
+<circle id="pg1" cx="215.5" cy="590" r="10" fill="none" stroke="#4fe0a8" stroke-width="2.5" opacity="0"/>
+<circle id="pg2" cx="349.5" cy="548" r="10" fill="none" stroke="#4fe0a8" stroke-width="2.5" opacity="0"/>
+<rect x="257" y="332" width="7" height="362" fill="url(#steel)"/>
+
+<!-- sparger -->
+<path d="M325 712 Q330 716 330 718" fill="none" stroke="#cfd6dc" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="260" cy="718" rx="70" ry="12" fill="none" stroke="#d6dce2" stroke-width="6"/>
+<ellipse cx="260" cy="716" rx="70" ry="12" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+
+<!-- impellers (blades animated) -->
+<g id="imps"></g>
+
+<!-- bubbles -->
+<g clip-path="url(#vclip)"><g id="bubG"></g></g>
+
+<!-- glass highlights -->
+<rect x="146" y="346" width="13" height="380" rx="6.5" fill="#fff" opacity=".55"/>
+<rect x="164" y="352" width="4" height="360" rx="2" fill="#fff" opacity=".28"/>
+<rect x="372" y="352" width="6" height="350" rx="3" fill="#fff" opacity=".28"/>
+<path d="M150 748 A112 28 0 0 0 370 748" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+
+<!-- harvest pipe + valve + vial -->
+<path d="M390 690 H484 V744" fill="none" stroke="#6b7683" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 690 H484 V744" fill="none" stroke="url(#steel)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="flowG"></g>
+<g id="valve"><circle cx="438" cy="690" r="13" fill="url(#steelDark)"/><rect x="418" y="687" width="40" height="6" rx="3" fill="#e8805a"/><circle cx="438" cy="690" r="4.5" fill="#2b343d"/></g>
+<rect x="466" y="742" width="36" height="7" rx="3" fill="url(#steelDark)"/>
+<g clip-path="url(#vialClip)"><rect id="vialFill" x="466" y="806" width="36" height="0" fill="#ffd98a"/></g>
+<path d="M468 746 V796 Q468 806 478 806 H490 Q500 806 500 796 V746" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
+<rect x="472" y="752" width="4" height="42" rx="2" fill="#fff" opacity=".5"/>
+
+<!-- head plate -->
+<ellipse cx="260" cy="338" rx="152" ry="32" fill="url(#steelDark)"/>
+<rect x="108" y="320" width="304" height="18" fill="url(#steel)"/>
+<ellipse cx="260" cy="320" rx="152" ry="32" fill="url(#steel)"/>
+<ellipse cx="260" cy="320" rx="136" ry="25" fill="none" stroke="#2b343d" stroke-opacity=".22" stroke-width="2"/>
+<ellipse cx="260" cy="316" rx="120" ry="20" fill="#fff" opacity=".22"/>
+<g fill="url(#steel)" stroke="#59636e" stroke-opacity=".5"><ellipse cx="132" cy="324" rx="6" ry="2.5"/><ellipse cx="388" cy="324" rx="6" ry="2.5"/><ellipse cx="190" cy="346" rx="6" ry="2.5"/><ellipse cx="330" cy="346" rx="6" ry="2.5"/></g>
+
+<!-- probe tops + cables -->
+<path d="M214 290 C190 262 150 280 96 236" fill="none" stroke="#1d2329" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="205" y="282" width="18" height="44" rx="5" fill="#1f8a5b"/><rect x="208" y="286" width="4" height="34" rx="2" fill="#fff" opacity=".3"/>
+<path d="M349 262 C349 214 384 196 404 132" fill="none" stroke="#1d2329" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="340" y="260" width="18" height="62" rx="5" fill="#2b5a9b"/><rect x="343" y="264" width="4" height="52" rx="2" fill="#fff" opacity=".3"/>
+
+<!-- tubing -->
+<g fill="none" stroke-linecap="round">
+<path d="M380 320 C380 262 452 282 462 214" stroke="#b9b29a" stroke-width="10"/><path d="M380 320 C380 262 452 282 462 214" stroke="#f2edda" stroke-width="6.5"/>
+<path d="M300 324 C304 296 410 300 436 252 C446 232 440 206 430 188" stroke="#b9b29a" stroke-width="10"/><path d="M300 324 C304 296 410 300 436 252 C446 232 440 206 430 188" stroke="#f2edda" stroke-width="6.5"/>
+</g>
+<rect x="294" y="316" width="14" height="12" rx="3" fill="url(#steel)"/><rect x="373" y="312" width="14" height="14" rx="3" fill="url(#steel)"/>
+<g id="tubeDots"></g>
+
+<!-- acid/base bottle + air box -->
+<rect x="448" y="166" width="36" height="52" rx="9" fill="#fff" fill-opacity=".35" stroke="#9fb0bd" stroke-width="2"/>
+<rect x="451" y="190" width="30" height="25" rx="6" fill="#7fc4d9" opacity=".85"/>
+<rect x="455" y="158" width="22" height="10" rx="3" fill="url(#steelDark)"/>
+<circle id="baseLed" cx="466" cy="150" r="4.5" fill="#6b7683"/>
+<rect x="408" y="148" width="30" height="42" rx="7" fill="url(#steel)"/>
+<circle id="airLed" cx="423" cy="140" r="4.5" fill="#6b7683"/>
+
+<!-- condenser -->
+<path d="M135 208 H108 C84 208 80 176 88 150" fill="none" stroke="#b9b29a" stroke-width="10" stroke-linecap="round"/><path d="M135 208 H108 C84 208 80 176 88 150" fill="none" stroke="#f2edda" stroke-width="6.5" stroke-linecap="round"/>
+<rect x="135" y="196" width="30" height="132" rx="6" fill="url(#steel)"/><rect x="131" y="184" width="38" height="18" rx="6" fill="url(#steelDark)"/>
+<rect x="135" y="236" width="30" height="3" fill="#2b343d" opacity=".35"/><rect x="135" y="290" width="30" height="3" fill="#2b343d" opacity=".35"/>
+
+<!-- motor -->
+<rect x="240" y="252" width="40" height="72" fill="url(#steelDark)"/>
+<rect x="205" y="128" width="110" height="130" rx="12" fill="url(#steel)"/>
+<rect x="205" y="168" width="110" height="3" fill="#2b343d" opacity=".28"/><rect x="205" y="184" width="110" height="3" fill="#2b343d" opacity=".28"/><rect x="205" y="200" width="110" height="3" fill="#2b343d" opacity=".28"/>
+<rect x="215" y="96" width="90" height="38" rx="13" fill="url(#steelDark)"/>
+<rect x="227" y="104" width="30" height="6" rx="3" fill="#fff" opacity=".35"/>
+<circle id="motorLed" cx="290" cy="115" r="5" fill="#6b7683"/>
+<rect x="212" y="136" width="8" height="112" rx="4" fill="#fff" opacity=".38"/>
+
+<g id="tags"></g>
+</svg>
+
+<button class="play" id="play" type="button" aria-pressed="false">
+<svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+<svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
+<span id="playTxt">توقف</span>
+</button>
+</section>
+
+<section aria-label="مراحل و داده‌های زنده">
+<div class="steps" id="steps">
+<button class="step" type="button" data-i="0"><b>۱</b>آماده‌سازی</button>
+<button class="step" type="button" data-i="1"><b>۲</b>هم‌زدن و هوادهی</button>
+<button class="step" type="button" data-i="2"><b>۳</b>پایش و کنترل</button>
+<button class="step" type="button" data-i="3"><b>۴</b>برداشت</button>
+</div>
+
+<div class="caption" id="caption" aria-live="polite">
+<h2 id="capTitle"></h2>
+<p id="capText"></p>
+<div class="tip"><strong>یعنی چی؟</strong><span id="capTip"></span></div>
+</div>
+
+<div class="gauges">
+<div class="gauge">
+<div class="g-label">دما</div>
+<div class="g-val"><span id="vTemp">۳۷٫۰</span><small>°C</small></div>
+<div class="g-target" id="gTemp">هدف: حدود ۳۷</div>
+<div class="chip" id="cHeat"><i></i><span>—</span></div>
+</div>
+<div class="gauge">
+<div class="g-label">اسیدی یا بازی (pH)</div>
+<div class="g-val"><span id="vPh">۷٫۰۰</span></div>
+<div class="g-target">هدف: حدود ۷</div>
+<div class="chip" id="cPh"><i></i><span>—</span></div>
+</div>
+<div class="gauge">
+<div class="g-label">اکسیژن محلول</div>
+<div class="g-val"><span id="vDo">۴۰</span><small>٪</small></div>
+<div class="g-target">هدف: حدود ۴۰</div>
+<div class="chip" id="cDo"><i></i><span>—</span></div>
+</div>
+<div class="gauge">
+<div class="g-label">تراکم سلول‌ها</div>
+<div class="g-val"><span id="vCell">۰</span><small>٪</small></div>
+<div class="g-target">نسبت به ظرفیت ظرف</div>
+<div class="bar"><i id="cellBar"></i></div>
+</div>
+</div>
+
+<div class="lab">
+<h3>خودت پشت دستگاه بنشین</h3>
+<p class="lab-p">اسلایدرها را حرکت بده یا یکی از دکمه‌های زیر را بزن. زیر هر کنترل نوشته می‌شود این تغییر چه اثری دارد، و پایین‌تر می‌بینی سلول‌ها چقدر سالم می‌مانند و چقدر محصول ساخته می‌شود. وقتی دست به کنترل‌ها بزنی، انیمیشن همان‌جا می‌ماند تا اثرش را ببینی.</p>
+<div class="try" role="group" aria-label="آزمایش‌های آماده">
+<button class="try-b" type="button" data-p="fast">هم‌زن خیلی تند</button>
+<button class="try-b" type="button" data-p="noair">هوا را قطع کن (کنترل خاموش)</button>
+<button class="try-b" type="button" data-p="hot">دما را ببر بالا</button>
+<button class="try-b" type="button" data-p="manual">کنترل خودکار خاموش</button>
+<button class="try-b" type="button" data-p="reset">بازگشت به حالت پیشنهادی</button>
+</div>
+<div class="free" id="freeBar" hidden><span>حالت آزمایش: انیمیشن در این مرحله می‌ماند. یک مرحله را انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
+
+<div class="ctl">
+<label for="rpm">سرعت هم‌زن <output id="rpmOut"></output></label>
+<input type="range" id="rpm" min="60" max="400" step="10" value="200">
+<p class="fx" id="fxRpm"><i></i><span></span></p>
+</div>
+<div class="ctl">
+<label for="air">مقدار هوا <output id="airOut"></output></label>
+<input type="range" id="air" min="0" max="100" step="5" value="50">
+<p class="fx" id="fxAir"><i></i><span></span></p>
+</div>
+<div class="ctl">
+<label for="temp">دمای هدف <output id="tempOut"></output></label>
+<input type="range" id="temp" min="30" max="45" step="0.5" value="37">
+<p class="fx" id="fxTemp"><i></i><span></span></p>
+</div>
+<div class="ctl">
+<label class="sw" for="auto"><input type="checkbox" id="auto" role="switch" checked><span>کنترل خودکار</span></label>
+<p class="fx" id="fxAuto"><i></i><span></span></p>
+</div>
+
+<div class="outcome">
+<div class="out">
+<div class="g-label">سلامت سلول‌ها</div>
+<div class="g-val"><span id="vHealth">۱۰۰</span><small>٪</small></div>
+<div class="bar"><i id="healthBar"></i></div>
+<p class="fx" id="fxHealth"><i></i><span></span></p>
+</div>
+<div class="out">
+<div class="g-label">محصول تولیدشده</div>
+<div class="g-val"><span id="vYield">۰</span><small>٪</small></div>
+<div class="bar"><i id="yieldBar"></i></div>
+<p class="note">هرچه سلول‌های بیشتر و سالم‌تر بمانند، محصول بیشتر می‌شود. اندازهٔ شیشهٔ محصول در مرحلهٔ ۴ به این عدد بستگی دارد.</p>
+</div>
+</div>
+</div>
+
+<div class="chart">
+<h3>رشد سلول‌ها در طول فرایند</h3>
+<svg id="chart" viewBox="0 0 320 128" role="img" aria-label="نمودار رشد سلول‌ها؛ کم در ابتدا، رو به افزایش و در پایان ثابت">
+<rect id="seg" x="0" y="6" width="80" height="84" rx="6" fill="#0e7c86" opacity=".1"/>
+<g stroke="var(--line)" stroke-dasharray="3 4"><line x1="80" y1="6" x2="80" y2="90"/><line x1="160" y1="6" x2="160" y2="90"/><line x1="240" y1="6" x2="240" y2="90"/></g>
+<line x1="0" y1="90" x2="320" y2="90" stroke="var(--line)" stroke-width="1.5"/>
+<path id="area" fill="var(--teal)" opacity=".14"/>
+<path id="curve" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="dot" r="6.5" fill="var(--warm)" stroke="var(--surface)" stroke-width="2.5"/>
+<g class="ax" text-anchor="middle"><text x="40" y="108">آماده‌سازی</text><text x="120" y="108">هم‌زدن</text><text x="200" y="108">کنترل</text><text x="280" y="108">برداشت</text></g>
+</svg>
+</div>
+
+<p class="foot">این یک شبیه‌سازی آموزشی ساده است. عددها تقریبی‌اند و برای هر نوع سلول و فرایند فرق می‌کنند.</p>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(s){return document.querySelector(s)}
+function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+function lerp(a,b,t){return a+(b-a)*t}
+var nf={};function fa(n,d){var k=d;if(!nf[k])nf[k]=new Intl.NumberFormat('fa-IR',{minimumFractionDigits:d,maximumFractionDigits:d});return nf[k].format(n)}
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+var DUR=[9500,10500,11500,9500];
+var STEPS=[
+ {t:'۱. آماده‌سازی',
+  x:'اول ظرف خالی با بخار داغ (حدود ۱۲۱ درجه) استریل می‌شود تا هیچ میکروبی نماند. بعد محیط کشت، یعنی غذای سلول‌ها، داخل ظرف ریخته می‌شود و در آخر سلول‌ها اضافه می‌شوند.',
+  tip:'استریل یعنی کاملاً عاری از میکروب زنده؛ مثل شستن ظرف قبل از ساختن غذای نوزاد.'},
+ {t:'۲. هم‌زدن و هوادهی',
+  x:'هم‌زن می‌چرخد تا غذا و سلول‌ها یکنواخت پخش شوند. از پایین، حباب‌های ریز هوا وارد می‌شوند تا سلول‌ها اکسیژن بگیرند. پایین‌تر، در بخش «خودت پشت دستگاه بنشین»، سرعت هم‌زن و مقدار هوا را خودت عوض کن.',
+  tip:'اکسیژن در آب خیلی کم حل می‌شود؛ برای همین هم‌زدن و حباب‌های ریز لازم است.'},
+ {t:'۳. پایش و کنترل',
+  x:'پروب‌ها مدام دما، pH و اکسیژن را می‌خوانند. اگر عددی از حد مجاز دور شود، دستگاه خودش اصلاحش می‌کند: گرمکن روشن می‌شود، باز یا اسید اضافه می‌شود، یا هوا بیشتر می‌شود.',
+  tip:'سلول‌ها حین رشد اسید می‌سازند و اکسیژن مصرف می‌کنند؛ پس عددها همیشه کم‌کم تغییر می‌کنند.'},
+ {t:'۴. برداشت',
+  x:'بعد از چند روز، وقتی سلول‌ها به اندازهٔ کافی محصول ساخته‌اند، شیر خروجی باز می‌شود و محصول جمع‌آوری می‌شود. بعد از آن جداسازی و خالص‌سازی انجام می‌شود.',
+  tip:'محصول می‌تواند پروتئین، آنزیم، واکسن یا یک داروی زیستی باشد. مقدارش به این بستگی دارد که در مرحله‌های قبل سلول‌ها چقدر سالم مانده باشند.'}
+];
+var TAGS=[
+ [{t:'بخار استریل',x:78,y:650,tx:205,ty:650},{t:'سلول‌ها',x:448,y:372,tx:376,ty:392},{t:'محیط کشت',x:446,y:610,tx:356,ty:610},{t:'گرمکن',x:78,y:772,tx:150,ty:778}],
+ [{t:'هم‌زن',x:78,y:587,tx:226,ty:587},{t:'حباب‌های هوا',x:438,y:650,tx:320,ty:650},{t:'اسپارجر',x:78,y:722,tx:196,ty:719}],
+ [{t:'پروب pH',x:78,y:520,tx:214,ty:520},{t:'پروب اکسیژن',x:440,y:500,tx:351,ty:500},{t:'گرمکن',x:78,y:772,tx:150,ty:778},{t:'مخزن باز یا اسید',x:410,y:108,tx:462,ty:164}],
+ [{t:'شیر خروجی',x:430,y:632,tx:438,ty:675},{t:'محصول',x:446,y:842,tx:484,ty:809}]
+];
+
+var st={step:reduce?1:0,p:reduce?.7:0,playing:!reduce,rpm:200,air:50,temp:37,auto:true,free:false,snap:true,time:0,angle:0,swirl:0,vAng:0};
+var sim={temp:25,ph:7,dox:100,heat:false,base:false,boost:false,cl:0,health:1,yld:0,lim:'',cellBad:false};
+var fxCache={};
+var surfY=790;
+
+/* ---------- build scene pieces ---------- */
+var IMP_Y=[587,672],blades=[];
+(function(){
+ var g=$('#imps');
+ IMP_Y.forEach(function(y){
+  var set={y:y,rects:[]};
+  mk('ellipse',{cx:260,cy:y,rx:36,ry:6,fill:'url(#steel)'},g);
+  for(var k=0;k<4;k++)set.rects.push(mk('rect',{x:250,y:y-11,width:10,height:22,rx:2,fill:'url(#steel)'},g));
+  mk('ellipse',{cx:260,cy:y,rx:9,ry:4,fill:'url(#steelDark)'},g);
+  blades.push(set);
+ });
+})();
+var bubbles=[],cells=[],steam=[],drops=[],flows=[],tdots=[];
+(function(){
+ var i;
+ for(i=0;i<52;i++)bubbles.push({el:mk('circle',{r:3,fill:'url(#bub)',stroke:'#fff','stroke-opacity':.85,'stroke-width':1.2,opacity:0},$('#bubG')),on:false,seen:false,wait:Math.random()*2,x0:260,y:740,r:3,vy:60,f:3,amp:3,ph:0});
+ for(i=0;i<90;i++)cells.push({el:mk('circle',{r:2.6,fill:'#ffe9b0',stroke:'rgba(122,48,20,.5)','stroke-width':.8,opacity:0},$('#cellG')),a:Math.random()*6.28,R:20+Math.random()*100,yn:Math.random(),s:2.2+Math.random()*1.6,f:.6+Math.random()*1.4,ph:Math.random()*6.28,k:Math.random()});
+ for(i=0;i<14;i++)steam.push({el:mk('circle',{r:10,fill:'#fff',opacity:0},$('#steamG')),o:Math.random(),x:175+Math.random()*170});
+ for(i=0;i<6;i++)drops.push(mk('circle',{r:3.2,fill:'#ffe9b0',stroke:'rgba(122,48,20,.5)','stroke-width':.8,opacity:0},$('#dropG')));
+ for(i=0;i<16;i++)flows.push(mk('circle',{r:3.6,fill:'#ffd98a',opacity:0},$('#flowG')));
+ for(i=0;i<5;i++)tdots.push({a:mk('circle',{r:3.4,fill:'#7fc4d9',stroke:'#fff','stroke-width':1,opacity:0},$('#tubeDots')),b:mk('circle',{r:3.2,fill:'#e8f6fb',stroke:'#7fa6b8','stroke-width':1,opacity:0},$('#tubeDots'))});
+})();
+var tagEls=[];
+(function(){
+ var root=$('#tags');
+ TAGS.forEach(function(list,si){
+  var g=mk('g',{'class':'tag'},root);
+  var items=[];
+  list.forEach(function(tg){
+   mk('line',{x1:tg.x,y1:tg.y,x2:tg.tx,y2:tg.ty},g);
+   mk('circle',{cx:tg.tx,cy:tg.ty,r:5},g);
+   var r=mk('rect',{x:tg.x-40,y:tg.y-13,width:80,height:26,rx:13},g);
+   var t=mk('text',{x:tg.x,y:tg.y+5,'text-anchor':'middle'},g);t.textContent=tg.t;
+   items.push({r:r,t:t,x:tg.x,y:tg.y});
+  });
+  tagEls.push({g:g,items:items});
+ });
+})();
+function layoutTags(){
+ tagEls.forEach(function(te){te.items.forEach(function(it){
+  try{var b=it.t.getBBox();if(b.width>0){it.r.setAttribute('x',b.x-11);it.r.setAttribute('width',b.width+22);it.r.setAttribute('y',b.y-5);it.r.setAttribute('height',b.height+10);it.r.setAttribute('rx',(b.height+10)/2)}}catch(e){}
+ })});
+}
+/* tube dots: bezier along tube */
+function bez(p0,p1,p2,p3,t){var u=1-t;return[u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]}
+var T1=[[380,320],[380,262],[452,282],[462,214]];
+var T2=[[300,324],[304,296],[410,300],[436,252]];
+
+/* chart */
+var CH={w:320,y0:90,y1:14};
+function dens(g){ // g 0..1 across steps
+ var s=Math.min(3,Math.floor(g*4)),p=g*4-s;
+ if(s===0)return p<.82?0:.15*ease((p-.82)/.18);
+ if(s===1)return .15+.4*ease(p);
+ if(s===2)return .55+.4*ease(p);
+ return .95;
+}
+(function(){
+ var d='',a='';
+ for(var i=0;i<=120;i++){var g=i/120,x=g*CH.w,y=CH.y0-dens(g)*(CH.y0-CH.y1);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '}
+ $('#curve').setAttribute('d',d);
+ $('#area').setAttribute('d',d+'L'+CH.w+' '+CH.y0+' L0 '+CH.y0+' Z');
+})();
+
+/* ---------- state transitions ---------- */
+function onStep(){
+ var s=st.step;
+ sim.heat=sim.base=sim.boost=false;
+ if(s===0){sim.temp=25;sim.ph=7;sim.dox=100}
+ else if(s===1){sim.temp=37;sim.ph=7;sim.dox=92}
+ else if(s===2){sim.temp=37;sim.ph=7;sim.dox=46}
+ else{sim.temp=37;sim.ph=7;sim.dox=41}
+ st.snap=true;
+ var btns=document.querySelectorAll('.step');
+ for(var i=0;i<btns.length;i++){if(i===s)btns[i].setAttribute('aria-current','step');else btns[i].removeAttribute('aria-current')}
+ tagEls.forEach(function(te,i){te.g.classList.toggle('on',i===s)});
+ var cap=$('#caption');cap.classList.add('swap');
+ setTimeout(function(){$('#capTitle').textContent=STEPS[s].t;$('#capText').textContent=STEPS[s].x;$('#capTip').textContent=STEPS[s].tip;cap.classList.remove('swap')},reduce?0:180);
+ $('#seg').setAttribute('x',s*80);
+}
+function setStep(i){st.step=i;st.p=0;if(i===0){sim.yld=0;sim.health=1}if(i===3&&sim.yld<.05)sim.yld=.7;onStep();}
+
+/* ---------- per-frame ---------- */
+function targets(){
+ var s=st.step,p=st.p,o={lvl:1,rpm:0,air:0,cellF:0,steam:0,drop:0,valve:0,flow:0,vial:0};
+ if(s===0){
+  o.lvl=p<.35?0:p<.8?ease((p-.35)/.45):1;
+  o.steam=p<.08?p/.08:p<.34?1:p<.46?1-(p-.34)/.12:0;
+  o.cellF=p<.84?0:.15*ease((p-.84)/.16);
+  o.drop=(p>.8&&p<.97)?1:0;
+ }else if(s===1){o.rpm=st.rpm;o.air=st.air/100;o.cellF=.15+.4*ease(p)}
+ else if(s===2){o.rpm=st.rpm;o.air=st.air/100;o.cellF=.55+.4*ease(p)}
+ else{
+  o.lvl=p<.12?1:1-.55*ease((p-.12)/.76);
+  o.rpm=st.rpm*.3;o.cellF=.95;
+  o.valve=p>.06?1:0;
+  o.flow=(p>.1&&p<.92)?1:0;
+  o.vial=ease((p-.1)/.8);
+ }
+ return o;
+}
+function stepSim(dt,o){
+ var s=st.step,p=st.p;
+ if(s===0){
+  sim.temp=p<.35?25:25+12*ease((p-.35)/.65);sim.ph=7;sim.dox=100;sim.heat=p>.35&&p<.97;sim.base=false;sim.boost=false;return;
+ }
+ if(s===3){sim.temp=37;sim.ph=7;sim.dox=41;sim.heat=false;sim.base=false;sim.boost=false;return;}
+ if(!dt)return;
+ var cf=sim.cl,au=st.auto,rpmF=o.rpm/400,sp=st.temp;
+ sim.temp+=((sim.heat?1:0)-.03*(sim.temp-25)+(Math.random()-.5)*.04)*dt;
+ if(au){if(sim.temp<sp-.15)sim.heat=true;else if(sim.temp>sp+.1)sim.heat=false}else sim.heat=false;
+ sim.ph-=(.03*cf)*dt+(Math.random()-.5)*.0008;
+ if(au){if(sim.ph<6.95)sim.base=true;if(sim.base){sim.ph+=.2*dt;if(sim.ph>7.03)sim.base=false}}else sim.base=false;
+ if(au){if(sim.dox<38)sim.boost=true;else if(sim.dox>43)sim.boost=false}else sim.boost=false;
+ var eff=sim.boost?Math.max(o.air,.95):o.air;
+ var k=(.03+.14*eff)*(.4+1.2*rpmF);
+ sim.dox+=(k*(100-sim.dox)-7*cf)*dt;
+ sim.dox=clamp(sim.dox,0,100);
+}
+function calcHealth(dt){
+ var s=st.step;
+ if(s!==1&&s!==2){sim.health+=(1-sim.health)*Math.min(1,dt*1.5);sim.lim='';return}
+ var t=sim.temp,rpm=st.rpm;
+ var ft=(t>=35&&t<=38.5)?1:(t<35?clamp(1-(35-t)/9,.05,1):clamp(1-(t-38.5)/3,0,1));
+ var fp=clamp(1-(Math.abs(sim.ph-7)-.15)/.6,0,1);
+ var fd=sim.dox>=25?1:clamp(sim.dox/25,0,1);
+ var fs=rpm<=300?1:clamp(1-(rpm-300)/120,.05,1);
+ var fm=rpm<100?.6:1;
+ var arr=[[ft,'دما'],[fp,'pH'],[fd,'کمبود اکسیژن'],[fs,'نیروی هم‌زن'],[fm,'اختلاط ضعیف']];
+ var m=1,nm='';
+ arr.forEach(function(a){if(a[0]<m){m=a[0];nm=a[1]}});
+ sim.lim=m<.85?nm:'';
+ sim.health+=(m-sim.health)*Math.min(1,dt*.7);
+}
+function fxSet(id,cls,txt){
+ var key=cls+'|'+txt;if(fxCache[id]===key)return;fxCache[id]=key;
+ var e=$(id);e.className='fx '+cls;e.querySelector('span').textContent=txt;
+}
+function updateFx(){
+ var r=st.rpm,a=st.air,t=st.temp,au=st.auto;
+ if(r<100)fxSet('#fxRpm','warn','خیلی آرام است: غذا و اکسیژن خوب پخش نمی‌شود، سلول‌ها ته ظرف جمع می‌شوند و رشدشان کند می‌شود.');
+ else if(r<=300)fxSet('#fxRpm','good','مناسب است: اختلاط خوب و اکسیژن‌رسانی خوب، بدون آسیب به سلول‌ها.');
+ else if(r<=350)fxSet('#fxRpm','warn','تند است: اکسیژن بیشتر حل می‌شود، اما نیروی برشی (کشیدگی و ساییدگی ناشی از چرخش تند مایع) غشای نازک سلول‌ها را زیر فشار می‌گذارد.');
+ else fxSet('#fxRpm','bad','خیلی تند است: نیروی برشی سلول‌ها را پاره می‌کند و تعداد سلول‌های زنده افت می‌کند.');
+ if(a===0)fxSet('#fxAir',au?'warn':'bad',au?'قطع شد: اکسیژن فقط از سطح مایع وارد می‌شود، اما کنترل خودکار دارد با هوای اضافه جبران می‌کند. برای دیدن اثر واقعی، کنترل خودکار را خاموش کن.':'قطع شد: اکسیژن فقط از سطح مایع وارد می‌شود و خیلی زود تمام می‌شود؛ سلول‌ها خفه می‌شوند.');
+ else if(a<25)fxSet('#fxAir','warn','کم است: وقتی سلول‌ها زیاد شوند، اکسیژن کم می‌آورد'+(au?' و کنترل خودکار هوای بیشتری وارد می‌کند.':'.'));
+ else if(a<=80)fxSet('#fxAir','good','مناسب است: اکسیژن به اندازهٔ کافی به سلول‌ها می‌رسد.');
+ else fxSet('#fxAir','warn','زیاد است: اکسیژن فراوان است، اما حباب زیاد کف می‌سازد و برای بعضی سلول‌ها استرس دارد.');
+ if(t<33)fxSet('#fxTemp','warn','سرد است: واکنش‌های داخل سلول کند می‌شوند و رشد خیلی کم است.');
+ else if(t<35)fxSet('#fxTemp','warn','کمی سرد است: رشد سلول‌ها کمی کند می‌شود.');
+ else if(t<=38.5)fxSet('#fxTemp','good','مناسب است: نزدیک دمای بدن، بهترین دما برای رشد سلول‌های پستانداران.');
+ else if(t<=41)fxSet('#fxTemp','warn','کمی گرم است: رشد سریع‌تر می‌شود، اما سلول‌ها استرس می‌گیرند.');
+ else fxSet('#fxTemp','bad','خیلی گرم است: پروتئین‌های سلول خراب می‌شوند و سلول‌ها می‌میرند.');
+ if(au)fxSet('#fxAuto','good','روشن است: هر انحراف را خودش اصلاح می‌کند (گرمکن، باز برای pH، هوای بیشتر).');
+ else{
+  var tOk=Math.abs(sim.temp-st.temp)<1.2,pOk=Math.abs(sim.ph-7)<.15,dOk=sim.dox>=25,bad=[];
+  if(!tOk)bad.push('دما');if(!pOk)bad.push('pH');if(!dOk)bad.push('اکسیژن');
+  if(bad.length&&(st.step===1||st.step===2))fxSet('#fxAuto','bad','خاموش است و این‌ها دارند از حد خارج می‌شوند: '+bad.join('، ')+'. با روشن کردنش دوباره اصلاح می‌شوند.');
+  else fxSet('#fxAuto','warn','خاموش است: دما، pH و اکسیژن آزادانه تغییر می‌کنند. چند ثانیه صبر کن و ببین چه می‌شود.');
+ }
+}
+function updateOutcome(){
+ var h=sim.health,lim=sim.lim?' (مشکل اصلی: '+sim.lim+')':'';
+ $('#vHealth').textContent=fa(Math.round(h*100),0);
+ $('#healthBar').style.width=Math.round(h*100)+'%';
+ $('#vYield').textContent=fa(Math.round(sim.yld*100),0);
+ $('#yieldBar').style.width=Math.round(sim.yld*100)+'%';
+ if(h>.8)fxSet('#fxHealth','good','سلول‌ها سالم‌اند و خوب رشد می‌کنند.');
+ else if(h>.5)fxSet('#fxHealth','warn','سلول‌ها زیر فشارند و رشدشان کند شده'+lim+'.');
+ else if(h>.25)fxSet('#fxHealth','bad','وضع بد است: بخشی از سلول‌ها دارند می‌میرند'+lim+'.');
+ else fxSet('#fxHealth','bad','کشت دارد از بین می‌رود'+lim+'.');
+}
+var first=true;
+function spawnBubble(b,init){
+ b.x0=260+(Math.random()-.5)*132;b.r=2+Math.random()*5;b.vy=48+Math.random()*52;b.f=2+Math.random()*3;b.amp=2+Math.random()*5;b.ph=Math.random()*6.28;
+ b.y=init?lerp(Math.max(surfY,470),736,Math.random()):714+Math.random()*12;b.on=true;
+}
+function render(dt){
+ var o=targets(),s=st.step;
+ var mult=(s===1||s===2)?(.12+.88*sim.health):1;
+ if(st.snap){sim.cl=o.cellF*mult;st.snap=false}else sim.cl+=(o.cellF*mult-sim.cl)*Math.min(1,dt*1.2);
+ stepSim(dt,o);calcHealth(dt);
+ if(dt&&(s===1||s===2))sim.yld=Math.min(1,sim.yld+sim.cl*sim.health*dt/16);
+ surfY=790-o.lvl*338;
+ var lvlOn=o.lvl>.03;
+ var rpmF=o.rpm/400;
+ var wv=Math.sin(st.time*3)*(.5+rpmF*2);
+ var lb=$('#liqBody'),ls=$('#liqShade'),sf=$('#surf'),sh=$('#surfHi'),sw=$('#swirl');
+ var h=Math.max(0,800-surfY);
+ lb.setAttribute('y',surfY);lb.setAttribute('height',h);
+ ls.setAttribute('y',surfY);ls.setAttribute('height',h);
+ sf.setAttribute('cy',surfY);sf.setAttribute('ry',(24+wv).toFixed(2));sf.setAttribute('opacity',lvlOn?1:0);
+ sh.setAttribute('cy',surfY-1);sh.setAttribute('opacity',lvlOn?.24:0);
+ sw.setAttribute('cy',surfY+1);sw.setAttribute('opacity',(lvlOn&&o.rpm>0)?Math.min(.9,.25+rpmF*1.2):0);
+ st.swirl-=dt*o.rpm*.35;sw.setAttribute('stroke-dashoffset',st.swirl.toFixed(1));
+
+ /* impellers */
+ var om=o.rpm*.0125;st.angle+=om*dt;
+ blades.forEach(function(bl,bi){
+  for(var k=0;k<4;k++){
+   var a=st.angle+k*Math.PI/2+bi*.6,x=260+36*Math.sin(a),z=Math.cos(a),w=5+19*Math.abs(z);
+   var r=bl.rects[k];
+   r.setAttribute('x',(x-w/2).toFixed(2));r.setAttribute('width',w.toFixed(2));
+   r.setAttribute('opacity',(.55+.45*(z+1)/2).toFixed(2));
+  }
+ });
+
+ /* bubbles */
+ var airE=clamp(Math.max(o.air,sim.boost?.8:0)*(sim.boost?1.2:1),0,1);
+ var nAct=Math.round(bubbles.length*airE);
+ for(var i=0;i<bubbles.length;i++){
+  var b=bubbles[i];
+  if(i>=nAct||!lvlOn){b.on=false;b.el.setAttribute('opacity',0);continue}
+  if(!b.on){if(!b.seen){spawnBubble(b,true);b.seen=true}else{b.wait-=dt;if(b.wait>0){b.el.setAttribute('opacity',0);continue}spawnBubble(b,false);b.wait=Math.random()*1.5}}
+  b.y-=b.vy*dt*(.6+airE*.9);
+  if(b.y<surfY+2){b.on=false;b.wait=Math.random()*.8;b.el.setAttribute('opacity',0);continue}
+  var bx=b.x0+Math.sin(st.time*b.f+b.ph)*b.amp;
+  b.el.setAttribute('cx',bx.toFixed(1));b.el.setAttribute('cy',b.y.toFixed(1));b.el.setAttribute('r',b.r.toFixed(1));b.el.setAttribute('opacity',.92);
+ }
+
+ /* cells */
+ var nc=Math.round(cells.length*sim.cl);
+ var cbad=(s===1||s===2)&&sim.health<.45;
+ if(cbad!==sim.cellBad){sim.cellBad=cbad;for(var cb=0;cb<cells.length;cb++)cells[cb].el.setAttribute('fill',cbad?'#b9694c':'#ffe9b0')}
+ for(var j=0;j<cells.length;j++){
+  var c=cells[j];
+  if(j>=nc||o.lvl<.06){c.el.setAttribute('opacity',0);continue}
+  var cw=o.rpm>0?om*(.35+.65*c.k):.12;
+  c.a+=cw*dt;
+  c.yn=clamp(c.yn+Math.sin(st.time*c.f+c.ph)*.03*dt,0,1);
+  var cy=lerp(surfY+9,734,c.yn),dz=Math.sin(c.a),cx=260+c.R*Math.cos(c.a);
+  c.el.setAttribute('cx',cx.toFixed(1));c.el.setAttribute('cy',cy.toFixed(1));
+  c.el.setAttribute('r',(c.s*(.78+.3*dz)).toFixed(2));c.el.setAttribute('opacity',(.55+.4*(dz+1)/2).toFixed(2));
+ }
+
+ /* steam + drops */
+ for(var m=0;m<steam.length;m++){
+  var sp=steam[m],ph=(st.time*.33+sp.o)%1;
+  var sa=o.steam*(1-ph)*.5*(ph>.05?1:ph/.05);
+  sp.el.setAttribute('cx',(sp.x+Math.sin(ph*6+sp.o*9)*16).toFixed(1));
+  sp.el.setAttribute('cy',(742-ph*390).toFixed(1));
+  sp.el.setAttribute('r',(9+ph*24).toFixed(1));
+  sp.el.setAttribute('opacity',o.steam>0?sa.toFixed(3):0);
+ }
+ for(var d=0;d<drops.length;d++){
+  var dp=(st.time*.95+d/drops.length)%1;
+  drops[d].setAttribute('cx',372);drops[d].setAttribute('cy',(342+dp*(surfY-342)).toFixed(1));
+  drops[d].setAttribute('opacity',o.drop&&surfY>360?1:0);
+ }
+
+ /* glows & LEDs */
+ var heatOn=sim.heat&&(s===0||s===1||s===2);
+ $('#heatGlow').setAttribute('opacity',heatOn?(.5+.25*Math.sin(st.time*6)).toFixed(2):0);
+ var pulse=(st.time*1.1)%1;
+ ['#pg1','#pg2'].forEach(function(id,ix){
+  var e=$(id),on=(s===2);
+  e.setAttribute('r',(8+10*((pulse+ix*.4)%1)).toFixed(1));
+  e.setAttribute('opacity',on?(1-((pulse+ix*.4)%1)).toFixed(2):0);
+ });
+ $('#motorLed').setAttribute('fill',o.rpm>0?'#46d39a':'#6b7683');
+ $('#baseLed').setAttribute('fill',sim.base&&s>0&&s<3?'#7fd0ff':'#6b7683');
+ $('#airLed').setAttribute('fill',sim.boost&&s>0&&s<3?'#7fd0ff':'#6b7683');
+
+ /* tube dots: base (tube 1, bottle -> vessel), air (tube 2) */
+ for(var q=0;q<tdots.length;q++){
+  var td=tdots[q],tt=1-((st.time*.9+q/tdots.length)%1);
+  var p1=bez(T1[0],T1[1],T1[2],T1[3],tt),p2=bez(T2[0],T2[1],T2[2],T2[3],tt);
+  td.a.setAttribute('cx',p1[0].toFixed(1));td.a.setAttribute('cy',p1[1].toFixed(1));td.a.setAttribute('opacity',sim.base&&s>0&&s<3?1:0);
+  td.b.setAttribute('cx',p2[0].toFixed(1));td.b.setAttribute('cy',p2[1].toFixed(1));td.b.setAttribute('opacity',sim.boost&&s>0&&s<3?1:0);
+ }
+
+ /* harvest */
+ var vt=o.valve?90:0;st.vAng+=(vt-st.vAng)*Math.min(1,dt*4);
+ $('#valve').setAttribute('transform','rotate('+st.vAng.toFixed(1)+' 438 690)');
+ var L1=92,L2=54,LT=L1+L2;
+ for(var f=0;f<flows.length;f++){
+  var u=(st.time*80+f*LT/flows.length)%LT,fx,fy;
+  if(u<L1){fx=392+u;fy=690}else{fx=484;fy=690+(u-L1)}
+  flows[f].setAttribute('cx',fx.toFixed(1));flows[f].setAttribute('cy',fy.toFixed(1));
+  flows[f].setAttribute('opacity',(o.flow&&o.lvl>.02)?1:0);
+ }
+ var vh=58*o.vial*(.2+.8*sim.yld);
+ $('#vialFill').setAttribute('y',(806-vh).toFixed(1));$('#vialFill').setAttribute('height',vh.toFixed(1));
+
+ /* readouts */
+ $('#vTemp').textContent=fa(sim.temp,1);
+ $('#vPh').textContent=fa(sim.ph,2);
+ $('#vDo').textContent=fa(Math.round(sim.dox),0);
+ var cp=Math.round(sim.cl*100);
+ $('#vCell').textContent=fa(cp,0);
+ $('#cellBar').style.width=cp+'%';
+ var act12=(s===1||s===2);
+ var tOk=Math.abs(sim.temp-st.temp)<1.2,pOk=Math.abs(sim.ph-7)<.15,dOk=sim.dox>=25;
+ if(s===0)chip('#cHeat',sim.heat?'گرمکن روشن':'گرمکن خاموش',sim.heat?'on':'ok');
+ else if(act12)chip('#cHeat',sim.heat?'گرمکن روشن':(tOk?'دما پایدار':(sim.temp<st.temp?'دما افت کرده':'دما بالا رفته')),sim.heat?'on':(tOk?'ok':'bad'));
+ else chip('#cHeat','غیرفعال','');
+ chip('#cPh',act12?(sim.base?'در حال افزودن باز':(pOk?'پایدار':(sim.ph<7?'اسیدی شده':'بازی شده'))):'غیرفعال',act12?(sim.base?'on':(pOk?'ok':'bad')):'');
+ chip('#cDo',act12?(sim.boost?'هوا بیشتر شد':(dOk?'عادی':'کمبود اکسیژن')):'غیرفعال',act12?(sim.boost?'on':(dOk?'ok':'bad')):'');
+ updateOutcome();updateFx();
+ $('.step[aria-current="step"]').style.setProperty('--p',(st.p*100).toFixed(1)+'%');
+ var g=(st.step+st.p)/4;
+ $('#dot').setAttribute('cx',(g*CH.w).toFixed(1));
+ $('#dot').setAttribute('cy',(CH.y0-dens(g)*(CH.y0-CH.y1)).toFixed(1));
+}
+var chipCache={};
+function chip(sel,txt,cls){
+ var key=sel+txt+cls;if(chipCache[sel]===key)return;chipCache[sel]=key;
+ var e=$(sel);e.className='chip'+(cls?' '+cls:'');e.querySelector('span').textContent=txt;
+}
+
+/* ---------- loop ---------- */
+var last=performance.now();
+function frame(now){
+ var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!st.playing)dt=0;
+ if(dt){
+  st.time+=dt;st.p+=dt*1000/DUR[st.step];
+  if(st.free&&(st.step===1||st.step===2)){if(st.p>.97)st.p=.97}
+  else if(st.p>=1){var n=(st.step+1)%4;setStep(n)}
+ }
+ render(dt);
+ requestAnimationFrame(frame);
+}
+
+/* ---------- UI wiring ---------- */
+function syncPlay(){
+ $('#play').setAttribute('aria-pressed',st.playing?'true':'false');
+ $('#icoPlay').hidden=st.playing;$('#icoPause').hidden=!st.playing;
+ $('#playTxt').textContent=st.playing?'توقف':'پخش';
+}
+$('#play').addEventListener('click',function(){st.playing=!st.playing;syncPlay()});
+function readCtl(){
+ st.rpm=+$('#rpm').value;st.air=+$('#air').value;st.temp=+$('#temp').value;st.auto=$('#auto').checked;
+ $('#rpmOut').textContent=fa(st.rpm,0)+' دور در دقیقه';
+ $('#airOut').textContent=fa(st.air,0)+'٪';
+ $('#tempOut').textContent=fa(st.temp,1)+' °C';
+ $('#gTemp').textContent='هدف: '+fa(st.temp,1);
+}
+function interact(){
+ if(st.step===0||st.step===3)setStep(2);
+ st.free=true;$('#freeBar').hidden=false;
+}
+function leaveFree(){st.free=false;$('#freeBar').hidden=true}
+function setCtl(id,v){$('#'+id).value=v}
+function preset(k){
+ if(k==='fast')setCtl('rpm',400);
+ else if(k==='noair'){setCtl('air',0);$('#auto').checked=false}
+ else if(k==='hot')setCtl('temp',43);
+ else if(k==='manual')$('#auto').checked=false;
+ else{setCtl('rpm',200);setCtl('air',50);setCtl('temp',37);$('#auto').checked=true}
+ readCtl();interact();
+}
+document.querySelectorAll('.step').forEach(function(b){b.addEventListener('click',function(){leaveFree();setStep(+b.getAttribute('data-i'))})});
+['rpm','air','temp','auto'].forEach(function(id){$('#'+id).addEventListener('input',function(){readCtl();interact()});$('#'+id).addEventListener('change',function(){readCtl();interact()})});
+document.querySelectorAll('.try-b').forEach(function(b){b.addEventListener('click',function(){preset(b.getAttribute('data-p'))})});
+$('#resume').addEventListener('click',leaveFree);
+readCtl();syncPlay();onStep();
+layoutTags();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutTags);
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

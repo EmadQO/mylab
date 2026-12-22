@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سانتریفیوژ در حرکت</title>
+<meta name="claude:search" content="انیمیشن آموزشی فارسی سانتریفیوژ که چیدن لوله‌ها، بستن درب، چرخش و جدا شدن خون به پلاسما و گلبول‌ها را نشان می‌دهد. می‌توان سرعت، زمان، دما، خنک‌کننده و تعادل لوله‌ها را عوض کرد و اثرش را روی کیفیت جداسازی و سلامت نمونه دید. شبیه یک شبیه‌ساز ساده است.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a large realistic bioreactor on a soft lit stage, with a quiet hairline control panel beside it. Teal = control, warm coral = culture medium. */
+:root{
+  --bg:#edf2f6; --surface:#ffffff; --fg:#0f2a4a; --muted:#46607a;
+  --teal:#0e7c86; --teal-ink:#0b6870; --warm:#e8805a; --warm-ink:#a8481f;
+  --line:#c9d6e2; --halo:#ffffff; --ring:rgba(14,124,134,.28);
+  --chip:#e4ebf2; --pill:rgba(255,255,255,.95); --shadow:0 18px 50px rgba(15,42,74,.12);
+  --good:#1c8a5c; --bad:#c0392b; --bad-ink:#fff; --cell:#ffe9b0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08141f; --surface:#0f2233; --fg:#e7eff6; --muted:#9db3c7;
+    --teal:#4cc2cb; --teal-ink:#6fd3da; --warm:#f29a76; --warm-ink:#f6b08f;
+    --line:#25415a; --halo:#1a3a52; --ring:rgba(76,194,203,.3);
+    --chip:#18304a; --pill:rgba(15,34,51,.94); --shadow:0 18px 50px rgba(0,0,0,.45);
+    --good:#4fd39b; --bad:#f07a68; --bad-ink:#2a0a05; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08141f; --surface:#0f2233; --fg:#e7eff6; --muted:#9db3c7;
+  --teal:#4cc2cb; --teal-ink:#6fd3da; --warm:#f29a76; --warm-ink:#f6b08f;
+  --line:#25415a; --halo:#1a3a52; --ring:rgba(76,194,203,.3);
+  --chip:#18304a; --pill:rgba(15,34,51,.94); --shadow:0 18px 50px rgba(0,0,0,.45);
+  --good:#4fd39b; --bad:#f07a68; --bad-ink:#2a0a05; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px;line-height:1.75;
+  padding-block:22px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1140px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal-ink);font-weight:600;font-size:15px}
+.eyebrow i{display:block;width:38px;height:3px;background:var(--teal);border-radius:2px}
+h1{margin:2px 0 6px;font-size:clamp(40px,9vw,76px);line-height:1.15;font-weight:800;letter-spacing:-1px;text-wrap:balance}
+.lede{margin:0 0 22px;max-width:60ch;color:var(--muted);font-size:17px}
+.wrap{display:grid;gap:22px}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start;gap:40px}.stage{position:sticky;top:16px}}
+
+/* stage */
+.stage{position:relative;border-radius:34px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+  background:radial-gradient(circle at 50% 44%,var(--halo) 0%,transparent 66%),var(--surface)}
+.stage::before{content:"";position:absolute;left:50%;top:44%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid var(--ring);pointer-events:none}
+.stage::after{content:"";position:absolute;left:50%;top:44%;width:100%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--ring);opacity:.7;pointer-events:none}
+.stage svg{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:90vh}
+.play{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);
+  font:600 15px/1 'Vazirmatn',Tahoma,sans-serif;padding:12px 18px 12px 16px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 6px 18px rgba(15,42,74,.15)}
+.play:hover{border-color:var(--teal)}
+.play:focus-visible,.step:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.play svg{width:18px;height:18px;max-height:none}
+.tag{opacity:0;transition:opacity .6s ease}
+.tag.on{opacity:1}
+.tag rect{fill:var(--pill);stroke:var(--teal);stroke-width:1.3}
+.tag text{fill:var(--fg);font:700 13px 'Vazirmatn',Tahoma,sans-serif}
+.tag line{stroke:var(--teal);stroke-width:1.5}
+.tag circle{fill:var(--surface);stroke:var(--teal);stroke-width:2.2}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--line)}
+.step{position:relative;text-align:right;background:none;border:0;padding:14px 8px 10px 4px;cursor:pointer;color:var(--muted);font:600 14px/1.45 'Vazirmatn',Tahoma,sans-serif;min-height:68px}
+.step b{display:block;font-size:34px;font-weight:300;line-height:1.1;color:var(--muted)}
+.step::after{content:"";position:absolute;right:0;top:-2.5px;height:3.5px;width:0;background:var(--teal);border-radius:2px}
+.step[aria-current="step"]{color:var(--fg)}
+.step[aria-current="step"] b{color:var(--teal)}
+.step[aria-current="step"]::after{width:var(--p,0%)}
+.step:hover{color:var(--fg)}
+
+/* caption */
+.caption{padding:18px 0 6px;transition:opacity .35s ease,transform .35s ease}
+.caption.swap{opacity:0;transform:translateY(6px)}
+.caption h2{margin:0 0 6px;font-size:30px;font-weight:800;line-height:1.35}
+.caption p{margin:0 0 12px;font-size:17px;line-height:1.95;color:var(--fg)}
+.tip{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.8;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.tip strong{color:var(--warm-ink);white-space:nowrap}
+
+/* gauges */
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:10px}
+.gauge{padding:14px 0 12px;border-top:1.5px solid var(--line);min-width:0}
+.g-label{font-size:14.5px;font-weight:600;color:var(--muted)}
+.g-val{display:flex;align-items:baseline;gap:6px;font-size:44px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}
+.g-val small{font-size:16px;color:var(--muted);font-weight:400}
+.g-target{font-size:13.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 12px 3px 10px;font-size:13.5px;font-weight:600;min-height:28px;transition:background .25s,color .25s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--muted);transition:background .25s}
+.chip.on{background:var(--warm);color:#2a1206}
+.chip.on i{background:#2a1206}
+.chip.ok{color:var(--good)}
+.chip.ok i{background:var(--good)}
+.chip.bad{background:var(--bad);color:var(--bad-ink)}
+.chip.bad i{background:var(--bad-ink)}
+.bar{height:8px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--warm));border-radius:5px}
+
+/* lab */
+.lab{margin-top:16px;padding-top:20px;border-top:1.5px solid var(--line)}
+.lab h3{margin:0 0 4px;font-size:26px;font-weight:800;line-height:1.4}
+.lab-p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.9;max-width:62ch}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.try-b{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 16px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.try-b:hover{border-color:var(--teal)}
+.try-b:focus-visible,.free button:focus-visible,.sw input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--chip);border-radius:16px;padding:8px 14px;font-size:14px;line-height:1.7;margin-bottom:10px}
+.free[hidden]{display:none}
+.free button{min-height:40px;border:1px solid var(--teal);background:transparent;color:var(--teal-ink);border-radius:999px;padding:4px 14px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.ctl{padding:12px 0 14px;border-top:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:16px}
+.ctl output{color:var(--teal-ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28px}
+.fx{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.85;margin:0;color:var(--fg)}
+.fx i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--muted)}
+.fx.good i{background:var(--good)}
+.fx.warn i{background:#d99a1e}
+.fx.bad i{background:var(--bad)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;min-height:44px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--teal);margin:0}
+.outcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;border-top:1.5px solid var(--line);padding-top:12px;margin-top:2px}
+.out{min-width:0;padding-bottom:6px}
+.note{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.8}
+@media (max-width:480px){.outcome{grid-template-columns:1fr}.g-val{font-size:38px}}
+
+/* chart */
+.chart{margin-top:18px;padding-top:14px;border-top:1.5px solid var(--line)}
+.chart h3{margin:0 0 2px;font-size:19px;font-weight:800}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font:400 11.5px 'Vazirmatn',Tahoma,sans-serif;fill:var(--muted)}
+.foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
+@media (prefers-reduced-motion: reduce){.caption,.tag,.chip,.chip i{transition:none}}
+
+.alert{position:absolute;z-index:2;right:14px;bottom:14px;max-width:62%;background:var(--bad);color:var(--bad-ink);border-radius:14px;padding:8px 14px;font-size:14px;line-height:1.6;font-weight:600}
+.alert[hidden]{display:none}
+</style>
+</head>
+<body>
+<a href="./" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<div class="app" dir="rtl" lang="fa">
+<header>
+<h1>سانتریفیوژ در حرکت</h1>
+<p class="lede">ببین داخل سانتریفیوژ چه خبر است؛ از چیدن لوله‌ها تا جدا شدن خون. بعد خودت پشت دستگاه بنشین و ببین هر تغییر چه اثری دارد.</p>
+</header>
+
+<div class="wrap">
+
+<section class="stage" aria-label="انیمیشن سانتریفیوژ">
+<svg id="scene" viewBox="0 0 600 720" role="img" aria-label="سانتریفیوژ رومیزی با روتور و لوله‌های خون، و نمای نزدیک یک لوله که لایه‌های خون در آن جدا می‌شوند">
+<defs>
+<linearGradient id="steel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7f8b97"/><stop offset=".18" stop-color="#e6ecf1"/><stop offset=".38" stop-color="#fff"/><stop offset=".62" stop-color="#a9b4bf"/><stop offset=".86" stop-color="#6b7683"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>
+<linearGradient id="steelDark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2c333b"/><stop offset=".3" stop-color="#7d8894"/><stop offset=".5" stop-color="#b9c1c9"/><stop offset=".75" stop-color="#555f6a"/><stop offset="1" stop-color="#262d34"/></linearGradient>
+<linearGradient id="bodyG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b5c0ca"/><stop offset=".14" stop-color="#e9eef2"/><stop offset=".42" stop-color="#fbfcfd"/><stop offset=".78" stop-color="#d3dce3"/><stop offset="1" stop-color="#97a4b0"/></linearGradient>
+<linearGradient id="topG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d6dee5"/><stop offset="1" stop-color="#f6f9fb"/></linearGradient>
+<radialGradient id="bowlG" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#3a4856"/><stop offset="1" stop-color="#10171e"/></radialGradient>
+<linearGradient id="lidG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfdbe4"/><stop offset="1" stop-color="#eef3f7"/></linearGradient>
+<linearGradient id="panelG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a3947"/><stop offset="1" stop-color="#161f29"/></linearGradient>
+<filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5"/></filter>
+<clipPath id="tubeClip"><path d="M477 140 H513 V236 A18 18 0 0 1 477 236 Z"/></clipPath>
+</defs>
+
+<g id="dev" transform="translate(70 60) scale(.78)">
+<ellipse cx="250" cy="772" rx="236" ry="20" fill="#0f2a4a" opacity=".38" filter="url(#blur)"/>
+<rect x="84" y="736" width="60" height="14" rx="6" fill="#2c333b"/>
+<rect x="356" y="736" width="60" height="14" rx="6" fill="#2c333b"/>
+<path d="M50 340 V690 Q50 740 100 740 H400 Q450 740 450 690 V340 Z" fill="url(#bodyG)"/>
+<ellipse cx="250" cy="338" rx="200" ry="62" fill="url(#topG)" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<ellipse cx="250" cy="340" rx="178" ry="50" fill="#1a232d"/>
+<ellipse cx="250" cy="342" rx="168" ry="44" fill="url(#bowlG)"/>
+
+<!-- rotor -->
+<ellipse cx="250" cy="344" rx="152" ry="41" fill="url(#steelDark)"/>
+<ellipse cx="250" cy="340" rx="150" ry="40" fill="url(#steel)"/>
+<ellipse cx="250" cy="340" rx="132" ry="34" fill="none" stroke="#2b343d" stroke-opacity=".25" stroke-width="2"/>
+<g id="spokesG"></g>
+<ellipse id="blurRing" cx="250" cy="340" rx="118" ry="30" fill="none" stroke="#c4443a" stroke-width="26" stroke-opacity=".5" opacity="0"/>
+<g id="tubesG"></g>
+<ellipse cx="250" cy="338" rx="26" ry="9" fill="url(#steelDark)"/>
+<ellipse cx="250" cy="335" rx="20" ry="6.5" fill="url(#steel)"/>
+
+<!-- lid -->
+<rect x="90" y="276" width="320" height="12" rx="6" fill="url(#steelDark)"/>
+<path id="lid" d="M90 282 L410 282 L382 112 L118 112 Z" fill="url(#lidG)" fill-opacity=".85" stroke="#7d8894" stroke-width="2.5" stroke-linejoin="round"/>
+<rect id="lidHandle" x="220" y="108" width="60" height="10" rx="5" fill="url(#steelDark)"/>
+
+<!-- front panel -->
+<rect x="84" y="508" width="332" height="206" rx="26" fill="url(#panelG)"/>
+<rect x="104" y="530" width="198" height="128" rx="12" fill="#08121b" stroke="#3b4d5e" stroke-width="2"/>
+<g direction="ltr" font-family="'DejaVu Sans Mono',Consolas,monospace" font-weight="700">
+<text id="dRpm" x="118" y="578" font-size="38" fill="#5be3d0">0000</text>
+<text x="288" y="578" font-size="14" fill="#7fa3b3" text-anchor="end">RPM</text>
+<text id="dTime" x="118" y="618" font-size="30" fill="#5be3d0">10:00</text>
+<text x="288" y="618" font-size="14" fill="#7fa3b3" text-anchor="end">MIN</text>
+<text id="dTemp" x="118" y="648" font-size="17" fill="#8bd0ff">04.0°C</text>
+<text id="dRcf" x="288" y="648" font-size="17" fill="#ffd98a" text-anchor="end">0 xg</text>
+</g>
+<circle cx="352" cy="566" r="26" fill="url(#steel)"/>
+<circle cx="352" cy="566" r="19" fill="url(#steelDark)"/>
+<rect x="349.5" y="549" width="5" height="14" rx="2.5" fill="#fff"/>
+<circle id="ledRun" cx="340" cy="636" r="22" fill="#1f8a5b"/>
+<circle id="ledRunGlow" cx="340" cy="636" r="26" fill="none" stroke="#46d39a" stroke-width="6" opacity="0" filter="url(#glow)"/>
+<path d="M334 626 L334 646 L351 636 Z" fill="#e6fff4"/>
+<circle id="ledStop" cx="390" cy="636" r="22" fill="#b9433a"/>
+<rect x="381" y="627" width="18" height="18" rx="3" fill="#ffe9e6"/>
+<circle id="ledLock" cx="130" cy="689" r="6" fill="#6b7683"/>
+<text x="144" y="694" font-size="13" fill="#9fb0c0" font-family="'Vazirmatn',Tahoma,sans-serif">قفل درب</text>
+<circle id="ledCool" cx="300" cy="689" r="6" fill="#6b7683"/>
+<text x="314" y="694" font-size="13" fill="#9fb0c0" font-family="'Vazirmatn',Tahoma,sans-serif">خنک‌کننده</text>
+</g>
+
+<!-- close-up inset -->
+<g id="inset">
+<line x1="414" y1="240" x2="360" y2="318" stroke="#0e7c86" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="360" cy="318" r="5" style="fill:var(--surface)" stroke="#0e7c86" stroke-width="2.2"/>
+<circle cx="495" cy="205" r="104" fill="none" stroke="#0e7c86" stroke-opacity=".28" stroke-dasharray="4 5"/>
+<circle cx="495" cy="205" r="96" style="fill:var(--surface);fill-opacity:.9" stroke="#0e7c86" stroke-width="2.2"/>
+<g clip-path="url(#tubeClip)">
+<rect id="lqBase" x="477" y="150" width="36" height="102" fill="#a32b25"/>
+<rect id="lqPlasma" x="477" y="150" width="36" height="0" fill="#f2d37a"/>
+<rect id="lqBuffy" x="477" y="250" width="36" height="0" fill="#efe6d2"/>
+<rect id="lqPellet" x="477" y="252" width="36" height="0" fill="#6e0f12"/>
+</g>
+<path d="M477 140 H513 V236 A18 18 0 0 1 477 236 Z" fill="#fff" fill-opacity=".14" stroke="#9fb0bd" stroke-width="2.2"/>
+<rect x="481" y="146" width="5" height="96" rx="2.5" fill="#fff" opacity=".5"/>
+<rect x="473" y="122" width="44" height="20" rx="6" fill="#c4443a"/>
+<g direction="ltr" font-size="12.5" font-weight="700" style="fill:var(--fg)" font-family="'Vazirmatn',Tahoma,sans-serif">
+<text id="lbPlasma" x="521" y="170" opacity="0">پلاسما</text>
+<text id="lbBuffy" x="521" y="210" opacity="0">لایهٔ سفید</text>
+<text id="lbPellet" x="521" y="240" opacity="0">گلبول قرمز</text>
+</g>
+<text x="495" y="288" font-size="12" text-anchor="middle" style="fill:var(--muted)" font-family="'Vazirmatn',Tahoma,sans-serif">نمای نزدیک یک لولهٔ خون</text>
+</g>
+
+<g id="tags"></g>
+</svg>
+<div class="alert" id="alert" hidden role="alert">دستگاه به‌خاطر نامتعادل بودن لوله‌ها خودش را متوقف کرد.</div>
+<button class="play" id="play" type="button" aria-pressed="false">
+<svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+<svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
+<span id="playTxt">توقف</span>
+</button>
+</section>
+
+<section aria-label="مراحل و داده‌های زنده">
+<div class="steps" id="steps">
+<button class="step" type="button" data-i="0"><b>۱</b>چیدن لوله‌ها</button>
+<button class="step" type="button" data-i="1"><b>۲</b>بستن درب</button>
+<button class="step" type="button" data-i="2"><b>۳</b>چرخش</button>
+<button class="step" type="button" data-i="3"><b>۴</b>توقف و برداشت</button>
+</div>
+
+<div class="caption" id="caption" aria-live="polite">
+<h2 id="capTitle"></h2>
+<p id="capText"></p>
+<div class="tip"><strong>یعنی چی؟</strong><span id="capTip"></span></div>
+</div>
+
+<div class="gauges">
+<div class="gauge">
+<div class="g-label">سرعت چرخش</div>
+<div class="g-val"><span id="vRpm">۰</span><small>دور/دقیقه</small></div>
+<div class="g-target" id="gRpmT">سرعت تنظیم‌شده: ۳٬۵۰۰</div>
+<div class="chip" id="cRpm"><i></i><span>—</span></div>
+</div>
+<div class="gauge">
+<div class="g-label">نیروی گریز از مرکز</div>
+<div class="g-val"><span id="vRcf">۰</span><small>×g</small></div>
+<div class="g-target">چند برابر گرانش زمین</div>
+<div class="chip" id="cRcf"><i></i><span>—</span></div>
+</div>
+<div class="gauge">
+<div class="g-label">زمان باقی‌مانده</div>
+<div class="g-val"><span id="vTime">۱۰:۰۰</span><small>دقیقه</small></div>
+<div class="g-target" id="gTimeT">زمان تنظیم‌شده: ۱۰ دقیقه</div>
+<div class="chip" id="cTime"><i></i><span>—</span></div>
+</div>
+<div class="gauge">
+<div class="g-label">دمای نمونه</div>
+<div class="g-val"><span id="vTemp">۴٫۰</span><small>°C</small></div>
+<div class="g-target" id="gTempT">هدف: ۴</div>
+<div class="chip" id="cTemp"><i></i><span>—</span></div>
+</div>
+</div>
+
+<div class="lab">
+<h3>خودت پشت دستگاه بنشین</h3>
+<p class="lab-p">اسلایدرها را حرکت بده یا یکی از دکمه‌های زیر را بزن. زیر هر کنترل نوشته می‌شود این تغییر چه اثری دارد، و پایین‌تر می‌بینی جداسازی چقدر کامل است و نمونه چقدر سالم می‌ماند. وقتی دست به کنترل‌ها بزنی، دستگاه در مرحلهٔ چرخش می‌ماند تا اثرش را ببینی.</p>
+<div class="try" role="group" aria-label="آزمایش‌های آماده">
+<button class="try-b" type="button" data-p="fast">سرعت خیلی زیاد</button>
+<button class="try-b" type="button" data-p="short">زمان خیلی کم</button>
+<button class="try-b" type="button" data-p="hot">بدون خنک‌کننده، تند و طولانی</button>
+<button class="try-b" type="button" data-p="unbal">لوله‌ها نامتعادل</button>
+<button class="try-b" type="button" data-p="reset">بازگشت به حالت پیشنهادی</button>
+</div>
+<div class="free" id="freeBar" hidden><span>حالت آزمایش: دستگاه در مرحلهٔ چرخش می‌ماند. یک مرحله را انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
+
+<div class="ctl">
+<label for="rpm">سرعت چرخش <output id="rpmOut"></output></label>
+<input type="range" id="rpm" min="500" max="6500" step="100" value="3500">
+<p class="fx" id="fxRpm"><i></i><span></span></p>
+<p class="note">نیرو به مجذور سرعت بستگی دارد: دو برابر کردن سرعت، نیرو را چهار برابر می‌کند.</p>
+</div>
+<div class="ctl">
+<label for="tm">زمان چرخش <output id="tmOut"></output></label>
+<input type="range" id="tm" min="1" max="15" step="1" value="10">
+<p class="fx" id="fxTime"><i></i><span></span></p>
+</div>
+<div class="ctl">
+<label for="tp">دمای محفظه <output id="tpOut"></output></label>
+<input type="range" id="tp" min="4" max="25" step="1" value="4">
+<p class="fx" id="fxTemp"><i></i><span></span></p>
+</div>
+<div class="ctl">
+<label class="sw" for="cool"><input type="checkbox" id="cool" role="switch" checked><span>خنک‌کننده</span></label>
+<p class="fx" id="fxCool"><i></i><span></span></p>
+</div>
+<div class="ctl">
+<label class="sw" for="bal"><input type="checkbox" id="bal" role="switch" checked><span>تعادل لوله‌ها</span></label>
+<p class="fx" id="fxBal"><i></i><span></span></p>
+</div>
+
+<div class="outcome">
+<div class="out">
+<div class="g-label">کیفیت جداسازی</div>
+<div class="g-val"><span id="vQ">۰</span><small>٪</small></div>
+<div class="bar"><i id="qBar"></i></div>
+<p class="fx" id="fxQ"><i></i><span></span></p>
+</div>
+<div class="out">
+<div class="g-label">سلامت نمونه</div>
+<div class="g-val"><span id="vHealth">۱۰۰</span><small>٪</small></div>
+<div class="bar"><i id="healthBar"></i></div>
+<p class="fx" id="fxHealth"><i></i><span></span></p>
+</div>
+</div>
+</div>
+
+<div class="chart">
+<h3>جداسازی در طول زمان</h3>
+<p class="note" style="margin:0 0 6px">با سرعت فعلی، هر چه زمان بیشتر شود جداسازی بهتر می‌شود، اما کم‌کم کند می‌شود و زمان اضافه فایده‌ای ندارد.</p>
+<svg id="chart" viewBox="0 0 320 128" role="img" aria-label="نمودار جداسازی نسبت به زمان؛ منحنی صعودی که کم‌کم صاف می‌شود">
+<g stroke="var(--line)" stroke-dasharray="3 4"><line x1="106.7" y1="6" x2="106.7" y2="90"/><line x1="213.3" y1="6" x2="213.3" y2="90"/><line x1="0" y1="21.6" x2="320" y2="21.6"/></g>
+<line x1="0" y1="90" x2="320" y2="90" stroke="var(--line)" stroke-width="1.5"/>
+<line id="tline" x1="213" y1="6" x2="213" y2="90" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="area" fill="var(--teal)" opacity=".14"/>
+<path id="curve" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="dot" r="6.5" fill="var(--warm)" stroke="var(--surface)" stroke-width="2.5"/>
+<g class="ax"><text x="4" y="16">۹۰٪ جدا شده</text><text x="0" y="108" text-anchor="start">۰</text><text x="106.7" y="108" text-anchor="middle">۵</text><text x="213.3" y="108" text-anchor="middle">۱۰</text><text x="320" y="108" text-anchor="end">۱۵ دقیقه</text></g>
+</svg>
+</div>
+
+<p class="foot">این یک شبیه‌سازی آموزشی ساده است. عددها تقریبی‌اند و برای هر نمونه، روتور و دستگاه فرق می‌کنند. برای محاسبهٔ نیرو، شعاع روتور حدود ۱۰ سانتی‌متر فرض شده است.</p>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(s){return document.querySelector(s)}
+function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+function lerp(a,b,t){return a+(b-a)*t}
+var nf={};function fa(n,d){if(!nf[d])nf[d]=new Intl.NumberFormat('fa-IR',{minimumFractionDigits:d,maximumFractionDigits:d});return nf[d].format(n)}
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function hex(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+function mix(a,b,t){var A=hex(a),B=hex(b);return'rgb('+Math.round(lerp(A[0],B[0],t))+','+Math.round(lerp(A[1],B[1],t))+','+Math.round(lerp(A[2],B[2],t))+')'}
+
+var DUR=[7000,5500,11500,8500];
+var K=5000,RAD=10;
+function rcfOf(rpm){return 1.118e-5*RAD*rpm*rpm}
+var STEPS=[
+ {t:'۱. چیدن لوله‌ها',
+  x:'لوله‌های نمونه را داخل روتور، یعنی قطعهٔ فلزی چرخان، می‌گذاریم. هر لوله باید روبه‌روی لوله‌ای هم‌وزن خودش باشد تا دستگاه نلرزد؛ مثل دو کفهٔ ترازو که باید برابر باشند.',
+  tip:'روتور همان قطعهٔ گرد فلزی است که لوله‌ها را نگه می‌دارد و با سرعت زیاد می‌چرخد.'},
+ {t:'۲. بستن درب و تنظیم',
+  x:'درب بسته و قفل می‌شود تا وسط چرخش باز نشود. بعد سرعت، زمان و دما را روی صفحهٔ نمایش تنظیم می‌کنیم.',
+  tip:'سرعت را معمولاً با «×g» می‌سنجند، یعنی چند برابر گرانش زمین. «دور در دقیقه» فقط تعداد چرخش است و نیروی واقعی به اندازهٔ روتور هم بستگی دارد.'},
+ {t:'۳. چرخش',
+  x:'روتور با سرعت زیاد می‌چرخد و نیروی گریز از مرکز اجزای سنگین‌تر را به ته لوله می‌راند. گلبول‌های قرمز اول ته‌نشین می‌شوند، بعد گلبول‌های سفید، و پلاسما، مایع زردرنگ، بالا می‌ماند. پایین‌تر، در بخش «خودت پشت دستگاه بنشین»، سرعت و زمان را عوض کن.',
+  tip:'سنگین‌تر یعنی زودتر ته‌نشین شدن. مثل ته‌نشین شدن گل در یک لیوان آب، فقط خیلی سریع‌تر.'},
+ {t:'۴. توقف و برداشت',
+  x:'روتور کم‌کم می‌ایستد و بعد قفل درب باز می‌شود. لایه‌ها بدون تکان خوردن لوله جدا شده‌اند و پلاسمای رویی را آرام برمی‌داریم.',
+  tip:'کیفیت جداسازی به نیرو و زمان بستگی دارد، و سلامت نمونه به این که دستگاه سالم، متعادل و خنک مانده باشد.'}
+];
+var TAGS=[
+ [{t:'درب باز',x:62,y:210,tx:225,ty:214},{t:'لوله‌های خون',x:62,y:396,tx:175,ty:322},{t:'روتور',x:540,y:352,tx:352,ty:326}],
+ [{t:'درب بسته',x:62,y:320,tx:150,ty:346},{t:'صفحهٔ نمایش',x:520,y:520,tx:300,ty:524},{t:'قفل درب',x:540,y:600,tx:200,ty:598}],
+ [{t:'نیروی گریز از مرکز',x:70,y:430,tx:196,ty:322},{t:'نمای نزدیک لوله',x:505,y:372,tx:470,ty:268},{t:'خنک‌کننده',x:520,y:600,tx:384,ty:597}],
+ [{t:'درب باز می‌شود',x:62,y:210,tx:225,ty:214},{t:'رسوب ته لوله',x:505,y:372,tx:495,ty:262}]
+];
+
+var st={step:reduce?2:0,p:reduce?.6:0,playing:!reduce,rpm:3500,T:10,temp:4,cool:true,bal:true,free:false,time:0,angle:0,dp:0};
+var sim={rpmA:0,acc:0,hem:0,Ts:4,fault:false,lid:1,tl:0,jx:0,jy:0};
+var fxCache={},chipCache={};
+
+/* ---------- scene parts ---------- */
+var tubesG=$('#tubesG'),spokesG=$('#spokesG'),spokes=[],tubes=[],k;
+for(k=0;k<8;k++)spokes.push(mk('line',{stroke:'#8d99a6','stroke-width':5,'stroke-linecap':'round'},spokesG));
+for(k=0;k<8;k++){
+ var g=mk('g',{},tubesG);
+ tubes.push({g:g,hole:mk('ellipse',{fill:'#0b1218'},g),cap:mk('ellipse',{fill:'#c4443a',stroke:'rgba(0,0,0,.3)','stroke-width':1},g),hl:mk('ellipse',{fill:'#fff','fill-opacity':.38},g),y:0});
+}
+var tagEls=[];
+(function(){
+ var root=$('#tags');
+ TAGS.forEach(function(list){
+  var g=mk('g',{'class':'tag'},root),items=[];
+  list.forEach(function(tg){
+   mk('line',{x1:tg.x,y1:tg.y,x2:tg.tx,y2:tg.ty},g);
+   mk('circle',{cx:tg.tx,cy:tg.ty,r:5},g);
+   var r=mk('rect',{x:tg.x-40,y:tg.y-13,width:80,height:26,rx:13},g);
+   var t=mk('text',{x:tg.x,y:tg.y+5,'text-anchor':'middle'},g);t.textContent=tg.t;
+   items.push({r:r,t:t});
+  });
+  tagEls.push({g:g,items:items});
+ });
+})();
+function layoutTags(){
+ tagEls.forEach(function(te){te.items.forEach(function(it){
+  try{var b=it.t.getBBox();if(b.width>0){it.r.setAttribute('x',b.x-11);it.r.setAttribute('width',b.width+22);it.r.setAttribute('y',b.y-5);it.r.setAttribute('height',b.height+10);it.r.setAttribute('rx',(b.height+10)/2)}}catch(e){}
+ })});
+}
+
+/* ---------- helpers ---------- */
+function rest(){return st.cool?st.temp:24}
+function eqTemp(rpm){var rise=30*Math.pow(rpm/6500,2);return Math.min(60,st.cool?st.temp+.25*rise:24+rise)}
+function seedRun(f){var r=rcfOf(st.rpm);sim.acc=r*st.T*f;sim.hem=clamp((r-2500)/2500,0,1)*st.T*.12*f;sim.Ts=eqTemp(st.rpm)}
+function onStep(){
+ var s=st.step,btns=document.querySelectorAll('.step');
+ for(var i=0;i<btns.length;i++){if(i===s)btns[i].setAttribute('aria-current','step');else btns[i].removeAttribute('aria-current')}
+ tagEls.forEach(function(te,i){te.g.classList.toggle('on',i===s)});
+ var cap=$('#caption');cap.classList.add('swap');
+ setTimeout(function(){$('#capTitle').textContent=STEPS[s].t;$('#capText').textContent=STEPS[s].x;$('#capTip').textContent=STEPS[s].tip;cap.classList.remove('swap')},reduce?0:180);
+}
+function setStep(i){
+ st.step=i;st.p=0;
+ if(i===0){sim.acc=0;sim.hem=0;sim.fault=false;sim.Ts=rest()}
+ if(i===2){sim.acc=0;sim.hem=0;sim.fault=false}
+ if(i===3&&sim.acc<1)seedRun(1);
+ onStep();
+}
+function chip(sel,txt,cls){
+ var key=txt+'|'+cls;if(chipCache[sel]===key)return;chipCache[sel]=key;
+ var e=$(sel);e.className='chip'+(cls?' '+cls:'');e.querySelector('span').textContent=txt;
+}
+function fxSet(id,cls,txt){
+ var key=cls+'|'+txt;if(fxCache[id]===key)return;fxCache[id]=key;
+ var e=$(id);e.className='fx '+cls;e.querySelector('span').textContent=txt;
+}
+function pad2(n){return n<10?'۰'+fa(n,0):fa(n,0)}
+function mmss(minf){var m=Math.floor(minf+1e-6),s=Math.round((minf-m)*60);if(s>=60){m++;s=0}return fa(m,0)+':'+pad2(s)}
+function mmssL(minf){var m=Math.floor(minf+1e-6),s=Math.round((minf-m)*60);if(s>=60){m++;s=0}return(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+
+/* ---------- chart ---------- */
+var chartKey='';
+function drawChart(){
+ var r=rcfOf(st.rpm),key=Math.round(r);if(key+'|'+st.T===chartKey)return;chartKey=key+'|'+st.T;
+ var d='',i;
+ for(i=0;i<=60;i++){var t=i/60*15,x=t/15*320,y=90-(1-Math.exp(-r*t/K))*76;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '}
+ $('#curve').setAttribute('d',d);
+ $('#area').setAttribute('d',d+'L320 90 L0 90 Z');
+ var tx=(st.T/15*320).toFixed(1);$('#tline').setAttribute('x1',tx);$('#tline').setAttribute('x2',tx);
+}
+
+/* ---------- per-frame ---------- */
+function render(dt){
+ var s=st.step,p=st.p;
+ var lidT=s===0?1:s===1?1-ease(p/.55):s===2?0:ease((p-.3)/.45);
+ var tlT=s===0?ease(p/.75):1;
+ if(dt){sim.lid+=(lidT-sim.lid)*Math.min(1,dt*7);sim.tl+=(tlT-sim.tl)*Math.min(1,dt*7)}else{sim.lid=lidT;sim.tl=tlT}
+
+ var tgt=(s===2&&!sim.fault)?st.rpm:0;
+ if(s===2&&!st.bal&&!sim.fault&&sim.rpmA>3300){sim.fault=true;tgt=0}
+ if(dt)sim.rpmA+=(tgt-sim.rpmA)*Math.min(1,dt*(tgt>sim.rpmA?2.2:1.6));
+ if(sim.rpmA<1&&tgt===0)sim.rpmA=0;
+ var rA=sim.rpmA,rc=rcfOf(rA),dtSim=(s===2)?st.dp*st.T:0;
+ if(dtSim>0){
+  sim.acc+=rc*dtSim;
+  sim.hem+=clamp((rc-2500)/2500,0,1)*dtSim*.35;
+  var eq=eqTemp(rA);
+  sim.Ts+=(eq-sim.Ts)*Math.min(1,dtSim/3);
+ }else if(dt&&!(s===2&&rA>50)){
+  sim.Ts+=(rest()-sim.Ts)*Math.min(1,dt*(s===3?.12:.5));
+ }
+ var qv=1-Math.exp(-sim.acc/K),hem=clamp(sim.hem,0,1);
+ var heatF=sim.Ts<=37?1:clamp(1-(sim.Ts-37)/8,0,1);
+ var health=(1-hem)*heatF;
+
+ /* vibration */
+ var amp=(st.bal?.25:1.4)*Math.pow(rA/6500,2)*6.5;
+ if(amp>.04&&dt){sim.jx=(Math.random()-.5)*amp*2;sim.jy=(Math.random()-.5)*amp}else if(!dt||amp<=.04){sim.jx=0;sim.jy=0}
+ $('#dev').setAttribute('transform','translate('+(70+sim.jx).toFixed(2)+' '+(60+sim.jy).toFixed(2)+') scale(.78)');
+
+ /* lid */
+ var lp=sim.lid,Cx=lerp(448,382,lp),Cy=lerp(376,112,lp),Dx=lerp(52,118,lp);
+ $('#lid').setAttribute('d','M90 282 L410 282 L'+Cx.toFixed(1)+' '+Cy.toFixed(1)+' L'+Dx.toFixed(1)+' '+Cy.toFixed(1)+' Z');
+ $('#lid').setAttribute('fill-opacity',(.3+.55*lp).toFixed(2));
+ $('#lidHandle').setAttribute('y',(Cy-4).toFixed(1));
+
+ /* rotor & tubes */
+ st.angle+=rA/6500*22*dt;
+ var rf=clamp(rA/3500,0,1),CX=250,CY=340,RX=118,RY=30,order=[],j;
+ for(j=0;j<8;j++){
+  var th=st.angle+j*Math.PI/4,sn=Math.sin(th),cs=Math.cos(th),x=CX+RX*cs,y=CY+RY*sn,sc=1+.14*sn,tb=tubes[j];
+  var gone=(!st.bal&&j===3),off=(1-sim.tl)*70;
+  tb.y=y;
+  tb.g.setAttribute('opacity',gone?0:(sim.tl*(1-.7*rf)).toFixed(2));
+  tb.hole.setAttribute('cx',x.toFixed(1));tb.hole.setAttribute('cy',y.toFixed(1));tb.hole.setAttribute('rx',(16*sc).toFixed(1));tb.hole.setAttribute('ry',(8*sc).toFixed(1));
+  tb.cap.setAttribute('cx',x.toFixed(1));tb.cap.setAttribute('cy',(y-3-off).toFixed(1));tb.cap.setAttribute('rx',(14*sc).toFixed(1));tb.cap.setAttribute('ry',(6.6*sc).toFixed(1));
+  tb.hl.setAttribute('cx',(x-3*sc).toFixed(1));tb.hl.setAttribute('cy',(y-5-off).toFixed(1));tb.hl.setAttribute('rx',(6*sc).toFixed(1));tb.hl.setAttribute('ry',(2.4*sc).toFixed(1));
+  order.push(tb);
+  var sp=spokes[j],ta=st.angle+j*Math.PI/4+Math.PI/8;
+  sp.setAttribute('x1',250);sp.setAttribute('y1',340);sp.setAttribute('x2',(CX+RX*.92*Math.cos(ta)).toFixed(1));sp.setAttribute('y2',(CY+RY*.92*Math.sin(ta)).toFixed(1));
+  sp.setAttribute('opacity',(1-.65*rf).toFixed(2));
+ }
+ order.sort(function(a,b){return a.y-b.y});
+ for(j=0;j<8;j++)tubesG.appendChild(order[j].g);
+ $('#blurRing').setAttribute('opacity',(.55*rf*sim.tl).toFixed(2));
+
+ /* inset tube layers */
+ var pl=.56*qv*102,pe=.38*qv*102,bf=qv>.05?Math.max(2,.05*qv*102):0;
+ $('#lqPlasma').setAttribute('height',pl.toFixed(1));
+ $('#lqPlasma').setAttribute('fill',mix('#f2d37a','#d6495a',hem));
+ $('#lqPellet').setAttribute('y',(252-pe).toFixed(1));$('#lqPellet').setAttribute('height',pe.toFixed(1));
+ $('#lqBuffy').setAttribute('y',(252-pe-bf).toFixed(1));$('#lqBuffy').setAttribute('height',bf.toFixed(1));
+ var lo=clamp((qv-.25)/.3,0,1);
+ $('#lbPlasma').setAttribute('y',(150+pl/2+4).toFixed(1));$('#lbPlasma').setAttribute('opacity',lo);
+ $('#lbBuffy').setAttribute('y',(252-pe-bf/2+4).toFixed(1)+'');$('#lbBuffy').setAttribute('opacity',lo);
+ $('#lbPellet').setAttribute('y',(252-pe/2+4).toFixed(1));$('#lbPellet').setAttribute('opacity',lo);
+
+ /* display + leds */
+ var remain=s<2?st.T:s===2?st.T*(1-p):0;
+ $('#dRpm').textContent=('0000'+Math.round(rA/10)*10).slice(-4);
+ $('#dTime').textContent=mmssL(remain);
+ $('#dTemp').textContent=(sim.Ts<10?'0':'')+sim.Ts.toFixed(1)+'°C';
+ $('#dRcf').textContent=Math.round(rc/10)*10+' xg';
+ var running=rA>50;
+ $('#ledRunGlow').setAttribute('opacity',running?(.6+.3*Math.sin(st.time*6)).toFixed(2):0);
+ $('#ledStop').setAttribute('fill',sim.fault?'#ff4a3a':'#b9433a');
+ $('#ledLock').setAttribute('fill',(sim.lid<.5)?'#46d39a':'#6b7683');
+ $('#ledCool').setAttribute('fill',st.cool?'#7fd0ff':'#6b7683');
+ $('#alert').hidden=!(sim.fault&&s===2);
+
+ /* gauges */
+ $('#vRpm').textContent=fa(Math.round(rA/10)*10,0);
+ $('#vRcf').textContent=fa(Math.round(rc/10)*10,0);
+ $('#vTime').textContent=mmss(remain);
+ $('#vTemp').textContent=fa(sim.Ts,1);
+ var spin=(s===2&&!sim.fault&&rA>50);
+ chip('#cRpm',sim.fault&&s===2?'توقف اضطراری':spin?'در حال چرخش':(rA>50?'در حال توقف':'ایستاده'),sim.fault&&s===2?'bad':spin?'on':'');
+ if(rc<50)chip('#cRcf','—','');
+ else if(rc<400)chip('#cRcf','کم','on');
+ else if(rc<=2500)chip('#cRcf','مناسب','ok');
+ else if(rc<=3500)chip('#cRcf','زیاد','on');
+ else chip('#cRcf','خطرناک برای سلول‌ها','bad');
+ chip('#cTime',s===2?'در حال شمارش':(s===3?'تمام شد':'آماده'),s===2?'on':(s===3?'ok':''));
+ if(!st.cool)chip('#cTemp',sim.Ts>40?'بیش‌ازحد گرم':'بدون خنک‌کننده',sim.Ts>40?'bad':'on');
+ else chip('#cTemp','خنک‌کننده روشن','ok');
+
+ /* outcome */
+ $('#vQ').textContent=fa(Math.round(qv*100),0);$('#qBar').style.width=Math.round(qv*100)+'%';
+ $('#vHealth').textContent=fa(Math.round(health*100),0);$('#healthBar').style.width=Math.round(health*100)+'%';
+ if(s<2&&sim.acc<1)fxSet('#fxQ','','هنوز دستگاه نچرخیده است.');
+ else if(sim.fault)fxSet('#fxQ','bad','دستگاه به‌خاطر نامتعادل بودن زودتر متوقف شد و جداسازی ناقص ماند.');
+ else if(qv>.9)fxSet('#fxQ','good','تقریباً کامل است: پلاسما شفاف و گلبول‌ها ته لوله‌اند.');
+ else if(qv>.5)fxSet('#fxQ','warn','ناقص است: هنوز گلبول‌هایی در پلاسما معلق مانده‌اند.');
+ else fxSet('#fxQ','warn','هنوز خیلی کم است: لایه‌ها تقریباً مخلوط‌اند.');
+ var lim=hem>.25?' (مشکل اصلی: ترکیدن گلبول‌ها)':(heatF<.75?' (مشکل اصلی: گرمای زیاد)':'');
+ if(health>.8)fxSet('#fxHealth','good','نمونه سالم مانده است.');
+ else if(health>.5)fxSet('#fxHealth','warn','نمونه کمی آسیب دیده'+lim+'.');
+ else fxSet('#fxHealth','bad','نمونه خراب شده'+lim+'.');
+
+ /* chart dot */
+ drawChart();
+ var tS=s===2?p*st.T:(s===3?st.T:0);
+ $('#dot').setAttribute('cx',clamp(tS/15*320,0,320).toFixed(1));
+ $('#dot').setAttribute('cy',(90-qv*76).toFixed(1));
+ $('.step[aria-current="step"]').style.setProperty('--p',(st.p*100).toFixed(1)+'%');
+
+ /* live effects of the controls */
+ updateFx(rc,qv);
+}
+function updateFx(){
+ var g=rcfOf(st.rpm),au=st.cool,r=st.rpm,T=st.T;
+ if(g<400)fxSet('#fxRpm','warn','خیلی کند است: نیرو برای رسوب‌دادن سلول‌ها کافی نیست و جداسازی خیلی طول می‌کشد.');
+ else if(g<800)fxSet('#fxRpm','warn','کند است: جداسازی انجام می‌شود، اما به زمان زیادی نیاز دارد.');
+ else if(g<=2500)fxSet('#fxRpm','good','مناسب است: نیرو برای جدا کردن سلول‌ها از پلاسما کافی است و به آن‌ها آسیب نمی‌زند.');
+ else if(g<=3500)fxSet('#fxRpm','warn','زیاد است: ته‌نشین شدن سریع‌تر است، اما گلبول‌های قرمز شروع به آسیب دیدن می‌کنند.');
+ else fxSet('#fxRpm','bad','خیلی زیاد است: گلبول‌های قرمز می‌ترکند (همولیز) و پلاسما صورتی می‌شود.');
+ var qe=1-Math.exp(-g*T/K);
+ if(qe<.5)fxSet('#fxTime','warn','کم است: با این سرعت جداسازی کامل نمی‌شود. زمان یا سرعت را بیشتر کن.');
+ else if(qe<.85)fxSet('#fxTime','warn','تقریباً کافی است، اما هنوز کمی ذرات معلق می‌ماند.');
+ else if(qe>.98&&T>=12)fxSet('#fxTime','warn','بیشتر از نیاز است: جداسازی تمام شده و زمان اضافه فقط نمونه را بیشتر گرم می‌کند.');
+ else fxSet('#fxTime','good','کافی است: جداسازی تقریباً کامل می‌شود.');
+ if(!au)fxSet('#fxTemp','warn','خنک‌کننده خاموش است و این عدد اثری ندارد.');
+ else if(st.temp<=10)fxSet('#fxTemp','good','مناسب برای نمونه‌های حساس: پروتئین‌ها و آنزیم‌ها سالم می‌مانند.');
+ else if(st.temp<=20)fxSet('#fxTemp','good','مناسب: برای نمونه‌های معمولی کافی است.');
+ else fxSet('#fxTemp','warn','گرم‌تر است: برای نمونه‌های حساس مثل آنزیم و واکسن بهتر است سردتر باشد.');
+ if(au)fxSet('#fxCool','good','روشن است: محفظه را سرد نگه می‌دارد و گرمای اصطکاک چرخش را می‌گیرد.');
+ else if(sim.Ts>40)fxSet('#fxCool','bad','خاموش است و نمونه از دمای امن گذشته: پروتئین‌ها خراب می‌شوند.');
+ else fxSet('#fxCool','warn','خاموش است: چرخش تند گرما تولید می‌کند و نمونه کم‌کم داغ می‌شود. سرعت و زمان را بالا ببر و ببین.');
+ if(st.bal)fxSet('#fxBal','good','متعادل است: لوله‌های هم‌وزن روبه‌روی هم‌اند و دستگاه نرم می‌چرخد.');
+ else if(r>3300)fxSet('#fxBal','bad','نامتعادل است: یک لوله بدون جفتش مانده. در این سرعت دستگاه می‌لرزد و خودش را متوقف می‌کند.');
+ else fxSet('#fxBal','warn','نامتعادل است: یک لوله بدون جفتش مانده و دستگاه می‌لرزد. سرعت را بالا ببر تا ببینی چه می‌شود.');
+}
+
+/* ---------- loop ---------- */
+var last=performance.now();
+function frame(now){
+ var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!st.playing)dt=0;
+ st.dp=0;
+ if(dt){
+  var sb=st.step,old=st.p;
+  st.time+=dt;st.p+=dt*1000/DUR[st.step];
+  if(st.free&&st.step===2){if(st.p>.97)st.p=.97}
+  else if(st.p>=1)setStep((st.step+1)%4);
+  if(st.step===sb&&sb===2)st.dp=Math.max(0,st.p-old);
+ }
+ render(dt);
+ requestAnimationFrame(frame);
+}
+
+/* ---------- UI ---------- */
+function syncPlay(){
+ $('#play').setAttribute('aria-pressed',st.playing?'true':'false');
+ $('#icoPlay').hidden=st.playing;$('#icoPause').hidden=!st.playing;
+ $('#playTxt').textContent=st.playing?'توقف':'پخش';
+}
+$('#play').addEventListener('click',function(){st.playing=!st.playing;syncPlay()});
+function readCtl(){
+ st.rpm=+$('#rpm').value;st.T=+$('#tm').value;st.temp=+$('#tp').value;st.cool=$('#cool').checked;st.bal=$('#bal').checked;
+ if(st.bal)sim.fault=false;
+ $('#rpmOut').textContent=fa(st.rpm,0)+' دور در دقیقه (حدود '+fa(Math.round(rcfOf(st.rpm)/10)*10,0)+' ×g)';
+ $('#tmOut').textContent=fa(st.T,0)+' دقیقه';
+ $('#tpOut').textContent=fa(st.temp,0)+' °C';
+ $('#gRpmT').textContent='سرعت تنظیم‌شده: '+fa(st.rpm,0);
+ $('#gTimeT').textContent='زمان تنظیم‌شده: '+fa(st.T,0)+' دقیقه';
+ $('#gTempT').textContent=st.cool?'هدف: '+fa(st.temp,0):'خنک‌کننده خاموش';
+}
+function interact(){
+ if(st.step!==2)setStep(2);
+ st.free=true;$('#freeBar').hidden=false;
+}
+function leaveFree(){st.free=false;$('#freeBar').hidden=true}
+function setCtl(id,v){$('#'+id).value=v}
+function preset(kd){
+ if(kd==='fast')setCtl('rpm',6500);
+ else if(kd==='short')setCtl('tm',1);
+ else if(kd==='hot'){setCtl('rpm',5000);setCtl('tm',15);$('#cool').checked=false;$('#bal').checked=true}
+ else if(kd==='unbal'){setCtl('rpm',5000);$('#bal').checked=false;$('#cool').checked=true}
+ else{setCtl('rpm',3500);setCtl('tm',10);setCtl('tp',4);$('#cool').checked=true;$('#bal').checked=true}
+ readCtl();setStep(2);sim.rpmA=0;interact();
+}
+document.querySelectorAll('.step').forEach(function(b){b.addEventListener('click',function(){leaveFree();setStep(+b.getAttribute('data-i'))})});
+['rpm','tm','tp','cool','bal'].forEach(function(id){var e=$('#'+id);e.addEventListener('input',function(){readCtl();interact()});e.addEventListener('change',function(){readCtl();interact()})});
+document.querySelectorAll('.try-b').forEach(function(b){b.addEventListener('click',function(){preset(b.getAttribute('data-p'))})});
+$('#resume').addEventListener('click',leaveFree);
+readCtl();syncPlay();onStep();
+if(reduce){sim.rpmA=st.rpm;sim.lid=0;sim.tl=1;seedRun(.6)}
+sim.Ts=rest();if(reduce)sim.Ts=eqTemp(st.rpm);
+layoutTags();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutTags);
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
