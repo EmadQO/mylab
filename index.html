@@ -145,6 +145,28 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 #gameSec,#learnHead{scroll-margin-top:20px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.steps a{transition:none}.steps a:hover{transform:none}}
+
+/* castle gate */
+.big{flex-direction:column;flex-wrap:nowrap;gap:4px;padding:22px 16px 0}
+.bigdoor{width:min(400px,100%);height:auto;aspect-ratio:96/110}
+.bigtxt{flex:none;width:100%;text-align:center;padding-bottom:26px}
+.bigtxt .nm{text-align:center}
+.bigdoor .lf{transition:transform 1s steps(8);transform-box:view-box}
+.bigdoor .lfA{transform-origin:28px 70px}.bigdoor .lfB{transform-origin:68px 70px}
+.big:hover .lf.lfA,.big:focus-visible .lf.lfA{transform:scaleX(.9)}
+.big:hover .lf.lfB,.big:focus-visible .lf.lfB{transform:scaleX(.9)}
+.big.open .lf{transform:scaleX(.07)!important}
+.bigdoor .flg{animation:flw .8s steps(1,end) infinite;transform-box:fill-box}
+.bigdoor .flg.f2{animation-delay:-.4s}
+@keyframes flw{0%{transform:translateY(0)}50%{transform:translateY(1px)}}
+.bigdoor .tc .fa1{animation:fl1 .8s steps(1,end) infinite}.bigdoor .tc .fa2{animation:fl2 .8s steps(1,end) infinite}
+.bigdoor .tc.t2 rect{animation-delay:-.35s}
+.big::after{content:"";position:absolute;inset:0;background:#e9fff8;opacity:0;pointer-events:none}
+.big.open::after{animation:gflash .5s steps(5) .75s forwards}
+@keyframes gflash{to{opacity:1}}
+.big.open{transform:none;box-shadow:6px 6px 0 #14202e}
+@media (max-width:480px){.bigdoor{width:min(300px,100%);height:auto}}
+@media (prefers-reduced-motion:reduce){.bigdoor .lf,.bigdoor .flg,.bigdoor .tc rect,.big.open::after{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -188,10 +210,55 @@ function door(d){
 }
 var GAME_SVG='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="22" width="48" height="26" rx="13"/><path d="M20 30v10M15 35h10"/><circle cx="42" cy="32" r="2.6"/><circle cx="48" cy="38" r="2.6"/></svg>';
 var gameSec=document.getElementById('gameSec'),modal=document.getElementById('modal');
-var DOOR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="1" width="16" height="23" fill="#6b7585"/><rect x="4" y="1" width="16" height="1" fill="#8a95a6"/><rect x="4" y="1" width="1" height="23" fill="#8a95a6"/><rect x="19" y="1" width="1" height="23" fill="#4a5362"/><rect x="4" y="5" width="16" height="1" fill="#3a4352"/><rect x="4" y="9" width="16" height="1" fill="#3a4352"/><rect x="4" y="13" width="16" height="1" fill="#3a4352"/><rect x="4" y="17" width="16" height="1" fill="#3a4352"/><rect x="4" y="21" width="16" height="1" fill="#3a4352"/><rect x="8" y="1" width="1" height="4" fill="#3a4352"/><rect x="15" y="1" width="1" height="4" fill="#3a4352"/><rect x="6" y="5" width="1" height="4" fill="#3a4352"/><rect x="12" y="5" width="1" height="4" fill="#3a4352"/><rect x="18" y="5" width="1" height="4" fill="#3a4352"/><rect x="9" y="9" width="1" height="4" fill="#3a4352"/><rect x="16" y="9" width="1" height="4" fill="#3a4352"/><rect x="7" y="13" width="1" height="4" fill="#3a4352"/><rect x="13" y="13" width="1" height="4" fill="#3a4352"/><rect x="19" y="13" width="1" height="4" fill="#3a4352"/><rect x="8" y="17" width="1" height="4" fill="#3a4352"/><rect x="15" y="17" width="1" height="4" fill="#3a4352"/><rect x="6" y="21" width="1" height="4" fill="#3a4352"/><rect x="12" y="21" width="1" height="4" fill="#3a4352"/><rect x="18" y="21" width="1" height="4" fill="#3a4352"/><rect x="4" y="22" width="16" height="2" fill="#4a5362"/><rect x="6" y="3" width="12" height="21" fill="#0a1424"/><rect x="7" y="16" width="10" height="8" fill="#f6c453"/><rect x="8" y="18" width="8" height="6" fill="#e8805a"/><g class="lf a"><rect x="12" y="3" width="6" height="21" fill="#1f8a8f"/><rect x="14" y="3" width="1" height="21" fill="#166a70"/><rect x="16" y="3" width="1" height="21" fill="#166a70"/><rect x="12" y="3" width="6" height="1" fill="#3fb5ba"/><rect x="13" y="6" width="4" height="5" fill="#14202e"/><rect x="14" y="7" width="2" height="3" fill="#8fe3f0"/><rect x="14" y="8" width="2" height="1" fill="#14202e"/><rect x="12" y="13" width="6" height="1" fill="#166a70"/><rect x="12" y="19" width="6" height="1" fill="#166a70"/><rect x="12" y="14" width="1" height="3" fill="#f6c453"/></g><g class="lf b"><rect x="6" y="3" width="6" height="21" fill="#1f8a8f"/><rect x="8" y="3" width="1" height="21" fill="#166a70"/><rect x="10" y="3" width="1" height="21" fill="#166a70"/><rect x="6" y="3" width="6" height="1" fill="#3fb5ba"/><rect x="7" y="6" width="4" height="5" fill="#14202e"/><rect x="8" y="7" width="2" height="3" fill="#8fe3f0"/><rect x="8" y="8" width="2" height="1" fill="#14202e"/><rect x="6" y="13" width="6" height="1" fill="#166a70"/><rect x="6" y="19" width="6" height="1" fill="#166a70"/><rect x="11" y="14" width="1" height="3" fill="#f6c453"/></g><rect x="2" y="23" width="20" height="1" fill="#14202e"/><g class="tb1"><rect x="1" y="12" width="2" height="6" fill="#8b5a2b"/><rect x="1" y="12" width="2" height="1" fill="#5a3a1b"/><rect x="0" y="11" width="4" height="1" fill="#3a3f4a"/><g class="fl1"><rect x="1" y="8" width="2" height="3" fill="#f6c453"/><rect x="1" y="9" width="2" height="1" fill="#e8805a"/><rect x="2" y="7" width="1" height="1" fill="#f6c453"/></g><g class="fl2"><rect x="1" y="7" width="2" height="4" fill="#e8805a"/><rect x="1" y="9" width="2" height="2" fill="#f6c453"/><rect x="0" y="10" width="1" height="1" fill="#e8805a"/></g></g><g class="tb2"><rect x="21" y="12" width="2" height="6" fill="#8b5a2b"/><rect x="21" y="12" width="2" height="1" fill="#5a3a1b"/><rect x="20" y="11" width="4" height="1" fill="#3a3f4a"/><g class="fl1"><rect x="21" y="8" width="2" height="3" fill="#f6c453"/><rect x="21" y="9" width="2" height="1" fill="#e8805a"/><rect x="22" y="7" width="1" height="1" fill="#f6c453"/></g><g class="fl2"><rect x="21" y="7" width="2" height="4" fill="#e8805a"/><rect x="21" y="9" width="2" height="2" fill="#f6c453"/><rect x="20" y="10" width="1" height="1" fill="#e8805a"/></g></g></svg>';
+
+function castle(){
+ var h='';function r(x,y,w,ht,c,x2){h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+ht+'" fill="'+c+'"'+(x2||'')+'/>'}
+ function bricks(x,y,w,ht,base,mort,hi){r(x,y,w,ht,base);for(var j=0;j<ht;j+=4){r(x,y+j,w,1,mort);for(var i=((j/4)%2)*4;i<w;i+=8)r(x+i,y+j,1,4,mort)}r(x,y,w,1,hi);r(x,y,1,ht,hi)}
+ /* sky stars */
+ [[6,4],[30,2],[48,5],[70,3],[88,6],[14,12],[82,14]].forEach(function(p){r(p[0],p[1],1,1,'#cfe3ff')});
+ /* towers + wall */
+ bricks(0,16,22,88,'#6b7585','#4a5362','#8a95a6');bricks(74,16,22,88,'#6b7585','#4a5362','#8a95a6');bricks(22,34,52,70,'#5f6a7a','#434c5a','#7d889a');
+ for(var i=0;i<22;i+=6){r(i,10,4,6,'#6b7585');r(i,10,4,1,'#8a95a6');r(74+i,10,4,6,'#6b7585');r(74+i,10,4,1,'#8a95a6')}
+ for(i=22;i<74;i+=6){r(i,28,4,6,'#5f6a7a');r(i,28,4,1,'#7d889a')}
+ /* slits */
+ r(9,28,4,10,'#14202e');r(83,28,4,10,'#14202e');r(9,52,4,10,'#14202e');r(83,52,4,10,'#14202e');
+ /* flags */
+ r(10,0,1,10,'#14202e');r(85,0,1,10,'#14202e');
+ h+='<g class="flg"><rect x="11" y="1" width="6" height="4" fill="#e8506a"/><rect x="11" y="5" width="4" height="1" fill="#e8506a"/></g><g class="flg f2"><rect x="79" y="1" width="6" height="4" fill="#f6c453"/><rect x="81" y="5" width="4" height="1" fill="#f6c453"/></g>';
+ /* arch frame (stepped) */
+ var A=[[34,44],[31,46],[29,48],[28,52]];
+ r(24,50,48,54,'#8a95a6');r(26,46,44,4,'#8a95a6');r(29,42,38,4,'#8a95a6');r(33,39,30,3,'#8a95a6');
+ for(i=0;i<8;i++)r(24+i*6,50,1,54,'#5f6a7a');
+ r(45,36,6,8,'#f6c453');r(46,37,4,6,'#d9981a');
+ /* opening: inner glow scene */
+ h+='<defs><clipPath id="cgA"><path d="M28 104V54h2v-3h2v-2h3v-2h4v-2h14v2h4v2h3v3h2v3h2v50z"/></clipPath></defs>';
+ h+='<g clip-path="url(#cgA)">';
+ r(28,40,40,64,'#0a2a3a');r(31,44,34,60,'#0e7c86');r(35,48,26,56,'#2ec4a6');r(39,52,18,52,'#8ff0d8');r(43,56,10,48,'#e9fff8');
+ for(i=0;i<40;i+=8)for(var j=0;j<2;j++)r(28+i+(j?4:0),94+j*5,4,5,j?'#1f9e86':'#e9fff8');
+ r(44,70,8,18,'#14202e');r(45,71,6,3,'#7c5cd6');r(45,76,6,3,'#e8805a');r(45,81,6,3,'#3fb56b');
+ /* leaves */
+ [['lfA',28,'#8a5a2b'],['lfB',48,'#8a5a2b']].forEach(function(L){
+  h+='<g class="lf '+L[0]+'">';r(L[1],40,20,64,L[2]);
+  for(var k=0;k<20;k+=5)r(L[1]+k,40,1,64,'#6b4220');
+  r(L[1],40,20,1,'#a8733a');
+  [58,76,94].forEach(function(y){r(L[1],y,20,3,'#2b3440');r(L[1],y,20,1,'#5a6676');r(L[1]+2,y+1,1,1,'#aab6c2');r(L[1]+17,y+1,1,1,'#aab6c2');r(L[1]+9,y+1,1,1,'#aab6c2')});
+  r(L[0]==='lfA'?L[1]+14:L[1]+3,80,3,6,'#f6c453');r(L[0]==='lfA'?L[1]+13:L[1]+2,86,5,1,'#d9981a');
+  r(L[1],40,20,2,'#14202e');
+  h+='</g>'});
+ h+='</g>';
+ r(28,104,40,1,'#14202e');
+ /* torches */
+ [20,74].forEach(function(x,k){r(x+1,64,2,8,'#7a4a24');r(x,62,4,2,'#2b3440');h+='<g class="tc'+(k?' t2':'')+'"><rect class="fa1" x="'+(x)+'" y="56" width="4" height="6" fill="#f6a23a"/><rect class="fa1" x="'+(x+1)+'" y="54" width="2" height="3" fill="#f6c453"/><rect class="fa2" x="'+(x+1)+'" y="58" width="2" height="4" fill="#fff3c4"/></g>'});
+ /* steps */
+ r(18,104,60,3,'#4a5362');r(14,107,68,3,'#3a4352');r(18,104,60,1,'#6b7585');
+ return '<svg viewBox="0 0 96 110" aria-hidden="true" shape-rendering="crispEdges">'+h+'</svg>';
+}
+var DOOR_SVG=castle();
 var PIX_N='<svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff" d="M3 0h2v2h3v2H6v1h1v3H5V6H3v2H1V5h1V4H0V2h3z"/></svg>';
 var DECOS=['<svg class="deco d1" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="2" height="1" fill="#e8506a"/><rect x="5" y="1" width="2" height="1" fill="#e8506a"/><rect x="0" y="2" width="8" height="2" fill="#e8506a"/><rect x="1" y="4" width="6" height="1" fill="#e8506a"/><rect x="2" y="5" width="4" height="1" fill="#e8506a"/><rect x="3" y="6" width="2" height="1" fill="#e8506a"/><rect x="1" y="2" width="1" height="1" fill="#ff9aab"/></svg>','<svg class="deco d2" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="2" fill="#f6c453"/><rect x="0" y="3" width="8" height="2" fill="#f6c453"/><rect x="2" y="2" width="4" height="4" fill="#f6c453"/><rect x="1" y="6" width="2" height="2" fill="#f6c453"/><rect x="5" y="6" width="2" height="2" fill="#f6c453"/></svg>','<svg class="deco d3" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#8fe3f0"/><rect x="3" y="1" width="2" height="5" fill="#cfeef5"/><rect x="3" y="4" width="2" height="2" fill="#3fb56b"/><rect x="4" y="6" width="1" height="1" fill="#3fb56b"/><rect x="2" y="0" width="1" height="1" fill="#fff"/></svg>'];
-function drawGame(){
+var entering=false;
+function enter(a){if(entering)return;entering=true;var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(rm){location.href='game.html';return}a.classList.add('open');setTimeout(function(){location.href='game.html'},1250)}
+function drawGame(){entering=false;
  gameSec.textContent='';if(q.value.trim()){gameSec.hidden=true;document.getElementById('learnHead').hidden=true;return}
  gameSec.hidden=false;document.getElementById('learnHead').hidden=false;
  var hd=el('div','sec g');var bn=el('span','n');bn.innerHTML=PIX_N;bn.setAttribute('aria-hidden','true');hd.appendChild(bn);var hx=el('div');hx.appendChild(el('span','en','Game Lab'));hx.appendChild(document.createTextNode('اتاق بازی'));hx.appendChild(el('small',null,'بعدش بیا اینجا و هر چی یاد گرفتی تو یه بازی کوتاه امتحان کن.'));hd.appendChild(hx);gameSec.appendChild(hd);
@@ -201,11 +268,11 @@ function drawGame(){
  t.appendChild(el('p',null,'اینجا دیگه درس نیست، بازیه! لوله‌ها رو تو سانتریفیوژ بچین، بیوراکتور رو زنده نگه دار و دمای انکوباتور رو تنظیم کن. بهتره اول بری تو اتاق‌های دستگاه‌ها و یاد بگیری.'));
  var n=learned().length;t.appendChild(el('span','prog',n?nf.format(Math.min(n,list.length))+' از '+nf.format(list.length)+' اتاق دستگاه رو دیدی':'هنوز تو هیچ اتاق دستگاهی نرفتی'));
  t.appendChild(el('span','cta','برو تو اتاق بازی ←'));t.appendChild(el('span','start','▶ PRESS START'));a.appendChild(t);
- a.addEventListener('click',function(e){if(learned().length)return;e.preventDefault();modal.classList.add('on');document.getElementById('mLearn').focus()});
+ a.addEventListener('click',function(e){e.preventDefault();if(!learned().length){modal.classList.add('on');document.getElementById('mLearn').focus();return}enter(a)});
  gameSec.appendChild(a);
 }
 document.getElementById('mLearn').addEventListener('click',function(){modal.classList.remove('on');document.getElementById('learnHead').scrollIntoView({behavior:'smooth'})});
-document.getElementById('mGo').addEventListener('click',function(){location.href='game.html'});
+document.getElementById('mGo').addEventListener('click',function(){modal.classList.remove('on');var b=document.querySelector('.big');if(b)enter(b);else location.href='game.html'});
 modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('on')});
 window.addEventListener('pageshow',drawGame);
