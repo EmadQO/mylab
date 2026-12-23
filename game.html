@@ -207,6 +207,19 @@ body{background:#0f1923}
 .tg.s button i{top:auto;bottom:0;left:0;right:0;text-align:center;background:rgba(20,32,46,.8)}
 .rk b{color:var(--navy)}
 #roomWrap[hidden],#lobby[hidden]{display:none!important}
+.ichud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 16px 0;font-weight:800;font-size:14px}
+.ichud .hearts{direction:ltr;color:#e8453c;letter-spacing:3px;font-size:21px;text-shadow:2px 2px 0 #14202e;line-height:1}
+.ichud .hearts i{color:#6b7380;font-style:normal}
+.snd{font:inherit;font-size:12px;font-weight:800;border:3px solid #14202e;background:#fff;color:#14202e;padding:2px 9px;cursor:pointer;box-shadow:2px 2px 0 #14202e}
+.mt{display:flex;align-items:center;gap:8px;margin:7px 16px 0;font-size:12.5px;font-weight:700}
+.mt[hidden]{display:none}
+.mt span{width:62px;flex:none}.mt .bar{flex:1;margin:0}.mt b{width:44px;flex:none;text-align:left}
+#icsv .gm{cursor:crosshair}
+#icsv{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.art.hit{animation:icHit .28s steps(2) 1}
+@keyframes icHit{0%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.art.hit{animation:none}}
+.btns[hidden],.mission[hidden],.mt[hidden],#bench .btn[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -662,97 +675,221 @@ function bioreactor(b){
  return {tick:tick};
 }
 
-/* =============== INCUBATOR : set-up & match game =============== */
+/* =============== INCUBATOR : night-shift arcade =============== */
 function incubator(b){
  head(b,'انکوباتور');
- var CU=[
-  {n:'سلول‌های انسانی',s:'کشت سلول',T:37,C:5,W:true,cell:true,d:'سلول‌های انسانی تو یه ظرف کوچیک با محیط مایعِ قرمز رشد می‌کنن. دمای بدن و گاز CO₂ براشون لازمه.'},
-  {n:'باکتری E. coli',s:'باکتری',T:37,C:0,W:false,d:'باکتری رودهٔ آدمه و تو دمای بدن تند رشد می‌کنه. به CO₂ اضافه نیازی نداره.'},
-  {n:'مخمر نان',s:'قارچ تک‌سلولی',T:30,C:0,W:false,d:'مخمر نون تو دمایی خنک‌تر از بدن راحت‌تر رشد می‌کنه و به CO₂ نیاز نداره.'}
+ var nf1=new Intl.NumberFormat('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1});
+ var SPEC=[
+  {n:'سلول‌های انسانی',T:37,C:5,cell:1,W:1,col:'#fff2c4',d:'سلول‌های انسانی مثل بدن خودمون دمای ۳۷ و گاز CO₂ می‌خوان، و تشت آب جلوی خشک‌شدن محیطشون رو می‌گیره.',fact:'محیط کشت سلول‌های انسانی با CO₂ رنگش رو نگه می‌داره: کم باشه بنفش‌صورتی می‌شه و زیاد باشه زرد.'},
+  {n:'باکتری E. coli',T:37,C:0,cell:0,W:0,col:'#d8f56a',d:'باکتری رودهٔ آدمه. دمای بدن رو دوست داره و CO₂ اضافه نمی‌خواد.',fact:'E. coli تو دمای بدن تو حدود ۲۰ دقیقه دو برابر می‌شه. برای همین تند رشد می‌کنه.'},
+  {n:'مخمر نان',T:30,C:0,cell:0,W:0,col:'#fff0d0',d:'مخمر نون تو هوای خنک‌تر از بدن راحت‌تره و CO₂ اضافه نمی‌خواد.',fact:'مخمر نون حدود ۳۰ درجه از همه راحت‌تره. گرم‌تر که بشه رشدش کند می‌شه.'}
  ];
- var INC=[{n:'انکوباتور A',T:37,C:5},{n:'انکوباتور B',T:37,C:0},{n:'انکوباتور C',T:30,C:0}];
- var S={lv:0,T:30,C:2,W:false,mist:0,sel:-1,as:[-1,-1,-1],busy:false},NL=4;
- function judge(cu,T,C,W){
-  var p=[],dT=T-cu.T,dC=C-cu.C;
-  if(dT<-1)p.push('دما کم بود و رشد خیلی کند شد.');
-  else if(dT>3)p.push('دما خیلی بالا بود و سلول‌ها آسیب دیدن.');
-  else if(dT>1)p.push('دما کمی بالا بود و رشد ضعیف شد.');
-  if(cu.cell){
-   if(dC<-1)p.push('CO₂ کم بود. محیط قلیایی شد و رنگش بنفش‌صورتی شد.');
-   else if(dC>1)p.push('CO₂ زیاد بود. محیط اسیدی شد و رنگش زرد شد.');
-  }else if(dC>1)p.push('این میکروب به CO₂ نیاز نداره و گاز اضافه فقط محیط رو اسیدی می‌کنه.');
-  if(cu.W&&W===false)p.push('تشت آب نبود. محیط تبخیر شد و غلیظ شد.');
-  return p;
- }
+ var LV=[
+  {sp:0,show:3,time:30,rate:4.3,gi:4.4,gs:27,ev:9,swarm:0},
+  {sp:1,show:2,time:27,rate:5.2,gi:3.5,gs:33,ev:7.5,swarm:0},
+  {sp:2,show:1,time:27,rate:5.4,gi:3.1,gs:37,ev:7,swarm:1},
+  {sp:-1,show:0,time:29,rate:5.3,gi:2.5,gs:42,ev:5.5,swarm:1}
+ ];
+ var NL=LV.length,TX=119,TY=116;
+ var S={lv:0,lives:3,hinted:false,pick:null,phase:'setup'};
+ var snd=true;try{snd=localStorage.getItem('labdoor-snd')!=='0'}catch(e){}
+ var AC=null;
+ function beep(f,d,t,v){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=v||.035;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+
+ var hud=el('div','ichud','<span class="lvn"></span><button class="snd" type="button"></button><span class="hearts"></span>');
+ b.appendChild(hud);
+ var sndB=hud.querySelector('.snd');function sndT(){sndB.textContent=snd?'صدا: روشن':'صدا: خاموش'}sndT();
+ sndB.addEventListener('click',function(){snd=!snd;try{localStorage.setItem('labdoor-snd',snd?'1':'0')}catch(e){}sndT();beep(660,.08)});
+
  var art=el('div','art');
- art.innerHTML='<svg viewBox="0 0 300 250" direction="ltr" aria-hidden="true"><ellipse cx="150" cy="238" rx="100" ry="7" fill="#0f2a4a" opacity=".2"/><rect x="50" y="14" width="200" height="218" rx="18" fill="#f5f8fa" stroke="#b9c4ce" stroke-width="3"/><rect x="64" y="28" width="132" height="190" rx="10" fill="#d4e6f2" stroke="#9fb6c6" stroke-width="2.5"/><path d="M64 92h132M64 156h132" stroke="#9fb6c6" stroke-width="3"/><g id="icFl"></g><rect x="206" y="30" width="34" height="52" rx="6" fill="#0a1620"/><text id="icT" x="223" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#5be3d0" font-family="Vazirmatn,Tahoma,sans-serif">۳۰°</text><text id="icC" x="223" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#f6c453" font-family="Vazirmatn,Tahoma,sans-serif">CO₂ ۲٪</text><rect x="206" y="100" width="34" height="8" rx="4" fill="#cdd8e1"/><rect x="206" y="116" width="34" height="8" rx="4" fill="#cdd8e1"/><g id="icWa"><rect x="76" y="203" width="108" height="9" rx="4" fill="#3fa7d6" opacity="0"/></g></svg>';
+ art.innerHTML='<div class="ev" id="icev"></div><svg id="icsv" viewBox="0 0 300 210" direction="ltr" shape-rendering="crispEdges" aria-hidden="true">'
+  +'<rect x="30" y="8" width="240" height="196" fill="#14202e"/><rect x="34" y="12" width="232" height="188" fill="#dfe6ee"/><rect x="34" y="12" width="232" height="4" fill="#fff"/>'
+  +'<rect x="44" y="24" width="150" height="164" fill="#14202e"/><rect x="48" y="28" width="142" height="156" fill="#a9d4ea"/><rect id="icAura" x="48" y="28" width="142" height="156" fill="#fff" opacity="0"/>'
+  +'<rect x="48" y="66" width="142" height="4" fill="#14202e"/><rect x="48" y="150" width="142" height="5" fill="#14202e"/><rect id="icTray" x="52" y="172" width="134" height="8" fill="#3fa7d6" opacity="0"/>'
+  +'<rect x="202" y="24" width="56" height="52" fill="#14202e"/><rect x="205" y="27" width="50" height="46" fill="#0a1620"/>'
+  +'<text id="icT" x="230" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#5be3d0" font-family="Vazirmatn,Tahoma,sans-serif" direction="rtl">۳۰°</text>'
+  +'<text id="icC" x="230" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#f6c453" font-family="Vazirmatn,Tahoma,sans-serif" direction="rtl">CO₂ ۲٪</text>'
+  +'<rect x="204" y="92" width="54" height="6" fill="#aab6c2"/><rect x="204" y="104" width="54" height="6" fill="#aab6c2"/><rect x="204" y="116" width="54" height="6" fill="#aab6c2"/>'
+  +'<rect x="204" y="150" width="12" height="12" fill="#3fb56b" id="icLed"/><rect x="220" y="150" width="12" height="12" fill="#6b7380"/>'
+  +'<rect x="196" y="40" width="4" height="80" fill="#14202e"/>'
+  +'<g id="icFl"></g><g id="icCells"></g><g id="icGerms"></g><g id="icFx"></g>'
+  +'<text id="icCb" x="8" y="30" font-size="20" font-weight="800" fill="#f6c453" stroke="#14202e" stroke-width="4" paint-order="stroke" font-family="Vazirmatn,Tahoma,sans-serif" direction="ltr"></text>'
+  +'<text id="icBig" x="119" y="118" text-anchor="middle" font-size="46" font-weight="800" fill="#f6c453" stroke="#14202e" stroke-width="6" paint-order="stroke" font-family="Vazirmatn,Tahoma,sans-serif" direction="rtl"></text></svg>';
  b.appendChild(art);
+ var svg=art.querySelector('#icsv'),gFl=svg.querySelector('#icFl'),gCe=svg.querySelector('#icCells'),gGe=svg.querySelector('#icGerms'),gFx=svg.querySelector('#icFx');
+ var tAura=svg.querySelector('#icAura'),tTray=svg.querySelector('#icTray'),tT=svg.querySelector('#icT'),tC=svg.querySelector('#icC'),tCb=svg.querySelector('#icCb'),tBig=svg.querySelector('#icBig'),led=svg.querySelector('#icLed'),evB=art.querySelector('#icev');
+
+ function R(p,x,y,w,h,f){var r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);p.appendChild(r);return r}
+ /* pixel flask */
+ var med=[],cells=[],FB=148,NW=[12,12,12,12],BW=[18,24,30,36,42,46,50,52,54],FT=FB-61;
+ (function(){
+  var y=FT,rows=[],i;NW.forEach(function(w){rows.push([w,4])});BW.forEach(function(w){rows.push([w,5])});
+  R(gFl,TX-9,FT-5,18,6,'#14202e');R(gFl,TX-7,FT-4,14,4,'#596673');
+  var yy=FT;rows.forEach(function(r){R(gFl,TX-r[0]/2-2,yy,r[0]+4,r[1],'#14202e');yy+=r[1]});
+  yy=FT;rows.forEach(function(r,k){var inM=k>=NW.length+3;var e=R(gFl,TX-r[0]/2,yy,r[0],r[1],inM?'#e04a38':'#f4fbff');if(inM){med.push(e);}else e.setAttribute('opacity','.9');yy+=r[1]});
+  var mr=[];yy=FT;rows.forEach(function(r,k){if(k>=NW.length+3)mr.push([TX-r[0]/2,yy,r[0],r[1]]);yy+=r[1]});
+  for(i=0;i<64;i++){var q=mr[Math.floor(Math.random()*mr.length)];var x=Math.round((q[0]+2+Math.random()*(q[2]-7))/3)*3,y2=Math.round((q[1]+Math.random()*(q[3]-2))/1)+0;
+   var c=R(gCe,x,y2,3,3,'#fff2c4');c.setAttribute('opacity','0');cells.push(c)}
+  R(gFl,TX-20,FB,40,2,'rgba(0,0,0,.25)');
+ })();
+
+ /* germs */
+ var GP=['.xxxxx.','xxxxxxx','xwoxwox','xxxxxxx','.xxxxx.','x.x.x.x'];
+ function germEl(col){
+  var g=document.createElementNS(NS,'g');g.setAttribute('class','gm');
+  var hit=document.createElementNS(NS,'circle');hit.setAttribute('r','25');hit.setAttribute('fill','rgba(0,0,0,0)');g.appendChild(hit);
+  var inner=document.createElementNS(NS,'g');inner.setAttribute('transform','translate(-10.5,-9)');
+  GP.forEach(function(row,j){for(var i=0;i<7;i++){var ch=row[i];if(ch==='.')continue;R(inner,i*3,j*3,3,3,ch==='x'?col:(ch==='w'?'#fff':'#14202e'))}});
+  g.appendChild(inner);return g;
+ }
+ var G=[],P=[];
+ function spark(x,y,col){for(var i=0;i<8;i++){var a=Math.random()*6.28,v=40+Math.random()*60;P.push({e:R(gFx,x,y,3,3,col),x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.45})}}
+ function spawn(fast,side){
+  var s=side==null?Math.floor(Math.random()*4):side,x,y;
+  if(s===0){x=-14;y=20+Math.random()*170}else if(s===1){x=314;y=20+Math.random()*170}else if(s===2){x=20+Math.random()*260;y=-14}else{x=20+Math.random()*260;y=224}
+  var e=germEl(fast?'#b46cf0':'#4fbf4a');gGe.appendChild(e);
+  var o={e:e,x:x,y:y,sp:L.gs*(fast?1.5:1)*(.9+Math.random()*.25),ph:Math.random()*6,fast:fast,dead:false};
+  e.addEventListener('pointerdown',function(ev){ev.preventDefault();ev.stopPropagation();killG(o)});
+  G.push(o);
+ }
+ function killG(o){
+  if(o.dead||S.phase!=='run')return;o.dead=true;
+  gGe.removeChild(o.e);spark(o.x,o.y,o.fast?'#b46cf0':'#4fbf4a');spark(o.x,o.y,'#fff');
+  S.kills++;S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);S.g=Math.min(100,S.g+.6*Math.min(S.combo,5));
+  beep(520+Math.min(S.combo,8)*70,.09,'square');
+ }
+
+ /* UI */
  var mission=el('div','mission','');b.appendChild(mission);
+ function mt(lab,cl,col){var m=el('div','mt','<span>'+lab+'</span><div class="bar"><i style="background:'+col+'"></i></div><b></b>');return {box:m,bar:m.querySelector('i'),t:m.querySelector('b')}}
+ var mG=mt('رشد کشت','','var(--good)'),mK=mt('آلودگی','','var(--coral)'),mTm=mt('زمان','','var(--blue)');
+ b.appendChild(mG.box);b.appendChild(mK.box);b.appendChild(mTm.box);
  var ui=el('div','ui');b.appendChild(ui);
+ var rT=stepRow('دما',function(){if(S.phase!=='over'){S.T=clamp(Math.round(S.T)-1,20,45);beep(300,.04)}},function(){if(S.phase!=='over'){S.T=clamp(Math.round(S.T)+1,20,45);beep(360,.04)}});
+ var rC=stepRow('گاز CO₂',function(){if(S.phase!=='over'){S.C=clamp(Math.round(S.C)-1,0,10);beep(300,.04)}},function(){if(S.phase!=='over'){S.C=clamp(Math.round(S.C)+1,0,10);beep(360,.04)}});
+ var rW=el('div','row','<span class="nm">تشت آب (رطوبت)</span><button class="pm" type="button" style="width:auto;padding:0 16px;font-size:15px">خاموش</button>');
+ var wb=rW.querySelector('button');wb.addEventListener('click',function(){if(S.phase!=='over'){S.W=!S.W;beep(420,.05)}});
+ [rT.row,rC.row,rW].forEach(function(r){r.style.margin='8px 16px 0';ui.appendChild(r)});
+ var bt=el('div','btns');bt.style.gridTemplateColumns='1fr';var goB=el('button','btn go');goB.type='button';goB.textContent='شروع شیفت ▶';
+ var hintB=el('button','btn alt');hintB.type='button';hintB.textContent='سرنخ می‌خوام (یه ستاره کم می‌شه)';
+ bt.appendChild(goB);bt.appendChild(hintB);ui.appendChild(bt);
  var hs=hint();b.appendChild(hs.box);
  b.appendChild(lessonLink('incubator.html'));
- var fl=art.querySelector('#icFl');
- function medColor(cu){
-  if(!cu||!cu.cell)return '#f2dfa0';
-  return S.C<4?'#d6459a':(S.C>6?'#e8c030':'#e04a38');
+
+ var L,sp;
+ function medCol(){
+  if(S.k>=55)return '#a8b84e';
+  if(!sp.cell)return sp.n.indexOf('مخمر')>=0?'#f2dfa0':'#f0e08a';
+  return S.C<sp.C-1.2?'#d6459a':(S.C>sp.C+1.2?'#e8c030':'#e04a38');
  }
- function flask(cx,y,col){return '<path d="M'+(cx-6)+' '+y+'h12v16l13 46q1 6 -5 6h-28q-6 0 -5 -6l13 -46z" fill="#fff" fill-opacity=".75" stroke="#8aa3b5" stroke-width="2" stroke-linejoin="round"/><path d="M'+(cx-12.8)+' '+(y+40)+'h25.6l6.2 22q1 6 -5 6h-28q-6 0 -5 -6z" fill="'+col+'"/><rect x="'+(cx-8)+'" y="'+(y-5)+'" width="16" height="6" rx="3" fill="#8d99a6"/>'}
- function paintArt(cu,placed){
-  var h='',bots=[92,156,214],i;
-  for(i=0;i<3;i++){
-   var show=placed?(placed[i]):(i===1?cu:null);if(!show)continue;
-   h+=flask(130,bots[i]-68,medColor(show));
-  }
-  fl.innerHTML=h;
-  art.querySelector('#icT').textContent=fa(S.T)+'°';art.querySelector('#icC').textContent='CO₂ '+fa(S.C)+'٪';
-  art.querySelector('#icWa rect').setAttribute('opacity',S.W?.9:0);
- }
- function finishLevel(){
-  if(S.lv<NL-1){showResult('<h2>کشت موفق بود!</h2><p>بعد از ۲۴ ساعت همه‌چی خوب رشد کرده. بریم مرحلهٔ بعد.</p>',[{t:'مرحلهٔ بعد',f:function(){S.lv++;load()}}])}
-  else{var st=S.mist<=1?3:(S.mist<=3?2:1);save.ic=Math.max(save.ic,st);persist();updStars();
-   showResult('<h2>انکوباتور رو خوب شناختی!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>تعداد خطاها: '+fa(S.mist)+'. هر کشت دما و گاز مخصوص خودش رو می‌خواد و نباید همه رو تو یه انکوباتور گذاشت.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;S.lv=0;load()}},{t:'بازگشت به اتاق',f:closeBench}])}
- }
- function fail(ps){
-  S.mist++;
-  showResult('<h2>۲۴ ساعت بعد: کشت خراب شد</h2><p>'+ps.join('<br>')+'</p>',[{t:'دوباره تنظیم کن',cls:'alt',f:function(){}}]);
- }
+ function hearts(){var h='';for(var i=0;i<3;i++)h+=i<S.lives?'♥':'<i>♥</i>';hud.querySelector('.hearts').innerHTML=h}
  function load(){
-  S.sel=-1;S.as=[-1,-1,-1];ui.textContent='';
-  if(S.lv<3){
-   var cu=CU[S.lv];S.T=30;S.C=2;S.W=false;
-   mission.innerHTML='<b>مرحلهٔ '+fa(S.lv+1)+' از '+fa(NL)+':</b> '+cu.n+' رو کشت بده. '+cu.d+' دما و گاز رو تنظیم کن و بعد «شروع کشت» رو بزن.';
-   var rT=stepRow('دما',function(){S.T=clamp(S.T-1,25,45);upd()},function(){S.T=clamp(S.T+1,25,45);upd()});
-   var rC=stepRow('گاز CO₂',function(){S.C=clamp(S.C-1,0,10);upd()},function(){S.C=clamp(S.C+1,0,10);upd()});
-   var rW=el('div','row','<span class="nm">تشت آب (رطوبت)</span><button class="pm" type="button" style="width:auto;padding:0 16px">خاموش</button>');
-   var wb=rW.querySelector('button');wb.addEventListener('click',function(){S.W=!S.W;upd()});
-   var rows=el('div','',''),sp=function(){return el('div','',' ')};
-   [rT.row,rC.row,rW].forEach(function(r){r.style.margin='8px 16px 0';ui.appendChild(r)});
-   var bt=el('div','btns');bt.style.gridTemplateColumns='1fr';var go=el('button','btn go');go.type='button';go.textContent='شروع کشت (۲۴ ساعت)';bt.appendChild(go);ui.appendChild(bt);
-   function upd(){rT.val.textContent=fa(S.T)+' °C';rC.val.textContent=fa(S.C)+'٪';wb.textContent=S.W?'روشن':'خاموش';paintArt(cu);
-    var tips=[];if(cu.cell){tips.push(S.C<4?'رنگ محیط بنفش‌صورتی شده، یعنی CO₂ کمه.':(S.C>6?'رنگ محیط زرد شده، یعنی CO₂ زیاده.':'رنگ محیط قرمزِ طبیعیه.'))}
-    hs.set('',tips.length?tips[0]:'دمای مناسب این کشت رو انتخاب کن.')}
-   go.addEventListener('click',function(){var ps=judge(cu,S.T,S.C,S.W);if(ps.length)fail(ps);else finishLevel()});
-   upd();
-  }else{
-   mission.innerHTML='<b>مرحلهٔ ۴ از ۴:</b> سه تا کشت داری و سه تا انکوباتور آماده. هر کشت رو بسپار به انکوباتور مناسبش. اول کشت رو بزن، بعد انکوباتور.';
-   var cu2=el('div','cu'),ic2=el('div','cu');ui.appendChild(cu2);ui.appendChild(ic2);
-   var bt2=el('div','btns');bt2.style.gridTemplateColumns='1fr';var go2=el('button','btn go');go2.type='button';go2.textContent='شروع کشت (۲۴ ساعت)';bt2.appendChild(go2);ui.appendChild(bt2);
-   function draw(){
-    cu2.textContent='';ic2.textContent='';
-    CU.forEach(function(c,i){var k=S.as.indexOf(i)>=0,x=el('button',k?'done':'',c.n+'<small>'+c.s+'</small>');x.type='button';x.setAttribute('aria-pressed',S.sel===i?'true':'false');x.addEventListener('click',function(){if(S.as.indexOf(i)>=0)S.as[S.as.indexOf(i)]=-1;S.sel=S.sel===i?-1:i;draw()});cu2.appendChild(x)});
-    INC.forEach(function(n,j){var a=S.as[j],x=el('button',a>=0?'done':'',n.n+'<small>'+fa(n.T)+'° ، '+(n.C?fa(n.C)+'٪ CO₂':'بدون CO₂')+'</small>'+(a>=0?'<small>« '+CU[a].n+' »</small>':''));x.type='button';x.addEventListener('click',function(){if(S.sel>=0){S.as[j]=S.sel;S.sel=-1}else if(a>=0)S.as[j]=-1;draw()});ic2.appendChild(x)});
-    var all=S.as.every(function(v){return v>=0});go2.disabled=!all;go2.style.opacity=all?1:.45;
-    hs.set('',all?'همه جاشون رو گرفتن. شروع کن.':'یه کشت رو انتخاب کن و روی انکوباتورش بزن.');
-    paintArt(null,[null,null,null]);
-    S.T=37;S.C=5;
+  L=LV[S.lv];
+  if(L.sp<0){if(!S.pick)S.pick=Math.floor(Math.random()*3);sp=SPEC[S.pick]}else sp=SPEC[L.sp];
+  G.forEach(function(o){if(o.e.parentNode)o.e.parentNode.removeChild(o.e)});G=[];
+  S.phase='setup';S.T=30;S.C=2;S.W=false;S.g=0;S.k=0;S.t=0;S.combo=0;S.maxCombo=0;S.kills=0;S.hits=0;S.okT=0;S.okC=0;S.evT=5;S.evL=0;S.gT=2.5;S.swarmDone=false;S.cd=0;S.bigT=0;S.shownC='';S.shownN=-1;
+  hud.querySelector('.lvn').textContent='مرحلهٔ '+fa(S.lv+1)+' از '+fa(NL);hearts();
+  tBig.textContent='';tCb.textContent='';evB.classList.remove('on');led.setAttribute('fill','#3fb56b');
+  var info;
+  if(L.show===3)info='اعداد مناسب: دما '+fa(sp.T)+'° ، CO₂ '+fa(sp.C)+'٪ ، تشت آب '+(sp.W?'روشن':'لازم نیست')+'.';
+  else if(L.show===2)info='یه سرنخ: دمای مناسبش '+fa(sp.T)+'° ه. CO₂ و تشت آب رو خودت حدس بزن.';
+  else if(L.show===1)info='این بار عدد بهت نمی‌دم! از توضیح بالا حدس بزن.';
+  else info='مرحلهٔ آخره و بدون سرنخ. هر چی از صفحهٔ انکوباتور یادت مونده به کار ببر.';
+  mission.innerHTML='<b>سفارش شب‌شیفت:</b> '+sp.n+' رو کشت بده. '+sp.d+'<br>'+info+'<br><b>حواست باشه:</b> وسط شیفت میکروب‌های سبز از بیرون می‌آن، روشون بزن تا نابود شن! گاهی هم دما یا گاز می‌پره، درستش کن.';
+  mission.hidden=false;mG.box.hidden=mK.box.hidden=mTm.box.hidden=false;
+  bt.hidden=false;goB.hidden=false;hintB.hidden=L.show>=2;
+  hs.set('','اول دما و گاز و تشت آب رو تنظیم کن، بعد «شروع شیفت» رو بزن. شیفت که شروع شد دیگه وقت نیست!');
+  S.shownC='';paint(true);
+ }
+ goB.addEventListener('click',function(){if(S.phase!=='setup')return;S.phase='cd';S.cd=3;mission.hidden=true;bt.hidden=true;hs.set('','');beep(440,.1)});
+ hintB.addEventListener('click',function(){S.hinted=true;hs.set('warn','سرنخ: دما '+fa(sp.T)+'° ، CO₂ '+fa(sp.C)+'٪ ، تشت آب '+(sp.W?'روشن':'لازم نیست')+'.');hintB.hidden=true});
+
+ function paint(force){
+  var Td=Math.round(S.T*10)/10,Cd=Math.round(S.C*10)/10;
+  rT.val.textContent=nf1.format(S.T)+' °C';rC.val.textContent=nf1.format(S.C)+'٪';wb.textContent=S.W?'روشن':'خاموش';
+  tT.textContent=nf1.format(S.T)+'°';tC.textContent='CO₂ '+nf1.format(S.C)+'٪';
+  tTray.setAttribute('opacity',S.W?.85:0);
+  var dT=S.T-sp.T;tAura.setAttribute('fill',dT<-2?'#4a8cff':'#ff8a3c');tAura.setAttribute('opacity',Math.abs(dT)>2?Math.min(.4,(Math.abs(dT)-2)*.08+.12):0);
+  var mc=medCol();if(mc!==S.shownC||force){S.shownC=mc;med.forEach(function(e){e.setAttribute('fill',mc)})}
+  var n=Math.floor(S.g/100*cells.length);if(n!==S.shownN||force){S.shownN=n;cells.forEach(function(c,i){c.setAttribute('opacity',i<n?1:0);c.setAttribute('fill',S.k>=55?'#6b7a2a':sp.col)})}
+  mG.bar.style.width=Math.round(S.g)+'%';mG.t.textContent=fa(Math.round(S.g))+'٪';
+  mK.bar.style.width=Math.round(S.k)+'%';mK.t.textContent=fa(Math.round(S.k))+'٪';
+  var tl=Math.max(0,L.time-S.t);mTm.bar.style.width=Math.round(S.t/L.time*100)+'%';mTm.t.textContent=fa(Math.ceil(tl))+' ث';
+  tCb.textContent=S.combo>=2?'×'+fa(S.combo):'';
+ }
+ var EVS=[['درِ انکوباتور باز شد! دما افتاد.','T',-3.6],['کپسول CO₂ داره تموم می‌شه!','C',-2.6],['نوسان برق! دما پرید بالا.','T',3.2],['شیر گاز گیر کرد و CO₂ زیاد شد!','C',2.6]];
+ function banner(t,cl){evB.textContent=t;evB.classList.add('on');S.evL=2.6;evB.style.background=cl||'#fff';evB.style.color=cl?'#fff':'';beep(180,.25,'sawtooth',.03)}
+ function hitFx(){art.classList.remove('hit');void art.offsetWidth;art.classList.add('hit')}
+
+ function end(win,reason){
+  S.phase='over';evB.classList.remove('on');tBig.textContent='';
+  if(win){
+   beep(660,.12);setTimeout(function(){beep(880,.2)},130);
+   var st=S.lives-(S.hinted?1:0);st=clamp(st,1,3);
+   var stat='میکروب نابودشده: <b>'+fa(S.kills)+'</b> ، بیشترین کمبو: <b>'+fa(S.maxCombo)+'</b> ، آلودگی نهایی: <b>'+fa(Math.round(S.k))+'٪</b>';
+   if(S.lv<NL-1){
+    showResult('<h2>کشت موفق بود!</h2><p>'+stat+'<br>'+sp.fact+'</p>',[{t:'مرحلهٔ بعد ▶',f:function(){S.lv++;S.pick=null;load()}}]);
+   }else{
+    save.ic=Math.max(save.ic,st);persist();updStars();
+    showResult('<h2>شیفت شب تموم شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>'+stat+'<br>'+sp.fact+(S.hinted?'<br>چون سرنخ گرفتی یه ستاره کم شد.':'')+'</p>',[{t:'از اول',cls:'alt',f:restartAll},{t:'بازگشت به اتاق',f:closeBench}]);
    }
-   go2.addEventListener('click',function(){if(go2.disabled)return;var ps=[];S.as.forEach(function(ci,j){if(ci<0)return;var r=judge(CU[ci],INC[j].T,INC[j].C,true);r.forEach(function(m){ps.push(CU[ci].n+' در '+INC[j].n+': '+m)})});if(ps.length)fail(ps);else finishLevel()});
-   draw();
+   return;
   }
+  S.lives--;hearts();beep(140,.5,'sawtooth',.05);
+  var msg=[];
+  if(reason==='k')msg.push('میکروب‌ها آلودگی رو به ۱۰۰٪ رسوندن. تو آزمایشگاه واقعی هم یه ذره آلودگی کل کشت رو خراب می‌کنه، برای همین همه‌چی باید استریل باشه.');
+  else{
+   var ft=S.okT/Math.max(1,S.t),fc=S.okC/Math.max(1,S.t);
+   if(S.T>sp.T+3)msg.push('دما خیلی بالا رفت و سلول‌ها آسیب دیدن.');
+   if(ft<.6)msg.push('دما بیشتر وقت از حد مناسب ('+fa(sp.T)+'°) دور بود.');
+   if(fc<.6)msg.push(sp.cell?'CO₂ بیشتر وقت از '+fa(sp.C)+'٪ دور بود.':'این میکروب CO₂ اضافه نمی‌خواد و گاز زیاد محیط رو اسیدی می‌کنه.');
+   if(sp.W&&!S.W)msg.push('تشت آب روشن نبود و محیط داشت خشک می‌شد.');
+   if(S.k>=40)msg.push('آلودگی رشد رو کند کرده بود.');
+   if(!msg.length)msg.push('رشد یه کم کند بود. دقیق‌تر تنظیم کن و میکروب‌ها رو زودتر بزن.');
+  }
+  if(S.lives<=0)showResult('<h2>قلب‌هات تموم شد</h2><p>'+msg.join('<br>')+'<br>از مرحلهٔ اول شروع می‌کنیم.</p>',[{t:'از اول',cls:'alt',f:restartAll},{t:'بازگشت به اتاق',f:closeBench}]);
+  else showResult('<h2>شیفت خراب شد</h2><p>'+msg.join('<br>')+'<br>یه قلب ازت کم شد.</p>',[{t:'دوباره امتحان کن',f:load}]);
+ }
+ function restartAll(){S.lv=0;S.lives=3;S.hinted=false;S.pick=null;load()}
+
+ function tick(dt){
+  var i;
+  for(i=P.length-1;i>=0;i--){var p=P[i];p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.e.setAttribute('x',p.x.toFixed(0));p.e.setAttribute('y',p.y.toFixed(0));p.e.setAttribute('opacity',Math.max(0,p.l*2.2));if(p.l<=0){gFx.removeChild(p.e);P.splice(i,1)}}
+  if(S.evL>0){S.evL-=dt;if(S.evL<=0)evB.classList.remove('on')}
+  if(S.phase==='cd'){
+   var n0=Math.ceil(S.cd);S.cd-=dt;var n1=Math.ceil(S.cd);
+   if(S.cd>0){tBig.textContent=fa(n1);if(n1!==n0)beep(440,.09)}
+   else if(S.cd>-.6){tBig.textContent='برو!';if(S.phase!=='run'&&n0>0)beep(880,.18)}
+   if(S.cd<=0&&S.phase==='cd'){S.phase='run';S.bigT=.7}
+  }
+  if(S.phase==='run'){
+   if(S.bigT>0){S.bigT-=dt;tBig.textContent='برو!';if(S.bigT<=0)tBig.textContent=''}
+   S.t+=dt;
+   S.T=clamp(S.T-.11*dt,20,45);S.C=clamp(S.C-(sp.cell?.07:.03)*dt,0,10);
+   S.evT-=dt;
+   if(S.evT<=0){var pool=sp.cell?EVS:[EVS[0],EVS[2],EVS[3]],e=pool[Math.floor(Math.random()*pool.length)];if(e[1]==='T')S.T=clamp(S.T+e[2],20,45);else S.C=clamp(S.C+e[2],0,10);banner(e[0],'#c4443a');S.evT=L.ev*(.8+Math.random()*.5)}
+   if(Math.abs(S.T-sp.T)<=1.2)S.okT+=dt;
+   if(sp.cell?Math.abs(S.C-sp.C)<=1.2:S.C<=1.2)S.okC+=dt;
+   var fT=clamp(1-Math.abs(S.T-sp.T)/4,0,1),fC=sp.cell?clamp(1-Math.abs(S.C-sp.C)/3,0,1):(S.C>1.2?clamp(1-(S.C-1.2)/6,.3,1):1),fW=(sp.W&&!S.W)?.6:1,fK=1-S.k/150;
+   var rate=L.rate*fT*fC*fW*fK;
+   if(S.T>sp.T+3){rate=0;S.g=Math.max(0,S.g-(S.T-sp.T-3)*4*dt)}
+   S.g=Math.min(100,S.g+rate*dt);
+   S.gT-=dt;if(S.gT<=0){spawn(S.lv>=2&&Math.random()<.28);S.gT=L.gi*(.75+Math.random()*.5)}
+   if(L.swarm&&!S.swarmDone&&S.t>L.time*.5){S.swarmDone=true;banner('هجوم گروهی میکروب‌ها!','#7c5cd6');for(i=0;i<5;i++)spawn(i%2===1,i%4)}
+   for(i=G.length-1;i>=0;i--){var o=G[i];if(o.dead){G.splice(i,1);continue}
+    var dx=TX-o.x,dy=TY-o.y,d=Math.hypot(dx,dy)||1;o.ph+=dt*5;
+    o.x+=dx/d*o.sp*dt+(-dy/d)*Math.sin(o.ph)*14*dt;o.y+=dy/d*o.sp*dt+(dx/d)*Math.sin(o.ph)*14*dt;
+    o.e.setAttribute('transform','translate('+o.x.toFixed(1)+','+(o.y+Math.round(Math.sin(o.ph)*1.5)).toFixed(1)+')');
+    if(d<26){o.dead=true;if(o.e.parentNode)o.e.parentNode.removeChild(o.e);G.splice(i,1);S.k=Math.min(100,S.k+(o.fast?24:18));S.hits++;S.combo=0;hitFx();beep(110,.3,'sawtooth',.05);spark(TX,TY,'#e8453c')}}
+   led.setAttribute('fill',(S.k>50||Math.abs(S.T-sp.T)>3)?'#e8453c':'#3fb56b');
+   if(S.g>=100)end(true);else if(S.k>=100)end(false,'k');else if(S.t>=L.time)end(false,'time');
+  }
+  paint();
  }
  load();
- return {};
+ return {tick:tick};
 }
+
 })();
 </script>
 
