@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>انکوباتور</title>
+<meta name="claude:search" content="صفحهٔ آموزشی فارسی انکوباتور آزمایشگاهی با تصویر متحرک: دما، گاز CO₂ و رطوبت برای رشد سلول و میکروب. می‌توان دما و CO₂ را تغییر داد، در را باز کرد و اثر آن را دید.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a lit incubator on a soft stage, with a plain control panel beside it. Teal = control, purple = this device, coral = warm. */
+:root{--bg:#edf2f6;--surface:#fff;--fg:#0f2a4a;--muted:#46607a;--teal:#0e7c86;--teal-ink:#0b6870;--warm:#e8805a;--warm-ink:#a8481f;--pur:#7c5cd6;--line:#c9d6e2;--halo:#fff;--chip:#e4ebf2;--pill:rgba(255,255,255,.95);--shadow:0 18px 50px rgba(15,42,74,.12);--good:#1c8a5c;--bad:#c0392b;--bad-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--teal:#4cc2cb;--teal-ink:#6fd3da;--warm:#f29a76;--warm-ink:#f6b08f;--pur:#a58cf0;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#4fd39b;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--teal:#4cc2cb;--teal-ink:#6fd3da;--warm:#f29a76;--warm-ink:#f6b08f;--pur:#a58cf0;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#4fd39b;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px;line-height:1.75;padding-block:22px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1140px;margin:0 auto;padding-top:44px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal-ink);font-weight:600;font-size:15px}
+.eyebrow i{display:block;width:38px;height:3px;background:var(--teal);border-radius:2px}
+h1{margin:2px 0 6px;font-size:clamp(40px,9vw,76px);line-height:1.15;font-weight:800;letter-spacing:-1px}
+.lede{margin:0 0 22px;max-width:60ch;color:var(--muted);font-size:17px}
+.wrap{display:grid;gap:22px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start;gap:40px}.stage{position:sticky;top:16px}}
+.stage{position:relative;border-radius:34px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:radial-gradient(circle at 50% 44%,var(--halo) 0%,transparent 66%),var(--surface)}
+.stage svg{display:block;width:100%;height:auto;max-height:88vh}
+.alert{position:absolute;right:14px;bottom:14px;left:14px;background:var(--bad);color:var(--bad-ink);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.6}
+.alert[hidden]{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.step{position:relative;text-align:right;background:none;border:0;padding:14px 8px 10px 4px;cursor:pointer;color:var(--muted);font:600 14px/1.45 'Vazirmatn',Tahoma,sans-serif;min-height:68px}
+.step b{display:block;font-size:34px;font-weight:300;line-height:1.1}
+.step::after{content:"";position:absolute;right:0;top:-2.5px;height:3.5px;width:0;background:var(--teal);border-radius:2px}
+.step[aria-current="step"]{color:var(--fg)}.step[aria-current="step"] b{color:var(--teal)}.step[aria-current="step"]::after{width:100%}
+.step:focus-visible,.tb:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.caption{padding:18px 0 6px}
+.caption h2{margin:0 0 6px;font-size:30px;font-weight:800;line-height:1.35}
+.caption p{margin:0 0 12px;font-size:17px;line-height:1.95}
+.tip{display:flex;gap:10px;font-size:15px;line-height:1.8;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.tip strong{color:var(--warm-ink);white-space:nowrap}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:10px}
+.gauge{padding:14px 0 12px;border-top:1.5px solid var(--line)}
+.gl{font-size:14.5px;font-weight:600;color:var(--muted)}
+.gv{font-size:44px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}
+.gv small{font-size:16px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 12px 3px 10px;font-size:13.5px;font-weight:600;min-height:28px}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.chip.ok{color:var(--good)}.chip.ok i{background:var(--good)}
+.chip.bad{background:var(--bad);color:var(--bad-ink)}.chip.bad i{background:var(--bad-ink)}
+.lab{margin-top:16px;padding-top:20px;border-top:1.5px solid var(--line)}
+.lab h3{margin:0 0 4px;font-size:26px;font-weight:800}
+.lab-p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.9}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tb{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 16px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.tb:hover{border-color:var(--teal)}
+.ctl{padding:12px 0 14px;border-top:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl output{color:var(--teal-ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28px}
+.fx{display:flex;gap:9px;font-size:14.5px;line-height:1.85;margin:0}
+.fx i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--muted)}
+.fx.good i{background:var(--good)}.fx.warn i{background:#d99a1e}.fx.bad i{background:var(--bad)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--teal);margin:0}
+.facts{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line);display:grid;gap:8px}
+.facts h3{margin:0;font-size:20px}
+.facts p{margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+.parts{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line)}
+.parts h3{margin:0;font-size:20px}.parts .pi{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.pg{display:grid;gap:10px;grid-template-columns:1fr}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.pc b{display:block;font-size:16px}.pc small{display:block;direction:ltr;text-align:right;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.3px}
+.pc p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.85}
+.foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
+.tag{opacity:0;transition:opacity .5s}.tag.on{opacity:1}
+.tag rect{fill:var(--pill);stroke:var(--teal);stroke-width:1.3}.tag text{fill:var(--fg);font:700 13px 'Vazirmatn',Tahoma,sans-serif}.tag line{stroke:var(--teal);stroke-width:1.5}
+@media(max-width:480px){.gv{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="./" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<div class="app">
+<div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
+<h1>انکوباتور</h1>
+<p class="lede">انکوباتور یه گنجهٔ گرمه. دما و گاز و رطوبتش ثابت می‌مونه تا سلول‌ها و میکروب‌ها تو جای مناسب خودشون رشد کنن.</p>
+<div class="wrap">
+<div>
+<div class="stage">
+<svg id="svg" viewBox="0 0 420 460" direction="ltr" role="img" aria-label="تصویر انکوباتور با در شیشه‌ای و سه قفسه">
+<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e3f0f8"/><stop offset="1" stop-color="#c5dcea"/></linearGradient></defs>
+<ellipse cx="210" cy="440" rx="150" ry="10" fill="#0f2a4a" opacity=".16"/>
+<rect x="60" y="30" width="300" height="400" rx="26" fill="#f5f8fa" stroke="#b9c4ce" stroke-width="4"/>
+<rect x="78" y="48" width="196" height="364" rx="14" fill="url(#gl)" stroke="#9fb6c6" stroke-width="3"/>
+<path d="M78 142h196M78 232h196M78 322h196" stroke="#9fb6c6" stroke-width="4"/>
+<g id="flasks"></g>
+<rect id="wpan" x="90" y="392" width="172" height="14" rx="6" fill="#3fa7d6" opacity="0"/>
+<g id="mist"></g>
+<g id="door" style="transform-origin:78px 230px;transition:transform .6s cubic-bezier(.3,.7,.2,1)"><rect x="78" y="48" width="196" height="364" rx="14" fill="#cfe3f0" fill-opacity=".38" stroke="#9fb6c6" stroke-width="3"/><rect x="258" y="190" width="7" height="80" rx="3.5" fill="#8d99a6"/></g>
+<rect x="290" y="62" width="58" height="92" rx="10" fill="#0a1620"/>
+<text id="dT" x="319" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#5be3d0" font-family="Vazirmatn,Tahoma,sans-serif">۳۷٫۰°</text>
+<text id="dC" x="319" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#f6c453" font-family="Vazirmatn,Tahoma,sans-serif">CO₂ ۵٪</text>
+<circle id="led" cx="319" cy="142" r="5" fill="#2fd07e"/>
+<rect x="290" y="176" width="58" height="10" rx="5" fill="#cdd8e1"/><rect x="290" y="196" width="58" height="10" rx="5" fill="#cdd8e1"/>
+<g id="tags"></g>
+</svg>
+<div class="alert" id="alert" hidden></div>
+</div>
+<div class="steps" id="steps"></div>
+</div>
+<div>
+<div class="caption" id="cap"></div>
+<div class="gauges">
+<div class="gauge"><div class="gl">دمای داخل</div><div class="gv"><span id="vT">۳۷٫۰</span> <small>°C</small></div><span class="chip" id="cT"><i></i><span></span></span></div>
+<div class="gauge"><div class="gl">گاز CO₂</div><div class="gv"><span id="vC">۵٫۰</span> <small>٪</small></div><span class="chip" id="cC"><i></i><span></span></span></div>
+<div class="gauge"><div class="gl">رطوبت</div><div class="gv"><span id="vH">۹۵</span> <small>٪</small></div><span class="chip" id="cH"><i></i><span></span></span></div>
+<div class="gauge"><div class="gl">حال کشت</div><div class="gv"><span id="vK">خوب</span></div><span class="chip" id="cK"><i></i><span></span></span></div>
+</div>
+<div class="lab">
+<h3>خودت امتحان کن</h3>
+<p class="lab-p">دما و گاز رو عوض کن، در رو باز کن و ببین چی می‌شه. عددهای بالا زنده‌ن.</p>
+<div class="try"><button class="tb" data-p="cell" type="button">سلول انسانی</button><button class="tb" data-p="bac" type="button">باکتری</button><button class="tb" data-p="hot" type="button">دمای زیاد</button><button class="tb" data-p="dry" type="button">بدون آب</button></div>
+<div class="ctl"><label for="rT">دمای تنظیم‌شده <output id="oT">۳۷</output></label><input id="rT" type="range" min="25" max="45" step="0.5" value="37"></div>
+<div class="ctl"><label for="rC">گاز CO₂ تنظیم‌شده <output id="oC">۵٪</output></label><input id="rC" type="range" min="0" max="10" step="0.5" value="5"></div>
+<div class="ctl"><label class="sw"><input id="wat" type="checkbox" checked>تشت آب (برای رطوبت)</label></div>
+<div class="ctl"><label class="sw"><input id="dor" type="checkbox">در انکوباتور بازه</label></div>
+<p class="fx" id="fx"><i></i><span></span></p>
+</div>
+<div class="facts">
+<h3>چند تا نکتهٔ مهم</h3>
+<p><b>چرا ۳۷ درجه؟</b> دمای بدن آدمه. سلول‌های انسانی و باکتری‌های بدن همین‌جا بهتر رشد می‌کنن. بعضی میکروب‌ها، مثل مخمر، دمای پایین‌تر (حدود ۳۰) رو دوست دارن.</p>
+<p><b>چرا CO₂؟</b> محیط کشت سلول با بی‌کربنات (یه نمک بافر) pH رو نگه می‌داره. حدود ۵٪ CO₂ باعث می‌شه pH نزدیک ۷٫۴ بمونه. رنگ قرمز محیط یعنی همه‌چی خوبه.</p>
+<p><b>چرا رطوبت؟</b> ظرف‌های کشت کم‌حجمن. اگه هوا خشک باشه محیط تبخیر می‌شه و نمکش غلیظ می‌شه. تشت آب استریل جلوی این رو می‌گیره.</p>
+<p><b>باز کردن در:</b> هر بار که در باز بشه گرما و CO₂ می‌ریزه بیرون و بعدش باید چند دقیقه صبر کنی تا برگرده. در رو کم و کوتاه باز کن.</p>
+<p><b>آلودگی:</b> گرما و رطوبت برای میکروب‌های مزاحم هم خوبه. برای همین سطح‌ها رو با اتانول ۷۰٪ تمیز نگه می‌دارن و فقط آب استریل تو تشت می‌ریزن.</p>
+</div>
+<div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg">
+<div class="pc"><b>گرم‌کن / ژاکت آبی <small>Heating element / Water jacket</small></b><p>دیوارهٔ دستگاه رو گرم نگه می‌داره. بعضی مدل‌ها آب گرم دور محفظه می‌چرخونن (ژاکت آبی)، بعضی‌ها گرم‌کن هوایی دارن.</p></div>
+<div class="pc"><b>حسگر دما <small>Temperature sensor</small></b><p>دمای داخل رو می‌خونه و به دستگاه می‌گه گرم‌کن روشن باشه یا خاموش، مثل ترموستات خونه.</p></div>
+<div class="pc"><b>حسگر CO₂ <small>CO₂ sensor</small></b><p>مقدار گاز کربن‌دی‌اکسید رو می‌سنجه. اگه کم بود، دستگاه از کپسول گاز بهش اضافه می‌کنه. بیشتر مدل‌ها از حسگر مادون‌قرمز استفاده می‌کنن.</p></div>
+<div class="pc"><b>کپسول CO₂ و شیر ورودی <small>CO₂ supply</small></b><p>گاز از یه کپسول بیرون دستگاه میاد و فقط وقتی حسگر بگه کمه، وارد می‌شه.</p></div>
+<div class="pc"><b>تشت آب <small>Water pan</small></b><p>یه ظرف آب استریل ته دستگاه. بخارش هوا رو مرطوب نگه می‌داره تا محیط کشت خشک نشه.</p></div>
+<div class="pc"><b>فن گردش هوا <small>Circulation fan</small></b><p>هوای داخل رو آروم هم می‌زنه تا همه‌جا دما و گاز یکی باشه.</p></div>
+<div class="pc"><b>فیلتر هپا <small>HEPA filter</small></b><p>مثل یه الک خیلی ریز برای هواست. گرد و ذره و میکروب‌های معلق رو می‌گیره تا کشت‌ها آلوده نشن.</p></div>
+<div class="pc"><b>در داخلی شیشه‌ای <small>Inner glass door</small></b><p>در دوم پشت در اصلیه. موقع باز کردن در اصلی، با شیشه می‌تونی داخل رو ببینی و گرما و گاز کمتر فرار می‌کنه.</p></div>
+<div class="pc"><b>قفسه‌ها <small>Shelves</small></b><p>جای ظرف‌های کشت. معمولاً قابل برداشتن‌ن تا تمیزشون کنی.</p></div>
+<div class="pc"><b>نمایشگر و آلارم <small>Display & alarm</small></b><p>دما و CO₂ رو نشون می‌ده و وقتی چیزی از حد مجاز بیرون بره هشدار می‌ده.</p></div>
+</div></div>
+<p class="foot">این صفحه برای آموزشه. دمای دقیق هر کشت رو از دستورالعمل همون سلول یا میکروب بگیر.</p>
+</div>
+</div>
+</div>
+<a href="game.html#ic" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var nf=new Intl.NumberFormat('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1}),ni=new Intl.NumberFormat('fa-IR');
+var NS='http://www.w3.org/2000/svg';
+var st={sT:37,sC:5,wat:true,door:false,T:37,C:5,H:95,health:1,openT:0};
+var STEPS=[
+ {t:'یه گنجهٔ گرم',h:'انکوباتور چیه؟',p:'جاییه که سلول‌ها و میکروب‌ها مثل داخل بدن، گرم و آروم می‌مونن. یه در شیشه‌ای داره و توش چند تا قفسه‌ست.',tip:'تو آزمایشگاه همیشه اول ببین دما و CO₂ روی صفحه درسته، بعد کشت بذار.',tags:[['در شیشه‌ای',266,230,330,262],['قفسه‌ها',180,142,70,110]]},
+ {t:'دما',h:'دمای ثابت',p:'گرم‌کن‌های دیوار دما رو روی عدد تنظیم‌شده نگه می‌دارن. برای سلول انسانی ۳۷ درجه‌ست. حتی ۲ تا ۳ درجه بالاتر هم بهش آسیب می‌زنه.',tip:'اگه دمای نمایشگر رفت بالا، فوری کشت رو چک کن.',tags:[['نمایشگر دما',319,96,200,60]]},
+ {t:'گاز و رطوبت',h:'CO₂ و رطوبت',p:'حسگر CO₂ گاز رو روی حدود ۵٪ نگه می‌داره تا pH محیط درست بمونه. تشت آب هم هوا رو مرطوب می‌کنه.',tip:'اگه محیط بنفش‌صورتی یا زرد شد، اول CO₂ رو چک کن.',tags:[['حسگر CO₂',319,124,200,150],['تشت آب',176,399,60,360]]},
+ {t:'کار با اون',h:'درست کار کردن باهاش',p:'در رو کم باز کن، ظرف‌ها رو تمیز بذار و فقط آب استریل تو تشت بریز. گرما برای میکروب‌های مزاحم هم خوبه.',tip:'برای هر کشت، دمای مخصوص خودش رو روی دستگاه بذار.',tags:[]}
+];
+var cur=0;
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+// flasks
+var fl=$('#flasks'),meds=[],bots=[140,230,320];
+function flaskSVG(cx,y){return '<path d="M'+(cx-6)+' '+y+'h12v16l13 46q1 6-5 6h-28q-6 0-5-6l13-46z" fill="#fff" fill-opacity=".75" stroke="#8aa3b5" stroke-width="2.2" stroke-linejoin="round"/><path class="m" d="M'+(cx-12.8)+' '+(y+40)+'h25.6l6.2 22q1 6-5 6h-28q-6 0-5-6z" fill="#e04a38"/><rect x="'+(cx-8)+'" y="'+(y-5)+'" width="16" height="6" rx="3" fill="#8d99a6"/>'}
+[[0,1],[1,0],[1,2],[2,1]].forEach(function(p){
+ var g=document.createElementNS(NS,'g');g.innerHTML=flaskSVG(124+p[1]*50,bots[p[0]]-68);
+ fl.appendChild(g);meds.push(g.querySelector('.m'));
+});
+var mist=$('#mist');
+function tags(){var g=$('#tags');g.textContent='';STEPS[cur].tags.forEach(function(t){var o=document.createElementNS(NS,'g');o.setAttribute('class','tag on');var w=t[0].length*8+24;o.innerHTML='<line x1="'+t[1]+'" y1="'+t[2]+'" x2="'+t[3]+'" y2="'+t[4]+'"/><rect x="'+(t[3]-w/2)+'" y="'+(t[4]-14)+'" width="'+w+'" height="28" rx="14"/><text x="'+t[3]+'" y="'+(t[4]+5)+'" text-anchor="middle">'+t[0]+'</text>';g.appendChild(o)})}
+function setStep(i){cur=i;var s=STEPS[i],c=$('#cap');c.innerHTML='<h2></h2><p></p><div class="tip"><strong>نکته:</strong><span></span></div>';c.querySelector('h2').textContent=s.h;c.querySelector('p').textContent=s.p;c.querySelector('.tip span').textContent=s.tip;
+ Array.prototype.forEach.call($('#steps').children,function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});tags()}
+STEPS.forEach(function(s,i){var b=el('button','step');b.type='button';b.innerHTML='<b>'+ni.format(i+1)+'</b>'+s.t;b.addEventListener('click',function(){setStep(i)});$('#steps').appendChild(b)});
+function chip(id,cls,txt){var c=$(id);c.className='chip '+cls;c.querySelector('span').textContent=txt}
+var last=performance.now();
+function tick(now){
+ var dt=Math.min(.1,(now-last)/1000);last=now;
+ var k=dt/6; // simulation speed: fast enough to see in seconds
+ var tT=st.door?24:st.sT,tC=st.door?0.04:st.sC;
+ st.T+=(tT-st.T)*(st.door?.5:.35)*dt*1.2;
+ st.C+=(tC-st.C)*(st.door?.6:.3)*dt*1.2;
+ st.H+=((st.door?(st.wat?70:45):(st.wat?95:55))-st.H)*.4*dt;
+ var bad=0;
+ var dT=st.T-37;
+ if(Math.abs(dT)>1.2)bad+=Math.min(1,Math.abs(dT)/5);
+ if(st.T>40)bad+=1;
+ if(Math.abs(st.C-5)>1.2)bad+=.5;
+ if(st.H<80)bad+=.4;
+ st.health=Math.max(0,Math.min(1,st.health+(bad>0?-.15*bad:.06)*dt));
+ draw();requestAnimationFrame(tick)
+}
+function draw(){
+ $('#dT').textContent=nf.format(st.T)+'°';$('#dC').textContent='CO₂ '+nf.format(st.C)+'٪';
+ $('#vT').textContent=nf.format(st.T);$('#vC').textContent=nf.format(st.C);$('#vH').textContent=ni.format(Math.round(st.H));
+ $('#door').style.transform=st.door?'perspective(700px) rotateY(-62deg)':'none';
+ $('#wpan').setAttribute('opacity',st.wat?.9:0);
+ var tOk=Math.abs(st.T-37)<=1.2,cOk=Math.abs(st.C-5)<=1.2;
+ chip('#cT',tOk?'ok':(st.T>40?'bad':''),tOk?'مناسب سلول انسانی':(st.T>37?'بالاتر از ۳۷':'پایین‌تر از ۳۷'));
+ chip('#cC',cOk?'ok':'bad',cOk?'نزدیک ۵٪':(st.C<5?'کمه':'زیاده'));
+ chip('#cH',st.H>=85?'ok':'bad',st.H>=85?'مرطوب':'خشک');
+ var hp=st.health;$('#vK').textContent=hp>.7?'خوب':(hp>.3?'ضعیف':'در خطر');
+ chip('#cK',hp>.7?'ok':(hp>.3?'':'bad'),hp>.7?'سلول‌ها سرحالن':(hp>.3?'در حال آسیب':'در حال مردن'));
+ var col=st.C<3.8?'#d6459a':(st.C>6.5?'#e8c030':'#e04a38');
+ meds.forEach(function(m){m.setAttribute('fill',hp>.3?col:'#8f7a70')});
+ $('#led').setAttribute('fill',tOk&&cOk&&!st.door?'#2fd07e':'#e8805a');
+ var a=$('#alert');
+ if(st.T>40){a.hidden=false;a.textContent='دما خیلی بالاست. سلول‌ها دارن آسیب می‌بینن.'}
+ else if(st.H<80){a.hidden=false;a.textContent='هوا خشکه. محیط کشت داره تبخیر می‌شه.'}
+ else if(st.door){a.hidden=false;a.textContent='در بازه. گرما و CO₂ دارن می‌ریزن بیرون.'}
+ else a.hidden=true;
+ fx();
+}
+function fx(){
+ var p=$('#fx'),s=p.querySelector('span'),c='good',t='همه‌چی مرتبه. این تنظیم برای سلول انسانی خوبه.';
+ if(st.door){c='warn';t='در بازه. دما و گاز دارن میان پایین. در رو ببند و چند دقیقه صبر کن.'}
+ else if(st.sT>40){c='bad';t='دمای بالا پروتئین‌های سلول رو خراب می‌کنه و سلول‌ها می‌میرن.'}
+ else if(st.sT<35){c='warn';t='دمای کم رشد رو کند می‌کنه. برای سلول انسانی مناسب نیست، ولی برای بعضی میکروب‌ها (مثل مخمر تو ۳۰ درجه) خوبه.'}
+ else if(st.sC<3){c='warn';t='CO₂ کمه. محیط قلیایی می‌شه و رنگش بنفش‌صورتی می‌شه. اگه باکتری داری، مشکلی نیست.'}
+ else if(st.sC>7){c='warn';t='CO₂ زیاده. محیط اسیدی می‌شه و رنگش زرد می‌شه.'}
+ else if(!st.wat){c='warn';t='بدون تشت آب، هوا خشک می‌شه و محیط کشت کم‌کم تبخیر می‌شه.'}
+ p.className='fx '+c;s.textContent=t;
+}
+function sync(){$('#rT').value=st.sT;$('#rC').value=st.sC;$('#oT').textContent=ni.format(st.sT)+' °C';$('#oC').textContent=ni.format(st.sC)+'٪';$('#wat').checked=st.wat;$('#dor').checked=st.door}
+$('#rT').addEventListener('input',function(){st.sT=+this.value;sync()});
+$('#rC').addEventListener('input',function(){st.sC=+this.value;sync()});
+$('#wat').addEventListener('change',function(){st.wat=this.checked;sync()});
+$('#dor').addEventListener('change',function(){st.door=this.checked;sync()});
+var P={cell:[37,5,true],bac:[37,0,true],hot:[43,5,true],dry:[37,5,false]};
+Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){b.addEventListener('click',function(){var p=P[b.dataset.p];st.sT=p[0];st.sC=p[1];st.wat=p[2];st.door=false;if(b.dataset.p==='cell'){st.health=1}sync()})});
+setStep(0);sync();requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

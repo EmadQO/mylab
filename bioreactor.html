@@ -131,6 +131,15 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 .chart h3{margin:0 0 2px;font-size:19px;font-weight:800}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .ax{font:400 11.5px 'Vazirmatn',Tahoma,sans-serif;fill:var(--muted)}
+.parts-sec{margin-top:40px;padding-top:22px;border-top:1.5px solid var(--line)}
+.parts-sec h2{margin:0 0 4px;font-size:30px;font-weight:800;line-height:1.35}
+.parts-p{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.9;max-width:62ch}
+.parts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:720px){.parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 15px;min-width:0}
+.part h3{margin:0;font-size:17px;font-weight:800;line-height:1.5}
+.part .en{display:block;direction:ltr;text-align:right;font-size:13px;line-height:1.5;color:var(--muted);font-weight:400}
+.part p{margin:6px 0 0;font-size:15px;line-height:1.9;color:var(--fg)}
 .foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
 @media (prefers-reduced-motion: reduce){.caption,.tag,.chip,.chip i{transition:none}}
 </style>
@@ -141,13 +150,13 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <div class="app" dir="rtl" lang="fa">
 <header>
 <h1>بیوراکتور</h1>
-<p class="lede">ببین داخل بیوراکتور چه خبر است؛ از استریل کردن تا برداشت محصول. بعد خودت پشت دستگاه بنشین و ببین هر تغییر چه اثری دارد.</p>
+<p class="lede">ببین تو بیوراکتور چه خبره؛ از استریل کردن تا برداشت محصول. بعد خودت پشت دستگاه بشین و ببین هر تغییر چه اثری داره.</p>
 </header>
 
 <div class="wrap">
 
 <section class="stage" aria-label="انیمیشن بیوراکتور">
-<svg id="scene" viewBox="20 80 490 800" role="img" aria-label="بیوراکتور آزمایشگاهی شیشه‌ای در حال کار، با هم‌زن، حباب‌های هوا و محیط کشت">
+<svg id="scene" viewBox="20 80 490 800" role="img" aria-label="بیوراکتور آزمایشگاهی شیشه‌ای که داره کار می‌کنه، با هم‌زن، حباب‌های هوا و محیط کشت">
 <defs>
 <linearGradient id="steel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7f8b97"/><stop offset=".18" stop-color="#e6ecf1"/><stop offset=".38" stop-color="#fff"/><stop offset=".62" stop-color="#a9b4bf"/><stop offset=".86" stop-color="#6b7683"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>
 <linearGradient id="steelDark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2c333b"/><stop offset=".3" stop-color="#7d8894"/><stop offset=".5" stop-color="#b9c1c9"/><stop offset=".75" stop-color="#555f6a"/><stop offset="1" stop-color="#262d34"/></linearGradient>
@@ -317,16 +326,16 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 </div>
 
 <div class="lab">
-<h3>خودت پشت دستگاه بنشین</h3>
-<p class="lab-p">اسلایدرها را حرکت بده یا یکی از دکمه‌های زیر را بزن. زیر هر کنترل نوشته می‌شود این تغییر چه اثری دارد، و پایین‌تر می‌بینی سلول‌ها چقدر سالم می‌مانند و چقدر محصول ساخته می‌شود. وقتی دست به کنترل‌ها بزنی، انیمیشن همان‌جا می‌ماند تا اثرش را ببینی.</p>
+<h3>خودت پشت دستگاه بشین</h3>
+<p class="lab-p">اسلایدرها رو حرکت بده یا یکی از دکمه‌های زیر رو بزن. زیر هر کنترل نوشته این تغییر چه اثری داره، و پایین‌تر می‌بینی سلول‌ها چقدر سالم می‌مونن و چقدر محصول ساخته می‌شه. وقتی دست به کنترل‌ها بزنی، انیمیشن همون‌جا می‌مونه تا اثرش رو ببینی.</p>
 <div class="try" role="group" aria-label="آزمایش‌های آماده">
 <button class="try-b" type="button" data-p="fast">هم‌زن خیلی تند</button>
-<button class="try-b" type="button" data-p="noair">هوا را قطع کن (کنترل خاموش)</button>
-<button class="try-b" type="button" data-p="hot">دما را ببر بالا</button>
+<button class="try-b" type="button" data-p="noair">هوا رو قطع کن (کنترل خاموش)</button>
+<button class="try-b" type="button" data-p="hot">دما رو ببر بالا</button>
 <button class="try-b" type="button" data-p="manual">کنترل خودکار خاموش</button>
 <button class="try-b" type="button" data-p="reset">بازگشت به حالت پیشنهادی</button>
 </div>
-<div class="free" id="freeBar" hidden><span>حالت آزمایش: انیمیشن در این مرحله می‌ماند. یک مرحله را انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
+<div class="free" id="freeBar" hidden><span>حالت آزمایش: انیمیشن تو این مرحله می‌مونه. یه مرحله رو انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
 
 <div class="ctl">
 <label for="rpm">سرعت هم‌زن <output id="rpmOut"></output></label>
@@ -359,14 +368,14 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <div class="g-label">محصول تولیدشده</div>
 <div class="g-val"><span id="vYield">۰</span><small>٪</small></div>
 <div class="bar"><i id="yieldBar"></i></div>
-<p class="note">هرچه سلول‌های بیشتر و سالم‌تر بمانند، محصول بیشتر می‌شود. اندازهٔ شیشهٔ محصول در مرحلهٔ ۴ به این عدد بستگی دارد.</p>
+<p class="note">هرچی سلول‌های بیشتر و سالم‌تر بمونن، محصول بیشتر می‌شه. اندازهٔ شیشهٔ محصول تو مرحلهٔ ۴ به این عدد بستگی داره.</p>
 </div>
 </div>
 </div>
 
 <div class="chart">
 <h3>رشد سلول‌ها در طول فرایند</h3>
-<svg id="chart" viewBox="0 0 320 128" role="img" aria-label="نمودار رشد سلول‌ها؛ کم در ابتدا، رو به افزایش و در پایان ثابت">
+<svg id="chart" viewBox="0 0 320 128" role="img" aria-label="نمودار رشد سلول‌ها؛ اول کمه، بعد زیاد می‌شه و آخر سر ثابت می‌مونه">
 <rect id="seg" x="0" y="6" width="80" height="84" rx="6" fill="#0e7c86" opacity=".1"/>
 <g stroke="var(--line)" stroke-dasharray="3 4"><line x1="80" y1="6" x2="80" y2="90"/><line x1="160" y1="6" x2="160" y2="90"/><line x1="240" y1="6" x2="240" y2="90"/></g>
 <line x1="0" y1="90" x2="320" y2="90" stroke="var(--line)" stroke-width="1.5"/>
@@ -377,10 +386,29 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 </svg>
 </div>
 
-<p class="foot">این یک شبیه‌سازی آموزشی ساده است. عددها تقریبی‌اند و برای هر نوع سلول و فرایند فرق می‌کنند.</p>
 </section>
 
 </div>
+
+<section class="parts-sec" aria-labelledby="partsT">
+<h2 id="partsT">اجزای دستگاه</h2>
+<p class="parts-p">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p>
+<ul class="parts">
+<li class="part"><h3>هم‌زن<span class="en" dir="ltr">Impeller</span></h3><p>پره‌های چرخونی که ته میلهٔ هم‌زن نصب شدن. غذا، سلول‌ها و حباب‌ها رو تو کل مایع پخش می‌کنه؛ مثل قاشقی که چایی رو هم می‌زنی.</p></li>
+<li class="part"><h3>موتور هم‌زن<span class="en" dir="ltr">Agitator motor</span></h3><p>موتور بالای دستگاه که میلهٔ هم‌زن رو می‌چرخونه. سرعتش رو (دور در دقیقه) همون‌طور که تو بخش آزمایش دیدی می‌شه تنظیم کرد.</p></li>
+<li class="part"><h3>بافل<span class="en" dir="ltr">Baffle</span></h3><p>تیغه‌های ثابت کنار دیوارهٔ مخزن. جلوی گردابی شدن مایع رو می‌گیرن و اختلاط رو بهتر می‌کنن؛ مثل وقتی که چایی رو هم می‌زنی و وسطش گرداب می‌افته، بافل نمی‌ذاره مایع فقط دور خودش بچرخه.</p></li>
+<li class="part"><h3>اسپارجر<span class="en" dir="ltr">Sparger</span></h3><p>لولهٔ سوراخ‌دار یا سنگ متخلخل (پر از سوراخ‌های ریز) ته مخزن که هوا رو به‌شکل حباب‌های ریز وارد مایع می‌کنه. حباب ریزتر یعنی اکسیژن بیشتری حل می‌شه.</p></li>
+<li class="part"><h3>ژاکت دما<span class="en" dir="ltr">Jacket</span></h3><p>غلافی دور مخزن که آب گرم یا سرد توش می‌چرخه و دمای محیط کشت رو ثابت نگه می‌داره. بعضی مدل‌ها به‌جاش گرمکن زیر ظرف دارن، مثل انیمیشن بالا.</p></li>
+<li class="part"><h3>پروب دما<span class="en" dir="ltr">Temperature probe</span></h3><p>یه حسگر باریک که تو مایع فرو می‌ره و دما رو مدام می‌خونه. کنترلر با همین عدد می‌فهمه گرمکن یا آب سرد رو کی روشن کنه.</p></li>
+<li class="part"><h3>پروب pH<span class="en" dir="ltr">pH probe</span></h3><p>یه الکترود شیشه‌ای که معلوم می‌کنه مایع چقدر اسیدی یا بازیه (۷ یعنی خنثی). سلول‌ها حین رشد اسید می‌سازن، پس pH کم‌کم میاد پایین.</p></li>
+<li class="part"><h3>پروب اکسیژن محلول<span class="en" dir="ltr">DO probe (dissolved oxygen)</span></h3><p>مقدار اکسیژنی که تو خود مایع حل شده رو اندازه می‌گیره، نه اکسیژن هوا رو. اگه عدد بیاد پایین یعنی سلول‌ها دارن خفه می‌شن و باید هوا یا هم‌زدن بیشتر بشه.</p></li>
+<li class="part"><h3>پمپ باز و اسید<span class="en" dir="ltr">Base / acid pump</span></h3><p>یه پمپ کوچیک که وقتی pH از حد مجاز دور شد، قطره‌قطره باز (محلول قلیایی) یا اسید به مایع اضافه می‌کنه تا pH برگرده سر جاش.</p></li>
+<li class="part"><h3>ماده ضدکف<span class="en" dir="ltr">Antifoam</span></h3><p>چند قطره مادهٔ ویژه که کف رو می‌شکنه. هوا و پروتئین‌های محیط کشت کف می‌سازن و کف زیاد می‌تونه بالا بیاد و فیلتر رو خیس کنه.</p></li>
+<li class="part"><h3>فیلتر هوای خروجی<span class="en" dir="ltr">Exhaust filter</span></h3><p>هوایی که از مایع رد شده باید بره بیرون. فیلتر جلوی خروج و ورود میکروب رو می‌گیره تا کشت استریل بمونه و محیط آزمایشگاه هم آلوده نشه.</p></li>
+<li class="part"><h3>شیر نمونه‌گیری و برداشت<span class="en" dir="ltr">Sampling port / Harvest valve</span></h3><p>با شیر نمونه‌گیری یه ذره از کشت رو می‌گیری تا بررسی کنی. شیر برداشت هم آخر کار باز می‌شه تا محصول بیاد بیرون، مثل شیر خروجی تو مرحلهٔ ۴.</p></li>
+</ul>
+</section>
+<p class="foot">این یه شبیه‌سازی آموزشی ساده‌ست. عددها تقریبی‌ان و برای هر نوع سلول و فرایند فرق می‌کنن.</p>
 </div>
 
 <script>
@@ -398,17 +426,17 @@ var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)'
 var DUR=[9500,10500,11500,9500];
 var STEPS=[
  {t:'۱. آماده‌سازی',
-  x:'اول ظرف خالی با بخار داغ (حدود ۱۲۱ درجه) استریل می‌شود تا هیچ میکروبی نماند. بعد محیط کشت، یعنی غذای سلول‌ها، داخل ظرف ریخته می‌شود و در آخر سلول‌ها اضافه می‌شوند.',
-  tip:'استریل یعنی کاملاً عاری از میکروب زنده؛ مثل شستن ظرف قبل از ساختن غذای نوزاد.'},
+  x:'اول ظرف خالی رو با بخار داغ (حدود ۱۲۱ درجه) استریل می‌کنن تا هیچ میکروبی توش زنده نمونه. بعد محیط کشت، یعنی غذای سلول‌ها، رو می‌ریزن تو ظرف و آخر سر سلول‌ها رو اضافه می‌کنن.',
+  tip:'استریل یعنی هیچ میکروب زنده‌ای توش نباشه؛ مثل شستن ظرف قبل از درست کردن غذای نوزاد.'},
  {t:'۲. هم‌زدن و هوادهی',
-  x:'هم‌زن می‌چرخد تا غذا و سلول‌ها یکنواخت پخش شوند. از پایین، حباب‌های ریز هوا وارد می‌شوند تا سلول‌ها اکسیژن بگیرند. پایین‌تر، در بخش «خودت پشت دستگاه بنشین»، سرعت هم‌زن و مقدار هوا را خودت عوض کن.',
-  tip:'اکسیژن در آب خیلی کم حل می‌شود؛ برای همین هم‌زدن و حباب‌های ریز لازم است.'},
+  x:'هم‌زن می‌چرخه تا غذا و سلول‌ها یکنواخت پخش بشن. از پایین، حباب‌های ریز هوا میان تو تا سلول‌ها اکسیژن بگیرن. پایین‌تر، تو بخش «خودت پشت دستگاه بشین»، سرعت هم‌زن و مقدار هوا رو خودت عوض کن.',
+  tip:'اکسیژن تو آب خیلی کم حل می‌شه؛ واسه همین هم‌زدن و حباب‌های ریز لازمه.'},
  {t:'۳. پایش و کنترل',
-  x:'پروب‌ها مدام دما، pH و اکسیژن را می‌خوانند. اگر عددی از حد مجاز دور شود، دستگاه خودش اصلاحش می‌کند: گرمکن روشن می‌شود، باز یا اسید اضافه می‌شود، یا هوا بیشتر می‌شود.',
-  tip:'سلول‌ها حین رشد اسید می‌سازند و اکسیژن مصرف می‌کنند؛ پس عددها همیشه کم‌کم تغییر می‌کنند.'},
+  x:'پروب‌ها (حسگرهای فرو رفته تو مایع) مدام دما، pH و اکسیژن رو می‌خونن. اگه عددی از حد مجاز دور بشه، دستگاه خودش درستش می‌کنه: گرمکن روشن می‌شه، باز یا اسید اضافه می‌شه، یا هوا بیشتر می‌شه.',
+  tip:'سلول‌ها وقتی رشد می‌کنن اسید می‌سازن و اکسیژن مصرف می‌کنن؛ پس عددها همیشه کم‌کم عوض می‌شن.'},
  {t:'۴. برداشت',
-  x:'بعد از چند روز، وقتی سلول‌ها به اندازهٔ کافی محصول ساخته‌اند، شیر خروجی باز می‌شود و محصول جمع‌آوری می‌شود. بعد از آن جداسازی و خالص‌سازی انجام می‌شود.',
-  tip:'محصول می‌تواند پروتئین، آنزیم، واکسن یا یک داروی زیستی باشد. مقدارش به این بستگی دارد که در مرحله‌های قبل سلول‌ها چقدر سالم مانده باشند.'}
+  x:'بعد از چند روز، وقتی سلول‌ها به اندازهٔ کافی محصول ساختن، شیر خروجی باز می‌شه و محصول جمع می‌شه. بعدش نوبت جداسازی و خالص‌سازیه.',
+  tip:'محصول می‌تونه پروتئین، آنزیم، واکسن یا یه داروی زیستی باشه. مقدارش بستگی داره تو مرحله‌های قبل سلول‌ها چقدر سالم مونده باشن.'}
 ];
 var TAGS=[
  [{t:'بخار استریل',x:78,y:650,tx:205,ty:650},{t:'سلول‌ها',x:448,y:372,tx:376,ty:392},{t:'محیط کشت',x:446,y:610,tx:356,ty:610},{t:'گرمکن',x:78,y:772,tx:150,ty:778}],
@@ -562,25 +590,25 @@ function fxSet(id,cls,txt){
 }
 function updateFx(){
  var r=st.rpm,a=st.air,t=st.temp,au=st.auto;
- if(r<100)fxSet('#fxRpm','warn','خیلی آرام است: غذا و اکسیژن خوب پخش نمی‌شود، سلول‌ها ته ظرف جمع می‌شوند و رشدشان کند می‌شود.');
- else if(r<=300)fxSet('#fxRpm','good','مناسب است: اختلاط خوب و اکسیژن‌رسانی خوب، بدون آسیب به سلول‌ها.');
- else if(r<=350)fxSet('#fxRpm','warn','تند است: اکسیژن بیشتر حل می‌شود، اما نیروی برشی (کشیدگی و ساییدگی ناشی از چرخش تند مایع) غشای نازک سلول‌ها را زیر فشار می‌گذارد.');
- else fxSet('#fxRpm','bad','خیلی تند است: نیروی برشی سلول‌ها را پاره می‌کند و تعداد سلول‌های زنده افت می‌کند.');
- if(a===0)fxSet('#fxAir',au?'warn':'bad',au?'قطع شد: اکسیژن فقط از سطح مایع وارد می‌شود، اما کنترل خودکار دارد با هوای اضافه جبران می‌کند. برای دیدن اثر واقعی، کنترل خودکار را خاموش کن.':'قطع شد: اکسیژن فقط از سطح مایع وارد می‌شود و خیلی زود تمام می‌شود؛ سلول‌ها خفه می‌شوند.');
- else if(a<25)fxSet('#fxAir','warn','کم است: وقتی سلول‌ها زیاد شوند، اکسیژن کم می‌آورد'+(au?' و کنترل خودکار هوای بیشتری وارد می‌کند.':'.'));
- else if(a<=80)fxSet('#fxAir','good','مناسب است: اکسیژن به اندازهٔ کافی به سلول‌ها می‌رسد.');
- else fxSet('#fxAir','warn','زیاد است: اکسیژن فراوان است، اما حباب زیاد کف می‌سازد و برای بعضی سلول‌ها استرس دارد.');
- if(t<33)fxSet('#fxTemp','warn','سرد است: واکنش‌های داخل سلول کند می‌شوند و رشد خیلی کم است.');
- else if(t<35)fxSet('#fxTemp','warn','کمی سرد است: رشد سلول‌ها کمی کند می‌شود.');
- else if(t<=38.5)fxSet('#fxTemp','good','مناسب است: نزدیک دمای بدن، بهترین دما برای رشد سلول‌های پستانداران.');
- else if(t<=41)fxSet('#fxTemp','warn','کمی گرم است: رشد سریع‌تر می‌شود، اما سلول‌ها استرس می‌گیرند.');
- else fxSet('#fxTemp','bad','خیلی گرم است: پروتئین‌های سلول خراب می‌شوند و سلول‌ها می‌میرند.');
- if(au)fxSet('#fxAuto','good','روشن است: هر انحراف را خودش اصلاح می‌کند (گرمکن، باز برای pH، هوای بیشتر).');
+ if(r<100)fxSet('#fxRpm','warn','خیلی آرومه: غذا و اکسیژن خوب پخش نمی‌شه، سلول‌ها ته ظرف جمع می‌شن و رشدشون کند می‌شه.');
+ else if(r<=300)fxSet('#fxRpm','good','مناسبه: اختلاط خوبه و اکسیژن‌رسانی هم خوبه، بدون آسیب به سلول‌ها.');
+ else if(r<=350)fxSet('#fxRpm','warn','تنده: اکسیژن بیشتر حل می‌شه، ولی نیروی برشی (کشیدگی و ساییدگی ناشی از چرخش تند مایع) غشای نازک سلول‌ها رو زیر فشار می‌ذاره.');
+ else fxSet('#fxRpm','bad','خیلی تنده: نیروی برشی سلول‌ها رو پاره می‌کنه و تعداد سلول‌های زنده می‌افته پایین.');
+ if(a===0)fxSet('#fxAir',au?'warn':'bad',au?'قطع شد: اکسیژن فقط از سطح مایع میاد تو، ولی کنترل خودکار داره با هوای اضافه جبران می‌کنه. برای دیدن اثر واقعی، کنترل خودکار رو خاموش کن.':'قطع شد: اکسیژن فقط از سطح مایع میاد تو و خیلی زود تموم می‌شه؛ سلول‌ها خفه می‌شن.');
+ else if(a<25)fxSet('#fxAir','warn','کمه: وقتی سلول‌ها زیاد بشن، اکسیژن کم میاره'+(au?' و کنترل خودکار هوای بیشتری وارد می‌کنه.':'.'));
+ else if(a<=80)fxSet('#fxAir','good','مناسبه: اکسیژن به اندازهٔ کافی به سلول‌ها می‌رسه.');
+ else fxSet('#fxAir','warn','زیاده: اکسیژن فراوونه، ولی حباب زیاد کف می‌سازه و واسه بعضی سلول‌ها استرس داره.');
+ if(t<33)fxSet('#fxTemp','warn','سرده: واکنش‌های تو سلول کند می‌شن و رشد خیلی کمه.');
+ else if(t<35)fxSet('#fxTemp','warn','یه کم سرده: رشد سلول‌ها یه کم کند می‌شه.');
+ else if(t<=38.5)fxSet('#fxTemp','good','مناسبه: نزدیک دمای بدنه، بهترین دما برای رشد سلول‌های پستانداران.');
+ else if(t<=41)fxSet('#fxTemp','warn','یه کم گرمه: رشد سریع‌تر می‌شه، ولی سلول‌ها استرس می‌گیرن.');
+ else fxSet('#fxTemp','bad','خیلی گرمه: پروتئین‌های سلول خراب می‌شن و سلول‌ها می‌میرن.');
+ if(au)fxSet('#fxAuto','good','روشنه: هر انحرافی رو خودش درست می‌کنه (گرمکن، باز برای pH، هوای بیشتر).');
  else{
   var tOk=Math.abs(sim.temp-st.temp)<1.2,pOk=Math.abs(sim.ph-7)<.15,dOk=sim.dox>=25,bad=[];
   if(!tOk)bad.push('دما');if(!pOk)bad.push('pH');if(!dOk)bad.push('اکسیژن');
-  if(bad.length&&(st.step===1||st.step===2))fxSet('#fxAuto','bad','خاموش است و این‌ها دارند از حد خارج می‌شوند: '+bad.join('، ')+'. با روشن کردنش دوباره اصلاح می‌شوند.');
-  else fxSet('#fxAuto','warn','خاموش است: دما، pH و اکسیژن آزادانه تغییر می‌کنند. چند ثانیه صبر کن و ببین چه می‌شود.');
+  if(bad.length&&(st.step===1||st.step===2))fxSet('#fxAuto','bad','خاموشه و اینا دارن از حد خارج می‌شن: '+bad.join('، ')+'. با روشن کردنش دوباره درست می‌شن.');
+  else fxSet('#fxAuto','warn','خاموشه: دما، pH و اکسیژن آزادانه تغییر می‌کنن. چند ثانیه صبر کن و ببین چی می‌شه.');
  }
 }
 function updateOutcome(){
@@ -589,10 +617,10 @@ function updateOutcome(){
  $('#healthBar').style.width=Math.round(h*100)+'%';
  $('#vYield').textContent=fa(Math.round(sim.yld*100),0);
  $('#yieldBar').style.width=Math.round(sim.yld*100)+'%';
- if(h>.8)fxSet('#fxHealth','good','سلول‌ها سالم‌اند و خوب رشد می‌کنند.');
- else if(h>.5)fxSet('#fxHealth','warn','سلول‌ها زیر فشارند و رشدشان کند شده'+lim+'.');
- else if(h>.25)fxSet('#fxHealth','bad','وضع بد است: بخشی از سلول‌ها دارند می‌میرند'+lim+'.');
- else fxSet('#fxHealth','bad','کشت دارد از بین می‌رود'+lim+'.');
+ if(h>.8)fxSet('#fxHealth','good','سلول‌ها سالمن و خوب رشد می‌کنن.');
+ else if(h>.5)fxSet('#fxHealth','warn','سلول‌ها زیر فشارن و رشدشون کند شده'+lim+'.');
+ else if(h>.25)fxSet('#fxHealth','bad','وضع بده: بخشی از سلول‌ها دارن می‌میرن'+lim+'.');
+ else fxSet('#fxHealth','bad','کشت داره از بین می‌ره'+lim+'.');
 }
 var first=true;
 function spawnBubble(b,init){
@@ -785,6 +813,6 @@ requestAnimationFrame(frame);
 })();
 </script>
 
-<a href="game.html#br" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">تمرین این دستگاه در Game Lab ←</a>
+<a href="game.html#br" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 </body>
 </html>

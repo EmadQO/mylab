@@ -131,6 +131,15 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 .chart h3{margin:0 0 2px;font-size:19px;font-weight:800}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .ax{font:400 11.5px 'Vazirmatn',Tahoma,sans-serif;fill:var(--muted)}
+.parts-sec{margin-top:40px;padding-top:22px;border-top:1.5px solid var(--line)}
+.parts-sec h2{margin:0 0 4px;font-size:30px;font-weight:800;line-height:1.35}
+.parts-p{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.9;max-width:62ch}
+.parts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:720px){.parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 15px;min-width:0}
+.part h3{margin:0;font-size:17px;font-weight:800;line-height:1.5}
+.part .en{display:block;direction:ltr;text-align:right;font-size:13px;line-height:1.5;color:var(--muted);font-weight:400}
+.part p{margin:6px 0 0;font-size:15px;line-height:1.9;color:var(--fg)}
 .foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
 @media (prefers-reduced-motion: reduce){.caption,.tag,.chip,.chip i{transition:none}}
 
@@ -143,13 +152,13 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <div class="app" dir="rtl" lang="fa">
 <header>
 <h1>سانتریفیوژ</h1>
-<p class="lede">ببین داخل سانتریفیوژ چه خبر است؛ از چیدن لوله‌ها تا جدا شدن خون. بعد خودت پشت دستگاه بنشین و ببین هر تغییر چه اثری دارد.</p>
+<p class="lede">ببین تو سانتریفیوژ چه خبره؛ از چیدن لوله‌ها تا جدا شدن خون. بعد خودت پشت دستگاه بشین و ببین هر تغییر چه اثری داره.</p>
 </header>
 
 <div class="wrap">
 
 <section class="stage" aria-label="انیمیشن سانتریفیوژ">
-<svg id="scene" viewBox="0 0 600 720" role="img" aria-label="سانتریفیوژ رومیزی با روتور و لوله‌های خون، و نمای نزدیک یک لوله که لایه‌های خون در آن جدا می‌شوند">
+<svg id="scene" viewBox="0 0 600 720" role="img" aria-label="سانتریفیوژ رومیزی با روتور و لوله‌های خون، و نمای نزدیک یه لوله که لایه‌های خون توش جدا می‌شن">
 <defs>
 <linearGradient id="steel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7f8b97"/><stop offset=".18" stop-color="#e6ecf1"/><stop offset=".38" stop-color="#fff"/><stop offset=".62" stop-color="#a9b4bf"/><stop offset=".86" stop-color="#6b7683"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>
 <linearGradient id="steelDark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2c333b"/><stop offset=".3" stop-color="#7d8894"/><stop offset=".5" stop-color="#b9c1c9"/><stop offset=".75" stop-color="#555f6a"/><stop offset="1" stop-color="#262d34"/></linearGradient>
@@ -237,7 +246,7 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 
 <g id="tags"></g>
 </svg>
-<div class="alert" id="alert" hidden role="alert">دستگاه به‌خاطر نامتعادل بودن لوله‌ها خودش را متوقف کرد.</div>
+<div class="alert" id="alert" hidden role="alert">دستگاه به‌خاطر نامتعادل بودن لوله‌ها خودش رو متوقف کرد.</div>
 <button class="play" id="play" type="button" aria-pressed="false">
 <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
 <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
@@ -287,8 +296,8 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 </div>
 
 <div class="lab">
-<h3>خودت پشت دستگاه بنشین</h3>
-<p class="lab-p">اسلایدرها را حرکت بده یا یکی از دکمه‌های زیر را بزن. زیر هر کنترل نوشته می‌شود این تغییر چه اثری دارد، و پایین‌تر می‌بینی جداسازی چقدر کامل است و نمونه چقدر سالم می‌ماند. وقتی دست به کنترل‌ها بزنی، دستگاه در مرحلهٔ چرخش می‌ماند تا اثرش را ببینی.</p>
+<h3>خودت پشت دستگاه بشین</h3>
+<p class="lab-p">اسلایدرها رو حرکت بده یا یکی از دکمه‌های زیر رو بزن. زیر هر کنترل نوشته این تغییر چه اثری داره، و پایین‌تر می‌بینی جداسازی چقدر کامله و نمونه چقدر سالم می‌مونه. وقتی دست به کنترل‌ها بزنی، دستگاه تو مرحلهٔ چرخش می‌مونه تا اثرش رو ببینی.</p>
 <div class="try" role="group" aria-label="آزمایش‌های آماده">
 <button class="try-b" type="button" data-p="fast">سرعت خیلی زیاد</button>
 <button class="try-b" type="button" data-p="short">زمان خیلی کم</button>
@@ -296,13 +305,13 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <button class="try-b" type="button" data-p="unbal">لوله‌ها نامتعادل</button>
 <button class="try-b" type="button" data-p="reset">بازگشت به حالت پیشنهادی</button>
 </div>
-<div class="free" id="freeBar" hidden><span>حالت آزمایش: دستگاه در مرحلهٔ چرخش می‌ماند. یک مرحله را انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
+<div class="free" id="freeBar" hidden><span>حالت آزمایش: دستگاه تو مرحلهٔ چرخش می‌مونه. یه مرحله رو انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
 
 <div class="ctl">
 <label for="rpm">سرعت چرخش <output id="rpmOut"></output></label>
 <input type="range" id="rpm" min="500" max="6500" step="100" value="3500">
 <p class="fx" id="fxRpm"><i></i><span></span></p>
-<p class="note">نیرو به مجذور سرعت بستگی دارد: دو برابر کردن سرعت، نیرو را چهار برابر می‌کند.</p>
+<p class="note">نیرو به مجذور سرعت بستگی داره: دو برابر کردن سرعت، نیرو رو چهار برابر می‌کنه.</p>
 </div>
 <div class="ctl">
 <label for="tm">زمان چرخش <output id="tmOut"></output></label>
@@ -341,8 +350,8 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 
 <div class="chart">
 <h3>جداسازی در طول زمان</h3>
-<p class="note" style="margin:0 0 6px">با سرعت فعلی، هر چه زمان بیشتر شود جداسازی بهتر می‌شود، اما کم‌کم کند می‌شود و زمان اضافه فایده‌ای ندارد.</p>
-<svg id="chart" viewBox="0 0 320 128" role="img" aria-label="نمودار جداسازی نسبت به زمان؛ منحنی صعودی که کم‌کم صاف می‌شود">
+<p class="note" style="margin:0 0 6px">با سرعت فعلی، هرچی زمان بیشتر بشه جداسازی بهتر می‌شه، ولی کم‌کم کند می‌شه و زمان اضافه فایده‌ای نداره.</p>
+<svg id="chart" viewBox="0 0 320 128" role="img" aria-label="نمودار جداسازی نسبت به زمان؛ منحنی بالا می‌ره و کم‌کم صاف می‌شه">
 <g stroke="var(--line)" stroke-dasharray="3 4"><line x1="106.7" y1="6" x2="106.7" y2="90"/><line x1="213.3" y1="6" x2="213.3" y2="90"/><line x1="0" y1="21.6" x2="320" y2="21.6"/></g>
 <line x1="0" y1="90" x2="320" y2="90" stroke="var(--line)" stroke-width="1.5"/>
 <line id="tline" x1="213" y1="6" x2="213" y2="90" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4"/>
@@ -353,10 +362,27 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 </svg>
 </div>
 
-<p class="foot">این یک شبیه‌سازی آموزشی ساده است. عددها تقریبی‌اند و برای هر نمونه، روتور و دستگاه فرق می‌کنند. برای محاسبهٔ نیرو، شعاع روتور حدود ۱۰ سانتی‌متر فرض شده است.</p>
 </section>
 
 </div>
+
+<section class="parts-sec" aria-labelledby="partsT">
+<h2 id="partsT">اجزای دستگاه</h2>
+<p class="parts-p">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p>
+<ul class="parts">
+<li class="part"><h3>روتور<span class="en" dir="ltr">Rotor</span></h3><p>قطعهٔ فلزی چرخانی که لوله‌ها رو نگه می‌داره. سرعت و شعاعش (فاصلهٔ لوله از مرکز) تعیین می‌کنه نیروی واقعی چقدر باشه.</p></li>
+<li class="part"><h3>روتور زاویه‌ثابت یا سوینگ‌باکت<span class="en" dir="ltr">Fixed-angle vs Swing-bucket</span></h3><p>تو زاویه‌ثابت لوله‌ها همیشه با یه زاویهٔ مشخص خوابیدن و رسوب کنار دیوارهٔ لوله جمع می‌شه. تو سوینگ‌باکت سبدها موقع چرخش افقی می‌شن و رسوب ته لوله می‌شینه.</p></li>
+<li class="part"><h3>آداپتور و باکت<span class="en" dir="ltr">Adapter / Bucket</span></h3><p>باکت سبدیه که تو روتور سوینگ‌باکت لوله رو نگه می‌داره. آداپتور هم یه جاگذاریه که لولهٔ باریک‌تر رو تو یه حفرهٔ بزرگ‌تر محکم می‌کنه تا تکون نخوره.</p></li>
+<li class="part"><h3>درب و قفل ایمنی<span class="en" dir="ltr">Lid lock</span></h3><p>تا وقتی روتور داره می‌چرخه درب قفل می‌مونه، چون روتوری که تند می‌چرخه خطرناکه. وقتی کامل ایستاد قفل باز می‌شه.</p></li>
+<li class="part"><h3>سنسور عدم تعادل<span class="en" dir="ltr">Imbalance detection</span></h3><p>حسگری که لرزش بیش از حد رو حس می‌کنه. اگه لوله‌ها هم‌وزن نباشن لرزش زیاد می‌شه و دستگاه خودش می‌ایسته، مثل چیزی که تو انیمیشن دیدی.</p></li>
+<li class="part"><h3>سیستم خنک‌کننده<span class="en" dir="ltr">Refrigeration</span></h3><p>مثل یخچال محفظه رو سرد نگه می‌داره. چرخش تند اصطکاک و گرما می‌سازه، و گرما می‌تونه نمونه‌های حساس مثل آنزیم یا واکسن رو خراب کنه.</p></li>
+<li class="part"><h3>ترمز<span class="en" dir="ltr">Brake</span></h3><p>سرعت روتور رو بعد از تموم شدن زمان کم می‌کنه تا زودتر بایسته. آروم ایستادن مهمه تا لایه‌های جداشده به‌هم نریزن.</p></li>
+<li class="part"><h3>پنل کنترل<span class="en" dir="ltr">Control panel (RPM, RCF, time)</span></h3><p>RPM یعنی روتور تو دقیقه چند دور می‌زنه. RCF (با واحد ×g) یعنی نیرو چند برابر گرانش زمینه. با یه RPM ثابت، روتور بزرگ‌تر نیروی بیشتری می‌ده، واسه همین نیرو رو با ×g می‌گن. زمان هم مدت چرخشه.</p></li>
+<li class="part"><h3>محفظه<span class="en" dir="ltr">Chamber / Bowl</span></h3><p>اتاقک فلزی دور روتور. اگه لوله‌ای بشکنه جلوی پرت شدنش رو می‌گیره، و تو مدل‌های خنک‌دار دمای اینجا کنترل می‌شه.</p></li>
+<li class="part"><h3>لولهٔ بالانس<span class="en" dir="ltr">Balance tube</span></h3><p>اگه تعداد لوله‌های نمونه جفت نباشه، یه لولهٔ هم‌وزن (مثلاً پر از آب) روبه‌روی لوله می‌ذارن تا روتور متعادل بمونه.</p></li>
+</ul>
+</section>
+<p class="foot">این یه شبیه‌سازی آموزشی ساده‌ست. عددها تقریبی‌ان و برای هر نمونه، روتور و دستگاه فرق می‌کنن. برای محاسبهٔ نیرو، شعاع روتور حدود ۱۰ سانتی‌متر فرض شده.</p>
 </div>
 
 <script>
@@ -378,23 +404,23 @@ var K=5000,RAD=10;
 function rcfOf(rpm){return 1.118e-5*RAD*rpm*rpm}
 var STEPS=[
  {t:'۱. چیدن لوله‌ها',
-  x:'لوله‌های نمونه را داخل روتور، یعنی قطعهٔ فلزی چرخان، می‌گذاریم. هر لوله باید روبه‌روی لوله‌ای هم‌وزن خودش باشد تا دستگاه نلرزد؛ مثل دو کفهٔ ترازو که باید برابر باشند.',
-  tip:'روتور همان قطعهٔ گرد فلزی است که لوله‌ها را نگه می‌دارد و با سرعت زیاد می‌چرخد.'},
+  x:'لوله‌های نمونه رو می‌ذاریم تو روتور، یعنی همون قطعهٔ فلزی چرخان. هر لوله باید روبه‌روی لوله‌ای هم‌وزن خودش باشه تا دستگاه نلرزه؛ مثل دو کفهٔ ترازو که باید برابر باشن.',
+  tip:'روتور همون قطعهٔ گرد فلزیه که لوله‌ها رو نگه می‌داره و با سرعت زیاد می‌چرخه.'},
  {t:'۲. بستن درب و تنظیم',
-  x:'درب بسته و قفل می‌شود تا وسط چرخش باز نشود. بعد سرعت، زمان و دما را روی صفحهٔ نمایش تنظیم می‌کنیم.',
-  tip:'سرعت را معمولاً با «×g» می‌سنجند، یعنی چند برابر گرانش زمین. «دور در دقیقه» فقط تعداد چرخش است و نیروی واقعی به اندازهٔ روتور هم بستگی دارد.'},
+  x:'درب بسته و قفل می‌شه تا وسط چرخش باز نشه. بعد سرعت، زمان و دما رو صفحهٔ نمایش تنظیم می‌کنیم.',
+  tip:'سرعت رو معمولاً با «×g» می‌سنجن، یعنی چند برابر گرانش زمین. «دور در دقیقه» فقط تعداد چرخشه و نیروی واقعی به اندازهٔ روتور هم بستگی داره.'},
  {t:'۳. چرخش',
-  x:'روتور با سرعت زیاد می‌چرخد و نیروی گریز از مرکز اجزای سنگین‌تر را به ته لوله می‌راند. گلبول‌های قرمز اول ته‌نشین می‌شوند، بعد گلبول‌های سفید، و پلاسما، مایع زردرنگ، بالا می‌ماند. پایین‌تر، در بخش «خودت پشت دستگاه بنشین»، سرعت و زمان را عوض کن.',
-  tip:'سنگین‌تر یعنی زودتر ته‌نشین شدن. مثل ته‌نشین شدن گل در یک لیوان آب، فقط خیلی سریع‌تر.'},
+  x:'روتور با سرعت زیاد می‌چرخه و نیروی گریز از مرکز اجزای سنگین‌تر رو به ته لوله می‌رونه. گلبول‌های قرمز اول ته‌نشین می‌شن، بعد گلبول‌های سفید، و پلاسما، مایع زردرنگ، بالا می‌مونه. پایین‌تر، تو بخش «خودت پشت دستگاه بشین»، سرعت و زمان رو عوض کن.',
+  tip:'سنگین‌تر یعنی زودتر ته‌نشین شدن. مثل ته‌نشین شدن گل تو یه لیوان آب، فقط خیلی سریع‌تر.'},
  {t:'۴. توقف و برداشت',
-  x:'روتور کم‌کم می‌ایستد و بعد قفل درب باز می‌شود. لایه‌ها بدون تکان خوردن لوله جدا شده‌اند و پلاسمای رویی را آرام برمی‌داریم.',
-  tip:'کیفیت جداسازی به نیرو و زمان بستگی دارد، و سلامت نمونه به این که دستگاه سالم، متعادل و خنک مانده باشد.'}
+  x:'روتور کم‌کم وامیسته و بعد قفل درب باز می‌شه. لایه‌ها بدون تکون خوردن لوله جدا شدن و پلاسمای رویی رو آروم برمی‌داریم.',
+  tip:'کیفیت جداسازی به نیرو و زمان بستگی داره، و سلامت نمونه به این که دستگاه سالم، متعادل و خنک مونده باشه.'}
 ];
 var TAGS=[
  [{t:'درب باز',x:62,y:210,tx:225,ty:214},{t:'لوله‌های خون',x:62,y:396,tx:175,ty:322},{t:'روتور',x:540,y:352,tx:352,ty:326}],
  [{t:'درب بسته',x:62,y:320,tx:150,ty:346},{t:'صفحهٔ نمایش',x:520,y:520,tx:300,ty:524},{t:'قفل درب',x:540,y:600,tx:200,ty:598}],
  [{t:'نیروی گریز از مرکز',x:70,y:430,tx:196,ty:322},{t:'نمای نزدیک لوله',x:505,y:372,tx:470,ty:268},{t:'خنک‌کننده',x:520,y:600,tx:384,ty:597}],
- [{t:'درب باز می‌شود',x:62,y:210,tx:225,ty:214},{t:'رسوب ته لوله',x:505,y:372,tx:495,ty:262}]
+ [{t:'درب باز می‌شه',x:62,y:210,tx:225,ty:214},{t:'رسوب ته لوله',x:505,y:372,tx:495,ty:262}]
 ];
 
 var st={step:reduce?2:0,p:reduce?.6:0,playing:!reduce,rpm:3500,T:10,temp:4,cool:true,bal:true,free:false,time:0,angle:0,dp:0};
@@ -568,14 +594,14 @@ function render(dt){
  /* outcome */
  $('#vQ').textContent=fa(Math.round(qv*100),0);$('#qBar').style.width=Math.round(qv*100)+'%';
  $('#vHealth').textContent=fa(Math.round(health*100),0);$('#healthBar').style.width=Math.round(health*100)+'%';
- if(s<2&&sim.acc<1)fxSet('#fxQ','','هنوز دستگاه نچرخیده است.');
- else if(sim.fault)fxSet('#fxQ','bad','دستگاه به‌خاطر نامتعادل بودن زودتر متوقف شد و جداسازی ناقص ماند.');
- else if(qv>.9)fxSet('#fxQ','good','تقریباً کامل است: پلاسما شفاف و گلبول‌ها ته لوله‌اند.');
- else if(qv>.5)fxSet('#fxQ','warn','ناقص است: هنوز گلبول‌هایی در پلاسما معلق مانده‌اند.');
- else fxSet('#fxQ','warn','هنوز خیلی کم است: لایه‌ها تقریباً مخلوط‌اند.');
+ if(s<2&&sim.acc<1)fxSet('#fxQ','','هنوز دستگاه نچرخیده.');
+ else if(sim.fault)fxSet('#fxQ','bad','دستگاه به‌خاطر نامتعادل بودن زودتر متوقف شد و جداسازی ناقص موند.');
+ else if(qv>.9)fxSet('#fxQ','good','تقریباً کامله: پلاسما شفافه و گلبول‌ها ته لوله‌ان.');
+ else if(qv>.5)fxSet('#fxQ','warn','ناقصه: هنوز گلبول‌هایی تو پلاسما معلق مونده.');
+ else fxSet('#fxQ','warn','هنوز خیلی کمه: لایه‌ها تقریباً مخلوطن.');
  var lim=hem>.25?' (مشکل اصلی: ترکیدن گلبول‌ها)':(heatF<.75?' (مشکل اصلی: گرمای زیاد)':'');
- if(health>.8)fxSet('#fxHealth','good','نمونه سالم مانده است.');
- else if(health>.5)fxSet('#fxHealth','warn','نمونه کمی آسیب دیده'+lim+'.');
+ if(health>.8)fxSet('#fxHealth','good','نمونه سالم مونده.');
+ else if(health>.5)fxSet('#fxHealth','warn','نمونه یه کم آسیب دیده'+lim+'.');
  else fxSet('#fxHealth','bad','نمونه خراب شده'+lim+'.');
 
  /* chart dot */
@@ -590,26 +616,26 @@ function render(dt){
 }
 function updateFx(){
  var g=rcfOf(st.rpm),au=st.cool,r=st.rpm,T=st.T;
- if(g<400)fxSet('#fxRpm','warn','خیلی کند است: نیرو برای رسوب‌دادن سلول‌ها کافی نیست و جداسازی خیلی طول می‌کشد.');
- else if(g<800)fxSet('#fxRpm','warn','کند است: جداسازی انجام می‌شود، اما به زمان زیادی نیاز دارد.');
- else if(g<=2500)fxSet('#fxRpm','good','مناسب است: نیرو برای جدا کردن سلول‌ها از پلاسما کافی است و به آن‌ها آسیب نمی‌زند.');
- else if(g<=3500)fxSet('#fxRpm','warn','زیاد است: ته‌نشین شدن سریع‌تر است، اما گلبول‌های قرمز شروع به آسیب دیدن می‌کنند.');
- else fxSet('#fxRpm','bad','خیلی زیاد است: گلبول‌های قرمز می‌ترکند (همولیز) و پلاسما صورتی می‌شود.');
+ if(g<400)fxSet('#fxRpm','warn','خیلی کنده: نیرو برای رسوب‌دادن سلول‌ها کافی نیست و جداسازی خیلی طول می‌کشه.');
+ else if(g<800)fxSet('#fxRpm','warn','کنده: جداسازی انجام می‌شه، ولی زمان زیادی لازم داره.');
+ else if(g<=2500)fxSet('#fxRpm','good','مناسبه: نیرو برای جدا کردن سلول‌ها از پلاسما کافیه و بهشون آسیب نمی‌زنه.');
+ else if(g<=3500)fxSet('#fxRpm','warn','زیاده: ته‌نشین شدن سریع‌تره، ولی گلبول‌های قرمز شروع می‌کنن به آسیب دیدن.');
+ else fxSet('#fxRpm','bad','خیلی زیاده: گلبول‌های قرمز می‌ترکن (همولیز) و پلاسما صورتی می‌شه.');
  var qe=1-Math.exp(-g*T/K);
- if(qe<.5)fxSet('#fxTime','warn','کم است: با این سرعت جداسازی کامل نمی‌شود. زمان یا سرعت را بیشتر کن.');
- else if(qe<.85)fxSet('#fxTime','warn','تقریباً کافی است، اما هنوز کمی ذرات معلق می‌ماند.');
- else if(qe>.98&&T>=12)fxSet('#fxTime','warn','بیشتر از نیاز است: جداسازی تمام شده و زمان اضافه فقط نمونه را بیشتر گرم می‌کند.');
- else fxSet('#fxTime','good','کافی است: جداسازی تقریباً کامل می‌شود.');
- if(!au)fxSet('#fxTemp','warn','خنک‌کننده خاموش است و این عدد اثری ندارد.');
- else if(st.temp<=10)fxSet('#fxTemp','good','مناسب برای نمونه‌های حساس: پروتئین‌ها و آنزیم‌ها سالم می‌مانند.');
- else if(st.temp<=20)fxSet('#fxTemp','good','مناسب: برای نمونه‌های معمولی کافی است.');
- else fxSet('#fxTemp','warn','گرم‌تر است: برای نمونه‌های حساس مثل آنزیم و واکسن بهتر است سردتر باشد.');
- if(au)fxSet('#fxCool','good','روشن است: محفظه را سرد نگه می‌دارد و گرمای اصطکاک چرخش را می‌گیرد.');
- else if(sim.Ts>40)fxSet('#fxCool','bad','خاموش است و نمونه از دمای امن گذشته: پروتئین‌ها خراب می‌شوند.');
- else fxSet('#fxCool','warn','خاموش است: چرخش تند گرما تولید می‌کند و نمونه کم‌کم داغ می‌شود. سرعت و زمان را بالا ببر و ببین.');
- if(st.bal)fxSet('#fxBal','good','متعادل است: لوله‌های هم‌وزن روبه‌روی هم‌اند و دستگاه نرم می‌چرخد.');
- else if(r>3300)fxSet('#fxBal','bad','نامتعادل است: یک لوله بدون جفتش مانده. در این سرعت دستگاه می‌لرزد و خودش را متوقف می‌کند.');
- else fxSet('#fxBal','warn','نامتعادل است: یک لوله بدون جفتش مانده و دستگاه می‌لرزد. سرعت را بالا ببر تا ببینی چه می‌شود.');
+ if(qe<.5)fxSet('#fxTime','warn','کمه: با این سرعت جداسازی کامل نمی‌شه. زمان یا سرعت رو بیشتر کن.');
+ else if(qe<.85)fxSet('#fxTime','warn','تقریباً کافیه، ولی هنوز یه کم ذرات معلق می‌مونه.');
+ else if(qe>.98&&T>=12)fxSet('#fxTime','warn','بیشتر از نیازه: جداسازی تموم شده و زمان اضافه فقط نمونه رو بیشتر گرم می‌کنه.');
+ else fxSet('#fxTime','good','کافیه: جداسازی تقریباً کامل می‌شه.');
+ if(!au)fxSet('#fxTemp','warn','خنک‌کننده خاموشه و این عدد اثری نداره.');
+ else if(st.temp<=10)fxSet('#fxTemp','good','مناسب برای نمونه‌های حساس: پروتئین‌ها و آنزیم‌ها سالم می‌مونن.');
+ else if(st.temp<=20)fxSet('#fxTemp','good','مناسبه: برای نمونه‌های معمولی کافیه.');
+ else fxSet('#fxTemp','warn','گرم‌تره: برای نمونه‌های حساس مثل آنزیم و واکسن بهتره سردتر باشه.');
+ if(au)fxSet('#fxCool','good','روشنه: محفظه رو سرد نگه می‌داره و گرمای اصطکاک چرخش رو می‌گیره.');
+ else if(sim.Ts>40)fxSet('#fxCool','bad','خاموشه و نمونه از دمای امن گذشته: پروتئین‌ها خراب می‌شن.');
+ else fxSet('#fxCool','warn','خاموشه: چرخش تند گرما تولید می‌کنه و نمونه کم‌کم داغ می‌شه. سرعت و زمان رو ببر بالا و ببین.');
+ if(st.bal)fxSet('#fxBal','good','متعادله: لوله‌های هم‌وزن روبه‌روی همن و دستگاه نرم می‌چرخه.');
+ else if(r>3300)fxSet('#fxBal','bad','نامتعادله: یه لوله بدون جفتش مونده. تو این سرعت دستگاه می‌لرزه و خودش رو متوقف می‌کنه.');
+ else fxSet('#fxBal','warn','نامتعادله: یه لوله بدون جفتش مونده و دستگاه می‌لرزه. سرعت رو ببر بالا تا ببینی چی می‌شه.');
 }
 
 /* ---------- loop ---------- */
@@ -673,6 +699,6 @@ requestAnimationFrame(frame);
 })();
 </script>
 
-<a href="game.html#cf" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">تمرین این دستگاه در Game Lab ←</a>
+<a href="game.html#cf" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 </body>
 </html>

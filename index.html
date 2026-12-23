@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>آزمایشگاه من</title>
-<meta name="description" content="آزمایشگاه مجازی دستگاه‌های بیوتکنولوژی و داروسازی؛ وارد هر در شو و کار دستگاه را ببین.">
+<meta name="description" content="آزمایشگاه مجازی دستگاه‌های بیوتکنولوژی و داروسازی؛ برو تو اتاق هر دستگاه و کارش رو ببین.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +114,15 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 .card button.alt{background:transparent;color:var(--muted);font-weight:600}
 @media (max-width:480px){.bigdoor{width:220px;height:176px}.big{padding-top:20px}.bigtxt .nm{text-align:center}.bigtxt{text-align:center}}
 @media (prefers-reduced-motion:reduce){.big,.bigdoor .lf{transition:none}}
+.sec .en{display:block;direction:ltr;text-align:right;font-size:12.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink)}
+.sec.g .en{color:#a8710b}
+@media (max-width:480px){
+.hall{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 14px}
+.hall>.door{width:calc(50% - 7px);max-width:170px}
+.floor{width:100%;max-width:170px}
+.frame{width:min(136px,100%)}
+}
+.floor{max-width:100%}
 </style>
 </head>
 <body>
@@ -122,21 +131,21 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 <div>
 <div class="eyebrow"><i></i>دستگاه‌ها و تجهیزات</div>
 <h1>آزمایشگاه من</h1>
-<p class="lede">اول در هر اتاق وارد شو و کار دستگاه را یاد بگیر. بعد به اتاق تمرین برو و همان دستگاه را تمرین کن.</p>
-<ol class="steps"><li><b>۱</b>یاد بگیر: وارد در دستگاه شو</li><li><b>۲</b>تمرین کن: برو Game Lab</li></ol>
+<p class="lede">اول برو تو اتاق‌های دستگاه‌ها (Device Room) و کار هر دستگاه رو یاد بگیر. بعدش بیا اتاق بازی (Game Lab) و تمرینش کن.</p>
+<ol class="steps"><li><b>۱</b>یاد بگیر: برو تو Device Room</li><li><b>۲</b>تمرین کن: بیا Game Lab</li></ol>
 </div>
 <div class="search">
-<div class="field"><input id="q" type="search" placeholder="نام دستگاه را جست‌وجو کن" aria-label="جست‌وجوی دستگاه" autocomplete="off">
+<div class="field"><input id="q" type="search" placeholder="اسم دستگاه رو بنویس" aria-label="جست‌وجوی دستگاه" autocomplete="off">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
 <div class="count" id="count" aria-live="polite"></div>
 </div>
 </header>
 <section id="gameSec" class="gamewrap"></section>
-<div id="learnHead" class="sec l"><div>اول یاد بگیر<small>یکی از درهای دستگاه‌ها را باز کن و درس و آزمایش آن را ببین.</small></div></div>
+<div id="learnHead" class="sec l"><div><span class="en">Device Room</span>اتاق‌های دستگاه‌ها<small>اول اینجا یاد بگیر. برو تو اتاق هر دستگاه و درس و آزمایشش رو ببین.</small></div></div>
 <main id="hall"></main>
-<p class="foot">دستگاه‌ها به ترتیب حروف الفبای فارسی چیده شده‌اند و به‌مرور درهای جدید اضافه می‌شود.</p>
+<p class="foot">دستگاه‌ها به ترتیب حروف الفبای فارسی چیده شدن و به‌مرور اتاق‌های جدید اضافه می‌شه.</p>
 </div>
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><h2 id="mt">اول یک دستگاه را یاد بگیر</h2><p>اتاق تمرین برای تمرین چیزهایی است که در درهای دستگاه‌ها یاد می‌گیری. بهتر است اول وارد یکی از آن درها شوی.</p><div class="row"><button id="mLearn" type="button">باشه، می‌روم یاد بگیرم</button><button id="mGo" type="button" class="alt">با این حال وارد شو</button></div></div></div>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><h2 id="mt">اول برو تو اتاق یه دستگاه</h2><p>اتاق بازی واسه تمرین چیزاییه که تو اتاق‌های دستگاه‌ها یاد می‌گیری. بهتره اول یکی‌شون رو ببینی.</p><div class="row"><button id="mLearn" type="button">باشه، می‌رم یاد می‌گیرم</button><button id="mGo" type="button" class="alt">با این حال می‌رم تو اتاق بازی</button></div></div></div>
 <script src="devices.js"></script>
 <script>
 (function(){
@@ -150,7 +159,7 @@ function norm(s){return String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').re
 var list=(window.DEVICES||[]).slice().sort(function(a,b){return a.fa.localeCompare(b.fa,'fa')});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function door(d){
- var a=el('a','door');a.href=d.path;a.addEventListener('click',function(){markLearned(d.id)});if(d.color)a.style.setProperty('--c',d.color);a.setAttribute('aria-label','ورود به '+d.fa);
+ var a=el('a','door');a.href=d.path;a.addEventListener('click',function(){markLearned(d.id)});if(d.color)a.style.setProperty('--c',d.color);a.setAttribute('aria-label','رفتن به اتاق '+d.fa);
  var p=el('div','plate');p.appendChild(el('b',null,d.fa));p.appendChild(el('span',null,d.en));a.appendChild(p);
  var f=el('div','frame');var rm=el('div','room');f.appendChild(rm);var ic=document.createElementNS('http://www.w3.org/2000/svg','svg');ic.setAttribute('viewBox','0 0 64 64');ic.setAttribute('class','ico');ic.setAttribute('fill','none');ic.setAttribute('stroke','currentColor');ic.setAttribute('stroke-width','2.6');ic.setAttribute('stroke-linecap','round');ic.setAttribute('stroke-linejoin','round');ic.innerHTML=d.icon||'<circle cx="32" cy="32" r="14"/>';f.appendChild(ic);f.appendChild(el('div','leaf'));a.appendChild(f);
  a.appendChild(el('div','floor'));return a;
@@ -160,13 +169,13 @@ var gameSec=document.getElementById('gameSec'),modal=document.getElementById('mo
 function drawGame(){
  gameSec.textContent='';if(q.value.trim()){gameSec.hidden=true;document.getElementById('learnHead').hidden=true;return}
  gameSec.hidden=false;document.getElementById('learnHead').hidden=false;
- var hd=el('div','sec g');var hx=el('div');hx.appendChild(document.createTextNode('بعد تمرین کن'));hx.appendChild(el('small',null,'وقتی دستگاهی را یاد گرفتی، اینجا در یک بازی کوتاه امتحانش کن.'));hd.appendChild(hx);gameSec.appendChild(hd);
- var a=el('a','big');a.href='game.html';a.setAttribute('aria-label','ورود به Game Lab، اتاق تمرین');
+ var hd=el('div','sec g');var hx=el('div');hx.appendChild(el('span','en','Game Lab'));hx.appendChild(document.createTextNode('اتاق بازی'));hx.appendChild(el('small',null,'بعدش بیا اینجا و هر چی یاد گرفتی تو یه بازی کوتاه امتحان کن.'));hd.appendChild(hx);gameSec.appendChild(hd);
+ var a=el('a','big');a.href='game.html';a.setAttribute('aria-label','ورود به Game Lab، اتاق بازی');
  var dr=el('div','bigdoor');dr.innerHTML=GAME_SVG+'<div class="lf a"></div><div class="lf b"></div>';a.appendChild(dr);
- var t=el('div','bigtxt');t.appendChild(el('div','nm','Game Lab'));t.appendChild(el('div','fa','اتاق تمرین'));
- t.appendChild(el('p',null,'اینجا درس نیست، بازی است. لوله‌ها را در سانتریفیوژ بچین و بیوراکتور را زنده نگه دار. بهتر است اول در دستگاه‌ها را ببینی.'));
- var n=learned().length;t.appendChild(el('span','prog',n?nf.format(Math.min(n,list.length))+' از '+nf.format(list.length)+' دستگاه را دیده‌ای':'هنوز دری باز نکرده‌ای'));
- t.appendChild(el('span','cta','ورود به اتاق تمرین ←'));a.appendChild(t);
+ var t=el('div','bigtxt');t.appendChild(el('div','nm','Game Lab'));t.appendChild(el('div','fa','اتاق بازی'));
+ t.appendChild(el('p',null,'اینجا دیگه درس نیست، بازیه! لوله‌ها رو تو سانتریفیوژ بچین، بیوراکتور رو زنده نگه دار و دمای انکوباتور رو تنظیم کن. بهتره اول بری تو اتاق‌های دستگاه‌ها و یاد بگیری.'));
+ var n=learned().length;t.appendChild(el('span','prog',n?nf.format(Math.min(n,list.length))+' از '+nf.format(list.length)+' اتاق دستگاه رو دیدی':'هنوز تو هیچ اتاق دستگاهی نرفتی'));
+ t.appendChild(el('span','cta','برو تو اتاق بازی ←'));a.appendChild(t);
  a.addEventListener('click',function(e){if(learned().length)return;e.preventDefault();modal.classList.add('on');document.getElementById('mLearn').focus()});
  gameSec.appendChild(a);
 }
@@ -183,7 +192,7 @@ function ghost(){
 function render(){
  var n=norm(q.value),shown=list.filter(function(d){return !n||norm(d.fa+' '+d.en+' '+(d.tags||'')).indexOf(n)>-1});
  hall.textContent='';
- if(!shown.length){var e=el('div','empty','دستگاهی با این نام پیدا نشد. هنوز در این آزمایشگاه نیست، اما شاید به‌زودی اضافه شود.');hall.appendChild(e)}
+ if(!shown.length){var e=el('div','empty','دستگاهی با این اسم پیدا نشد. هنوز تو این آزمایشگاه نیست، ولی شاید به‌زودی اضافه بشه.');hall.appendChild(e)}
  if(list.length<8){var g0=el('div','hall');shown.forEach(function(d){g0.appendChild(door(d))});if(shown.length)hall.appendChild(g0)}
  else{
  var groups={},order=[];
@@ -194,7 +203,7 @@ function render(){
  });}
  if(!n&&shown.length){var tail=el('div','hall');if(list.length<8){hall.firstChild.appendChild(ghost())}else{tail.style.marginTop='40px';tail.appendChild(ghost());hall.appendChild(tail)}}
  drawGame();
- count.textContent=n?nf.format(shown.length)+' نتیجه':nf.format(list.length)+' دستگاه در آزمایشگاه';
+ count.textContent=n?nf.format(shown.length)+' نتیجه':nf.format(list.length)+' دستگاه تو آزمایشگاه';
 }
 q.addEventListener('input',render);render();
 for(var i=0;i<14;i++){var b=document.createElement('i');b.className='bub';var s=10+Math.random()*34;b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*100)+'%;bottom:-60px;animation-duration:'+(14+Math.random()*18)+'s;animation-delay:'+(-Math.random()*20)+'s';document.body.appendChild(b)}
