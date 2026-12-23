@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Game Lab</title>
 <meta name="claude:search" content="بازی آموزشی فارسی با سبک پیکسلی شبیه ماینکرفت و روبلاکس: یک لابی با چند در برای رشته‌های داروسازی، که فقط در آزمایشگاه بیوتکنولوژی روشن است. داخلش روی سانتریفیوژ، بیوراکتور یا انکوباتور بزن و با دکمه‌ها و اسلایدرها یک مأموریت کوچک انجام بده.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -220,7 +220,7 @@ body{background:#0f1923}
 @keyframes icHit{0%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.art.hit{animation:none}}
 .btns[hidden],.mission[hidden],.mt[hidden],#bench .btn[hidden]{display:none!important}
-</style>
+html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#game input,#game textarea{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
 <div id="game" dir="rtl" lang="fa">
@@ -242,6 +242,8 @@ body{background:#0f1923}
 <script>
 (function(){
 'use strict';
+['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});var _lt=0;document.addEventListener('touchend',function(e){var t=Date.now();if(t-_lt<350&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))e.preventDefault();_lt=t},{passive:false});document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+
 var NS='http://www.w3.org/2000/svg';
 function $(s){return document.querySelector(s)}
 function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
