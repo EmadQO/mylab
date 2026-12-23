@@ -123,6 +123,16 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 .frame{width:min(136px,100%)}
 }
 .floor{max-width:100%}
+
+/* clickable step pills */
+.steps li{background:none;border:0;padding:0}
+.steps a{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px 8px 14px;color:inherit;text-decoration:none;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.steps a:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 8px 16px -10px var(--shadow)}
+.steps li+li a:hover{border-color:#d9981a}
+.steps a:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+#gameSec,#learnHead{scroll-margin-top:20px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.steps a{transition:none}.steps a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -132,7 +142,7 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 <div class="eyebrow"><i></i>دستگاه‌ها و تجهیزات</div>
 <h1>آزمایشگاه من</h1>
 <p class="lede">اول برو تو اتاق‌های دستگاه‌ها (Device Room) و کار هر دستگاه رو یاد بگیر. بعدش بیا اتاق بازی (Game Lab) و تمرینش کن.</p>
-<ol class="steps"><li><b>۱</b>یاد بگیر: برو تو Device Room</li><li><b>۲</b>تمرین کن: بیا Game Lab</li></ol>
+<ol class="steps"><li><a href="#learnHead" data-go="learnHead"><b>۱</b>یاد بگیر: برو تو Device Room</a></li><li><a href="#gameSec" data-go="gameSec"><b>۲</b>تمرین کن: بیا Game Lab</a></li></ol>
 </div>
 <div class="search">
 <div class="field"><input id="q" type="search" placeholder="اسم دستگاه رو بنویس" aria-label="جست‌وجوی دستگاه" autocomplete="off">
@@ -206,6 +216,13 @@ function render(){
  count.textContent=n?nf.format(shown.length)+' نتیجه':nf.format(list.length)+' دستگاه تو آزمایشگاه';
 }
 q.addEventListener('input',render);render();
+Array.prototype.forEach.call(document.querySelectorAll('.steps a'),function(a){a.addEventListener('click',function(e){
+ e.preventDefault();
+ if(q.value.trim()){q.value='';render()}
+ var t=document.getElementById(a.getAttribute('data-go')),r=false;
+ try{r=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+ if(t)t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
+})});
 for(var i=0;i<14;i++){var b=document.createElement('i');b.className='bub';var s=10+Math.random()*34;b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*100)+'%;bottom:-60px;animation-duration:'+(14+Math.random()*18)+'s;animation-delay:'+(-Math.random()*20)+'s';document.body.appendChild(b)}
 })();
 </script>

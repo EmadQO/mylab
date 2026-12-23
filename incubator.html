@@ -24,14 +24,20 @@ h1{margin:2px 0 6px;font-size:clamp(40px,9vw,76px);line-height:1.15;font-weight:
 @media(min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start;gap:40px}.stage{position:sticky;top:16px}}
 .stage{position:relative;border-radius:34px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:radial-gradient(circle at 50% 44%,var(--halo) 0%,transparent 66%),var(--surface)}
 .stage svg{display:block;width:100%;height:auto;max-height:88vh}
-.alert{position:absolute;right:14px;bottom:14px;left:14px;background:var(--bad);color:var(--bad-ink);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.6}
+.alert{position:absolute;right:14px;bottom:72px;left:14px;background:var(--bad);color:var(--bad-ink);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.6}
 .alert[hidden]{display:none}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--line)}
 .step{position:relative;text-align:right;background:none;border:0;padding:14px 8px 10px 4px;cursor:pointer;color:var(--muted);font:600 14px/1.45 'Vazirmatn',Tahoma,sans-serif;min-height:68px}
-.step b{display:block;font-size:34px;font-weight:300;line-height:1.1}
+.step b{display:block;font-size:34px;font-weight:300;line-height:1.1;color:var(--muted)}
 .step::after{content:"";position:absolute;right:0;top:-2.5px;height:3.5px;width:0;background:var(--teal);border-radius:2px}
-.step[aria-current="step"]{color:var(--fg)}.step[aria-current="step"] b{color:var(--teal)}.step[aria-current="step"]::after{width:100%}
-.step:focus-visible,.tb:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.step[aria-current="step"]{color:var(--fg)}.step[aria-current="step"] b{color:var(--teal)}.step[aria-current="step"]::after{width:var(--p,0%)}
+.step:hover{color:var(--fg)}
+.step:focus-visible,.tb:focus-visible,input:focus-visible,.play:focus-visible,.free button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.play{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font:600 15px/1 'Vazirmatn',Tahoma,sans-serif;padding:12px 18px 12px 16px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 6px 18px rgba(15,42,74,.15)}
+.play:hover{border-color:var(--teal)}.play svg{width:18px;height:18px;max-height:none}
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--chip);border-radius:16px;padding:8px 14px;font-size:14px;line-height:1.7;margin-bottom:10px}
+.free[hidden]{display:none}
+.free button{min-height:40px;border:1px solid var(--teal);background:transparent;color:var(--teal-ink);border-radius:999px;padding:4px 14px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
 .caption{padding:18px 0 6px}
 .caption h2{margin:0 0 6px;font-size:30px;font-weight:800;line-height:1.35}
 .caption p{margin:0 0 12px;font-size:17px;line-height:1.95}
@@ -64,9 +70,10 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 .facts{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line);display:grid;gap:8px}
 .facts h3{margin:0;font-size:20px}
 .facts p{margin:0;color:var(--muted);font-size:15px;line-height:1.9}
-.parts{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line)}
+.parts{margin-top:40px;padding-top:22px;border-top:1.5px solid var(--line)}
 .parts h3{margin:0;font-size:20px}.parts .pi{margin:4px 0 12px;color:var(--muted);font-size:15px}
-.pg{display:grid;gap:10px;grid-template-columns:1fr}
+.pg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .pc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
 .pc b{display:block;font-size:16px}.pc small{display:block;direction:ltr;text-align:right;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.3px}
 .pc p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.85}
@@ -75,6 +82,15 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 .tag rect{fill:var(--pill);stroke:var(--teal);stroke-width:1.3}.tag text{fill:var(--fg);font:700 13px 'Vazirmatn',Tahoma,sans-serif}.tag line{stroke:var(--teal);stroke-width:1.5}
 @media(max-width:480px){.gv{font-size:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* call to action in lede */
+.cta-try{color:var(--teal-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap;cursor:pointer;transition:text-underline-offset .2s,text-decoration-thickness .2s}
+.cta-try:hover{text-underline-offset:7px;text-decoration-thickness:3px}
+.cta-try:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+#lab{scroll-margin-top:76px}
+#lab h3:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 </style>
 </head>
 <body>
@@ -82,9 +98,8 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <div class="app">
 <div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
 <h1>انکوباتور</h1>
-<p class="lede">انکوباتور یه گنجهٔ گرمه. دما و گاز و رطوبتش ثابت می‌مونه تا سلول‌ها و میکروب‌ها تو جای مناسب خودشون رشد کنن.</p>
+<p class="lede">انکوباتور یه گنجهٔ گرمه. دما و گاز و رطوبتش ثابت می‌مونه تا سلول‌ها و میکروب‌ها تو جای مناسب خودشون رشد کنن. <a class="cta-try" href="#lab">خودت امتحانش کن ↓</a></p>
 <div class="wrap">
-<div>
 <div class="stage">
 <svg id="svg" viewBox="0 0 420 460" direction="ltr" role="img" aria-label="تصویر انکوباتور با در شیشه‌ای و سه قفسه">
 <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e3f0f8"/><stop offset="1" stop-color="#c5dcea"/></linearGradient></defs>
@@ -104,18 +119,22 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <g id="tags"></g>
 </svg>
 <div class="alert" id="alert" hidden></div>
-</div>
-<div class="steps" id="steps"></div>
+<button class="play" id="play" type="button" aria-pressed="false">
+<svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
+<svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
+<span id="playTxt">توقف</span>
+</button>
 </div>
 <div>
-<div class="caption" id="cap"></div>
+<div class="steps" id="steps"></div>
+<div class="caption" id="cap" aria-live="polite"></div>
 <div class="gauges">
 <div class="gauge"><div class="gl">دمای داخل</div><div class="gv"><span id="vT">۳۷٫۰</span> <small>°C</small></div><span class="chip" id="cT"><i></i><span></span></span></div>
 <div class="gauge"><div class="gl">گاز CO₂</div><div class="gv"><span id="vC">۵٫۰</span> <small>٪</small></div><span class="chip" id="cC"><i></i><span></span></span></div>
 <div class="gauge"><div class="gl">رطوبت</div><div class="gv"><span id="vH">۹۵</span> <small>٪</small></div><span class="chip" id="cH"><i></i><span></span></span></div>
 <div class="gauge"><div class="gl">حال کشت</div><div class="gv"><span id="vK">خوب</span></div><span class="chip" id="cK"><i></i><span></span></span></div>
 </div>
-<div class="lab">
+<div class="lab" id="lab">
 <h3>خودت امتحان کن</h3>
 <p class="lab-p">دما و گاز رو عوض کن، در رو باز کن و ببین چی می‌شه. عددهای بالا زنده‌ن.</p>
 <div class="try"><button class="tb" data-p="cell" type="button">سلول انسانی</button><button class="tb" data-p="bac" type="button">باکتری</button><button class="tb" data-p="hot" type="button">دمای زیاد</button><button class="tb" data-p="dry" type="button">بدون آب</button></div>
@@ -123,6 +142,7 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <div class="ctl"><label for="rC">گاز CO₂ تنظیم‌شده <output id="oC">۵٪</output></label><input id="rC" type="range" min="0" max="10" step="0.5" value="5"></div>
 <div class="ctl"><label class="sw"><input id="wat" type="checkbox" checked>تشت آب (برای رطوبت)</label></div>
 <div class="ctl"><label class="sw"><input id="dor" type="checkbox">در انکوباتور بازه</label></div>
+<div class="free" id="freeBar" hidden><span>حالت آزمایش: انیمیشن تو این مرحله می‌مونه. یه مرحله رو انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
 <p class="fx" id="fx"><i></i><span></span></p>
 </div>
 <div class="facts">
@@ -132,6 +152,8 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <p><b>چرا رطوبت؟</b> ظرف‌های کشت کم‌حجمن. اگه هوا خشک باشه محیط تبخیر می‌شه و نمکش غلیظ می‌شه. تشت آب استریل جلوی این رو می‌گیره.</p>
 <p><b>باز کردن در:</b> هر بار که در باز بشه گرما و CO₂ می‌ریزه بیرون و بعدش باید چند دقیقه صبر کنی تا برگرده. در رو کم و کوتاه باز کن.</p>
 <p><b>آلودگی:</b> گرما و رطوبت برای میکروب‌های مزاحم هم خوبه. برای همین سطح‌ها رو با اتانول ۷۰٪ تمیز نگه می‌دارن و فقط آب استریل تو تشت می‌ریزن.</p>
+</div>
+</div>
 </div>
 <div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg">
 <div class="pc"><b>گرم‌کن / ژاکت آبی <small>Heating element / Water jacket</small></b><p>دیوارهٔ دستگاه رو گرم نگه می‌داره. بعضی مدل‌ها آب گرم دور محفظه می‌چرخونن (ژاکت آبی)، بعضی‌ها گرم‌کن هوایی دارن.</p></div>
@@ -146,8 +168,6 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <div class="pc"><b>نمایشگر و آلارم <small>Display & alarm</small></b><p>دما و CO₂ رو نشون می‌ده و وقتی چیزی از حد مجاز بیرون بره هشدار می‌ده.</p></div>
 </div></div>
 <p class="foot">این صفحه برای آموزشه. دمای دقیق هر کشت رو از دستورالعمل همون سلول یا میکروب بگیر.</p>
-</div>
-</div>
 </div>
 <a href="game.html#ic" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 <script>
@@ -164,6 +184,9 @@ var STEPS=[
  {t:'کار با اون',h:'درست کار کردن باهاش',p:'در رو کم باز کن، ظرف‌ها رو تمیز بذار و فقط آب استریل تو تشت بریز. گرما برای میکروب‌های مزاحم هم خوبه.',tip:'برای هر کشت، دمای مخصوص خودش رو روی دستگاه بذار.',tags:[]}
 ];
 var cur=0;
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var DUR=[9500,10500,11500,9500];
+var ap={playing:!reduce,p:0,free:false};
 function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
 // flasks
 var fl=$('#flasks'),meds=[],bots=[140,230,320];
@@ -174,9 +197,9 @@ function flaskSVG(cx,y){return '<path d="M'+(cx-6)+' '+y+'h12v16l13 46q1 6-5 6h-
 });
 var mist=$('#mist');
 function tags(){var g=$('#tags');g.textContent='';STEPS[cur].tags.forEach(function(t){var o=document.createElementNS(NS,'g');o.setAttribute('class','tag on');var w=t[0].length*8+24;o.innerHTML='<line x1="'+t[1]+'" y1="'+t[2]+'" x2="'+t[3]+'" y2="'+t[4]+'"/><rect x="'+(t[3]-w/2)+'" y="'+(t[4]-14)+'" width="'+w+'" height="28" rx="14"/><text x="'+t[3]+'" y="'+(t[4]+5)+'" text-anchor="middle">'+t[0]+'</text>';g.appendChild(o)})}
-function setStep(i){cur=i;var s=STEPS[i],c=$('#cap');c.innerHTML='<h2></h2><p></p><div class="tip"><strong>نکته:</strong><span></span></div>';c.querySelector('h2').textContent=s.h;c.querySelector('p').textContent=s.p;c.querySelector('.tip span').textContent=s.tip;
+function setStep(i){cur=i;ap.p=0;var s=STEPS[i],c=$('#cap');c.innerHTML='<h2></h2><p></p><div class="tip"><strong>نکته:</strong><span></span></div>';c.querySelector('h2').textContent=s.h;c.querySelector('p').textContent=s.p;c.querySelector('.tip span').textContent=s.tip;
  Array.prototype.forEach.call($('#steps').children,function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});tags()}
-STEPS.forEach(function(s,i){var b=el('button','step');b.type='button';b.innerHTML='<b>'+ni.format(i+1)+'</b>'+s.t;b.addEventListener('click',function(){setStep(i)});$('#steps').appendChild(b)});
+STEPS.forEach(function(s,i){var b=el('button','step');b.type='button';b.innerHTML='<b>'+ni.format(i+1)+'</b>'+s.t;b.addEventListener('click',function(){leaveFree();setStep(i)});$('#steps').appendChild(b)});
 function chip(id,cls,txt){var c=$(id);c.className='chip '+cls;c.querySelector('span').textContent=txt}
 var last=performance.now();
 function tick(now){
@@ -193,6 +216,8 @@ function tick(now){
  if(Math.abs(st.C-5)>1.2)bad+=.5;
  if(st.H<80)bad+=.4;
  st.health=Math.max(0,Math.min(1,st.health+(bad>0?-.15*bad:.06)*dt));
+ if(ap.playing){ap.p+=dt*1000/DUR[cur];if(ap.free){if(ap.p>.97)ap.p=.97}else if(ap.p>=1)setStep((cur+1)%4)}
+ var cs=document.querySelector('.step[aria-current="step"]');if(cs)cs.style.setProperty('--p',(ap.p*100).toFixed(1)+'%');
  draw();requestAnimationFrame(tick)
 }
 function draw(){
@@ -227,13 +252,30 @@ function fx(){
  p.className='fx '+c;s.textContent=t;
 }
 function sync(){$('#rT').value=st.sT;$('#rC').value=st.sC;$('#oT').textContent=ni.format(st.sT)+' °C';$('#oC').textContent=ni.format(st.sC)+'٪';$('#wat').checked=st.wat;$('#dor').checked=st.door}
-$('#rT').addEventListener('input',function(){st.sT=+this.value;sync()});
-$('#rC').addEventListener('input',function(){st.sC=+this.value;sync()});
-$('#wat').addEventListener('change',function(){st.wat=this.checked;sync()});
-$('#dor').addEventListener('change',function(){st.door=this.checked;sync()});
+$('#rT').addEventListener('input',function(){st.sT=+this.value;sync();interact()});
+$('#rC').addEventListener('input',function(){st.sC=+this.value;sync();interact()});
+$('#wat').addEventListener('change',function(){st.wat=this.checked;sync();interact()});
+$('#dor').addEventListener('change',function(){st.door=this.checked;sync();interact()});
+function syncPlay(){$('#play').setAttribute('aria-pressed',ap.playing?'true':'false');$('#icoPlay').hidden=ap.playing;$('#icoPause').hidden=!ap.playing;$('#playTxt').textContent=ap.playing?'توقف':'پخش'}
+$('#play').addEventListener('click',function(){ap.playing=!ap.playing;syncPlay()});
+function interact(){if(cur===0||cur===3)setStep(1);ap.free=true;$('#freeBar').hidden=false}
+function leaveFree(){ap.free=false;$('#freeBar').hidden=true}
+$('#resume').addEventListener('click',leaveFree);
 var P={cell:[37,5,true],bac:[37,0,true],hot:[43,5,true],dry:[37,5,false]};
-Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){b.addEventListener('click',function(){var p=P[b.dataset.p];st.sT=p[0];st.sC=p[1];st.wat=p[2];st.door=false;if(b.dataset.p==='cell'){st.health=1}sync()})});
-setStep(0);sync();requestAnimationFrame(tick);
+Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){b.addEventListener('click',function(){var p=P[b.dataset.p];st.sT=p[0];st.sC=p[1];st.wat=p[2];st.door=false;if(b.dataset.p==='cell'){st.health=1}sync();interact()})});
+setStep(reduce?1:0);ap.p=reduce?.7:0;syncPlay();sync();requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var a=document.querySelector('.cta-try'),t=document.getElementById('lab');
+if(!a||!t)return;
+a.addEventListener('click',function(e){
+ e.preventDefault();
+ var r=false;try{r=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+ t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
+ var h=t.querySelector('h3');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(_){h.focus()}}
+});
 })();
 </script>
 </body>

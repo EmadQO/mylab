@@ -142,6 +142,15 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 .part p{margin:6px 0 0;font-size:15px;line-height:1.9;color:var(--fg)}
 .foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
 @media (prefers-reduced-motion: reduce){.caption,.tag,.chip,.chip i{transition:none}}
+
+/* call to action in lede */
+.cta-try{color:var(--teal-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap;cursor:pointer;transition:text-underline-offset .2s,text-decoration-thickness .2s}
+.cta-try:hover{text-underline-offset:7px;text-decoration-thickness:3px}
+.cta-try:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+#lab{scroll-margin-top:76px}
+#lab h3:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 </style>
 
 </head>
@@ -150,7 +159,7 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 <div class="app" dir="rtl" lang="fa">
 <header>
 <h1>بیوراکتور</h1>
-<p class="lede">ببین تو بیوراکتور چه خبره؛ از استریل کردن تا برداشت محصول. بعد خودت پشت دستگاه بشین و ببین هر تغییر چه اثری داره.</p>
+<p class="lede">ببین تو بیوراکتور چه خبره؛ از استریل کردن تا برداشت محصول. بعد خودت پشت دستگاه بشین و ببین هر تغییر چه اثری داره. <a class="cta-try" href="#lab">خودت امتحانش کن ↓</a></p>
 </header>
 
 <div class="wrap">
@@ -325,7 +334,7 @@ input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 4px;height:28
 </div>
 </div>
 
-<div class="lab">
+<div class="lab" id="lab">
 <h3>خودت پشت دستگاه بشین</h3>
 <p class="lab-p">اسلایدرها رو حرکت بده یا یکی از دکمه‌های زیر رو بزن. زیر هر کنترل نوشته این تغییر چه اثری داره، و پایین‌تر می‌بینی سلول‌ها چقدر سالم می‌مونن و چقدر محصول ساخته می‌شه. وقتی دست به کنترل‌ها بزنی، انیمیشن همون‌جا می‌مونه تا اثرش رو ببینی.</p>
 <div class="try" role="group" aria-label="آزمایش‌های آماده">
@@ -814,5 +823,17 @@ requestAnimationFrame(frame);
 </script>
 
 <a href="game.html#br" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<script>
+(function(){
+var a=document.querySelector('.cta-try'),t=document.getElementById('lab');
+if(!a||!t)return;
+a.addEventListener('click',function(e){
+ e.preventDefault();
+ var r=false;try{r=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+ t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
+ var h=t.querySelector('h3');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(_){h.focus()}}
+});
+})();
+</script>
 </body>
 </html>
