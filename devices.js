@@ -9,5 +9,7 @@ window.DEVICES = [
   { id: "biosafety",   fa: "کابین ایمنی زیستی", en: "Biosafety Cabinet", tags: "هود کابین استریل BSC laminar HEPA هپا آلودگی کشت سلول جریان لایه‌ای کلاس II پنجره",   path: "biosafety.html",  color: "#2f9e6e",
     icon: '<rect x="10" y="8" width="44" height="14" rx="4"/><rect x="14" y="22" width="36" height="26" rx="2"/><path d="M14 36h36"/><path d="M12 53h40M18 58h28"/><path d="M22 15h10"/>' },
   { id: "pcr",         fa: "ترموسایکلر (PCR)", en: "Thermocycler", tags: "پی‌سی‌آر PCR تکثیر DNA پرایمر Taq ژنتیک ژن واکنش زنجیره‌ای پلیمراز دما سیکل qPCR",   path: "pcr.html",  color: "#d6457a",
-    icon: '<rect x="8" y="16" width="48" height="12" rx="4"/><rect x="12" y="28" width="40" height="22" rx="3"/><path d="M20 34v10M28 34v10M36 34v10M44 34v10"/><path d="M16 56h32"/>' }
+    icon: '<rect x="8" y="16" width="48" height="12" rx="4"/><rect x="12" y="28" width="40" height="22" rx="3"/><path d="M20 34v10M28 34v10M36 34v10M44 34v10"/><path d="M16 56h32"/>' },
+  { id: "autoclave",   fa: "اتوکلاو", en: "Autoclave", tags: "استریل بخار فشار ضدعفونی ۱۲۱ درجه اسپور میکروب psi steam sterilization",   path: "autoclave.html",  color: "#d9981a",
+    icon: '<rect x="8" y="14" width="40" height="34" rx="10"/><circle cx="28" cy="31" r="9"/><path d="M52 24v20M40 8h12"/><path d="M14 54h28"/>' }
 ];
