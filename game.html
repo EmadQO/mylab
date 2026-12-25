@@ -222,9 +222,10 @@ body{background:#0f1923}
 .btns[hidden],.mission[hidden],.mt[hidden],#bench .btn[hidden]{display:none!important}
 html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#game input,#game textarea{-webkit-user-select:text;user-select:text}#rotor.spin{animation-timing-function:steps(20)}
 .art .ev{border-radius:0!important;border:3px solid #14202e;box-shadow:3px 3px 0 #14202e;font-weight:800}
+#bench.pc{--p1:#e86a9a;--p2:#9c2257;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 25%,transparent 0 50%) 0 0/32px 32px,#e0709c}
+#bench.bs{--p1:#4fc08d;--p2:#1b7049;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 25%,transparent 0 50%) 0 0/32px 32px,#3fae7d}
+#roomWrap svg{width:100%;height:100%}
 </style>
-</head>
-<body>
 <div id="game" dir="rtl" lang="fa">
 <div class="top">
 <a class="round" id="backBtn" href="./" aria-label="بازگشت به آزمایشگاه اصلی">✕</a>
@@ -232,9 +233,7 @@ html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tr"><button class="round" id="avBtn" type="button" aria-label="انتخاب شخصیت"></button><div class="stars" aria-label="ستاره‌ها"><b>★</b><span id="starN">۰</span></div></div>
 </div>
 <section id="lobby" aria-label="لابی Game Lab"></section>
-<div id="roomWrap" hidden>
-<svg id="room" viewBox="0 0 360 680" preserveAspectRatio="xMidYMid meet" direction="ltr" role="img" aria-label="آزمایشگاه بیوتکنولوژی با میز و دستگاه‌ها" shape-rendering="crispEdges"><defs><pattern id="flr" width="32" height="32" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="32" height="32" fill="#cfe8dc"/><rect x="0" y="0" width="16" height="16" fill="#bddbcd"/><rect x="16" y="16" width="16" height="16" fill="#bddbcd"/><rect x="5" y="6" width="2" height="2" fill="#e6f4ec"/><rect x="23" y="24" width="2" height="2" fill="#e6f4ec"/><rect x="21" y="5" width="2" height="2" fill="#a6c8b8"/><rect x="7" y="22" width="2" height="2" fill="#a6c8b8"/></pattern><pattern id="brk" width="32" height="32" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="32" height="32" fill="#ecd19a"/><rect x="0" y="0" width="32" height="2" fill="#c9a867"/><rect x="0" y="16" width="32" height="2" fill="#c9a867"/><rect x="0" y="0" width="2" height="16" fill="#c9a867"/><rect x="16" y="16" width="2" height="16" fill="#c9a867"/><rect x="6" y="6" width="3" height="2" fill="#f4e2b8"/><rect x="22" y="22" width="3" height="2" fill="#f4e2b8"/></pattern></defs><rect x="0" y="0" width="360" height="680" fill="#14202e"/><rect x="20" y="154" width="320" height="526" fill="url(#flr)"/><rect x="0" y="0" width="360" height="150" fill="url(#brk)"/><rect x="0" y="0" width="360" height="10" fill="#6b4423"/><rect x="0" y="10" width="360" height="4" fill="#8b5e34"/><rect x="0" y="146" width="360" height="8" fill="#6b4423"/><rect x="0" y="146" width="360" height="2" fill="#8b5e34"/><rect x="20" y="154" width="320" height="6" fill="rgba(0,0,0,.14)"/><rect x="0" y="0" width="16" height="680" fill="url(#brk)"/><rect x="16" y="0" width="4" height="680" fill="#6b4423"/><rect x="344" y="0" width="16" height="680" fill="url(#brk)"/><rect x="340" y="0" width="4" height="680" fill="#6b4423"/><rect x="30" y="32" width="64" height="64" fill="#14202e"/><rect x="32" y="34" width="60" height="60" fill="#5b3a1f"/><rect x="34" y="36" width="56" height="56" fill="#8fd3f4"/><rect x="34" y="36" width="56" height="6" fill="#b8e6fb"/><rect x="42" y="50" width="14" height="5" fill="#fff"/><rect x="46" y="46" width="8" height="5" fill="#fff"/><rect x="66" y="66" width="16" height="5" fill="#fff"/><rect x="70" y="62" width="8" height="5" fill="#fff"/><rect x="60" y="36" width="4" height="56" fill="#5b3a1f"/><rect x="34" y="62" width="56" height="4" fill="#5b3a1f"/><rect x="28" y="94" width="68" height="5" fill="#8b5e34"/><rect x="28" y="94" width="68" height="2" fill="#a9774a"/><rect x="266" y="32" width="64" height="64" fill="#14202e"/><rect x="268" y="34" width="60" height="60" fill="#5b3a1f"/><rect x="270" y="36" width="56" height="56" fill="#8fd3f4"/><rect x="270" y="36" width="56" height="6" fill="#b8e6fb"/><rect x="278" y="50" width="14" height="5" fill="#fff"/><rect x="282" y="46" width="8" height="5" fill="#fff"/><rect x="302" y="66" width="16" height="5" fill="#fff"/><rect x="306" y="62" width="8" height="5" fill="#fff"/><rect x="296" y="36" width="4" height="56" fill="#5b3a1f"/><rect x="270" y="62" width="56" height="4" fill="#5b3a1f"/><rect x="264" y="94" width="68" height="5" fill="#8b5e34"/><rect x="264" y="94" width="68" height="2" fill="#a9774a"/><rect x="108" y="24" width="144" height="88" fill="#14202e"/><rect x="110" y="26" width="140" height="84" fill="#7a4a24"/><rect x="116" y="32" width="128" height="72" fill="#24433b"/><rect x="116" y="32" width="128" height="3" fill="#1b332d"/><rect x="139" y="46" width="8" height="12" fill="#e8f4ee"/><rect x="135" y="58" width="16" height="2" fill="#e8f4ee"/><rect x="131" y="60" width="4" height="14" fill="#e8f4ee"/><rect x="151" y="60" width="4" height="14" fill="#e8f4ee"/><rect x="131" y="74" width="24" height="2" fill="#e8f4ee"/><rect x="135" y="66" width="16" height="6" fill="#7fe0c8"/><rect x="166" y="64" width="24" height="3" fill="#e8f4ee"/><rect x="186" y="60" width="3" height="11" fill="#e8f4ee"/><rect x="189" y="62" width="3" height="7" fill="#e8f4ee"/><rect x="202" y="50" width="28" height="2" fill="#e8f4ee"/><rect x="202" y="76" width="28" height="2" fill="#e8f4ee"/><rect x="202" y="50" width="2" height="28" fill="#e8f4ee"/><rect x="228" y="50" width="2" height="28" fill="#e8f4ee"/><rect x="212" y="60" width="8" height="8" fill="#ffd84a"/><rect x="112" y="106" width="136" height="4" fill="#5b3a1f"/><rect x="130" y="102" width="10" height="4" fill="#e8f4ee"/><rect x="146" y="102" width="6" height="4" fill="#ffd84a"/><rect x="298" y="94" width="8" height="36" fill="#2e8f4e"/><rect x="286" y="100" width="12" height="12" fill="#3fb866"/><rect x="306" y="106" width="12" height="12" fill="#3fb866"/><rect x="300" y="84" width="10" height="12" fill="#3fb866"/><rect x="292" y="116" width="8" height="8" fill="#2e8f4e"/><rect x="290" y="126" width="30" height="22" fill="#14202e"/><rect x="292" y="128" width="26" height="18" fill="#b5643a"/><rect x="292" y="128" width="26" height="3" fill="#d98a5c"/><rect x="292" y="143" width="26" height="3" fill="#8a4524"/><g id="hotB" class="hot" transform="translate(0 0)" role="button" tabindex="0" aria-label="بیوراکتور، برای کار با دستگاه بزن"><rect x="56" y="140" width="96" height="180" fill="transparent" class="hl"/><rect x="84" y="224" width="40" height="6" fill="#6f7d89"/><rect x="84" y="224" width="40" height="2" fill="#9aa7b3"/><rect x="88" y="178" width="32" height="48" fill="#14202e"/><rect x="90" y="180" width="28" height="44" fill="#d3ecf5"/><rect x="90" y="180" width="28" height="3" fill="#f4fcff"/><rect x="92" y="198" width="24" height="26" fill="#e0603f"/><rect x="92" y="198" width="24" height="3" fill="#f5a285"/><rect x="95" y="204" width="4" height="4" fill="#f5a285"/><rect x="107" y="210" width="3" height="3" fill="#fff"/><rect x="99" y="218" width="3" height="3" fill="#fff"/><rect x="110" y="202" width="3" height="3" fill="#fff"/><rect x="86" y="172" width="36" height="12" fill="#14202e"/><rect x="88" y="174" width="32" height="8" fill="#4d5a66"/><rect x="88" y="174" width="32" height="3" fill="#6f7d89"/><rect x="102" y="164" width="4" height="10" fill="#8d99a6"/><rect x="95" y="156" width="18" height="12" fill="#14202e"/><rect x="97" y="158" width="14" height="8" fill="#6f7d89"/><rect x="120" y="182" width="14" height="4" fill="#8d99a6"/><rect x="132" y="182" width="4" height="26" fill="#8d99a6"/><rect x="56" y="228" width="96" height="18" fill="#14202e"/><rect x="58" y="230" width="92" height="14" fill="#d79a5b"/><rect x="58" y="230" width="92" height="3" fill="#efbb7e"/><rect x="58" y="241" width="92" height="3" fill="#8f5a2c"/><rect x="62" y="242" width="84" height="26" fill="#14202e"/><rect x="64" y="244" width="80" height="22" fill="#3d6d8a"/><rect x="64" y="244" width="80" height="3" fill="#5f93b0"/><rect x="64" y="263" width="80" height="3" fill="#274a60"/><rect x="90" y="244" width="2" height="22" fill="#274a60"/><rect x="118" y="244" width="2" height="22" fill="#274a60"/><rect x="64" y="264" width="12" height="14" fill="#14202e"/><rect x="66" y="266" width="8" height="10" fill="#274a60"/><rect x="132" y="264" width="12" height="14" fill="#14202e"/><rect x="134" y="266" width="8" height="10" fill="#274a60"/><rect x="60" y="282" width="88" height="22" fill="#34b8c2"/><rect x="62" y="284" width="84" height="18" fill="#1d2b3a"/><text x="104" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">بیوراکتور</text><g class="bob"><rect x="94" y="142" width="20" height="20" fill="#14202e"/><rect x="96" y="144" width="16" height="16" fill="#fff"/><rect x="103" y="147" width="3" height="7" fill="#34b8c2"/><rect x="103" y="156" width="3" height="3" fill="#34b8c2"/><rect x="100" y="162" width="8" height="2" fill="#14202e"/><rect x="102" y="164" width="4" height="2" fill="#14202e"/></g></g><g id="hotI" class="hot" transform="translate(152 0)" role="button" tabindex="0" aria-label="انکوباتور، برای کار با دستگاه بزن"><rect x="56" y="140" width="96" height="180" fill="transparent" class="hl"/><rect x="80" y="172" width="48" height="60" fill="#14202e"/><rect x="82" y="174" width="44" height="56" fill="#f2f6f8"/><rect x="82" y="174" width="44" height="3" fill="#ffffff"/><rect x="82" y="227" width="44" height="3" fill="#c3ced6"/><rect x="84" y="176" width="32" height="48" fill="#14202e"/><rect x="86" y="178" width="28" height="44" fill="#b9dbef"/><rect x="86" y="192" width="28" height="2" fill="#7fa1b5"/><rect x="86" y="206" width="28" height="2" fill="#7fa1b5"/><rect x="90" y="182" width="8" height="8" fill="#e0503a"/><rect x="100" y="196" width="8" height="8" fill="#e0503a"/><rect x="92" y="210" width="8" height="8" fill="#e0503a"/><rect x="116" y="180" width="8" height="12" fill="#0a1620"/><rect x="118" y="182" width="4" height="2" fill="#5be3d0"/><rect x="118" y="186" width="4" height="2" fill="#ffd84a"/><rect x="116" y="200" width="2" height="14" fill="#8d99a6"/><rect x="56" y="228" width="96" height="18" fill="#14202e"/><rect x="58" y="230" width="92" height="14" fill="#d79a5b"/><rect x="58" y="230" width="92" height="3" fill="#efbb7e"/><rect x="58" y="241" width="92" height="3" fill="#8f5a2c"/><rect x="62" y="242" width="84" height="26" fill="#14202e"/><rect x="64" y="244" width="80" height="22" fill="#3d6d8a"/><rect x="64" y="244" width="80" height="3" fill="#5f93b0"/><rect x="64" y="263" width="80" height="3" fill="#274a60"/><rect x="90" y="244" width="2" height="22" fill="#274a60"/><rect x="118" y="244" width="2" height="22" fill="#274a60"/><rect x="64" y="264" width="12" height="14" fill="#14202e"/><rect x="66" y="266" width="8" height="10" fill="#274a60"/><rect x="132" y="264" width="12" height="14" fill="#14202e"/><rect x="134" y="266" width="8" height="10" fill="#274a60"/><rect x="60" y="282" width="88" height="22" fill="#8b6fe0"/><rect x="62" y="284" width="84" height="18" fill="#1d2b3a"/><text x="104" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">انکوباتور</text><g class="bob"><rect x="94" y="142" width="20" height="20" fill="#14202e"/><rect x="96" y="144" width="16" height="16" fill="#fff"/><rect x="103" y="147" width="3" height="7" fill="#8b6fe0"/><rect x="103" y="156" width="3" height="3" fill="#8b6fe0"/><rect x="100" y="162" width="8" height="2" fill="#14202e"/><rect x="102" y="164" width="4" height="2" fill="#14202e"/></g></g><g id="hotG2" class="hot" transform="translate(0 190)" role="button" tabindex="0" aria-label="دستگاه به‌زودی"><rect x="56" y="140" width="96" height="180" fill="transparent" class="hl"/><g opacity=".6"><rect x="56" y="228" width="96" height="18" fill="#14202e"/><rect x="58" y="230" width="92" height="14" fill="#d79a5b"/><rect x="58" y="230" width="92" height="3" fill="#efbb7e"/><rect x="58" y="241" width="92" height="3" fill="#8f5a2c"/><rect x="62" y="242" width="84" height="26" fill="#14202e"/><rect x="64" y="244" width="80" height="22" fill="#3d6d8a"/><rect x="64" y="244" width="80" height="3" fill="#5f93b0"/><rect x="64" y="263" width="80" height="3" fill="#274a60"/><rect x="90" y="244" width="2" height="22" fill="#274a60"/><rect x="118" y="244" width="2" height="22" fill="#274a60"/><rect x="64" y="264" width="12" height="14" fill="#14202e"/><rect x="66" y="266" width="8" height="10" fill="#274a60"/><rect x="132" y="264" width="12" height="14" fill="#14202e"/><rect x="134" y="266" width="8" height="10" fill="#274a60"/><text x="104" y="218" text-anchor="middle" font-size="34" font-weight="700" fill="#14202e" font-family="Silkscreen,Courier New,monospace">?</text></g><rect x="60" y="282" width="88" height="22" fill="#8a97a6"/><rect x="62" y="284" width="84" height="18" fill="#1d2b3a"/><text x="104" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#9fb0c2" font-family="Vazirmatn,Tahoma,sans-serif">به‌زودی</text></g><g id="hotC" class="hot" transform="translate(152 190)" role="button" tabindex="0" aria-label="سانتریفیوژ، برای کار با دستگاه بزن"><rect x="56" y="140" width="96" height="180" fill="transparent" class="hl"/><rect x="74" y="198" width="60" height="34" fill="#14202e"/><rect x="76" y="200" width="56" height="30" fill="#e6edf2"/><rect x="76" y="200" width="56" height="3" fill="#ffffff"/><rect x="76" y="227" width="56" height="3" fill="#b4c2cd"/><rect x="76" y="200" width="56" height="9" fill="#aab8c4"/><rect x="98" y="194" width="12" height="5" fill="#6f7d89"/><rect x="96" y="193" width="16" height="2" fill="#14202e" opacity=".0"/><rect x="89" y="207" width="30" height="20" fill="#14202e"/><rect x="91" y="209" width="26" height="16" fill="#1d2b3a"/><rect x="93" y="211" width="8" height="3" fill="#7fb4d6"/><rect x="101" y="217" width="6" height="2" fill="#34495e"/><rect x="120" y="216" width="9" height="6" fill="#5be3d0"/><rect x="79" y="216" width="6" height="6" fill="#e8503a"/><rect x="56" y="228" width="96" height="18" fill="#14202e"/><rect x="58" y="230" width="92" height="14" fill="#d79a5b"/><rect x="58" y="230" width="92" height="3" fill="#efbb7e"/><rect x="58" y="241" width="92" height="3" fill="#8f5a2c"/><rect x="62" y="242" width="84" height="26" fill="#14202e"/><rect x="64" y="244" width="80" height="22" fill="#3d6d8a"/><rect x="64" y="244" width="80" height="3" fill="#5f93b0"/><rect x="64" y="263" width="80" height="3" fill="#274a60"/><rect x="90" y="244" width="2" height="22" fill="#274a60"/><rect x="118" y="244" width="2" height="22" fill="#274a60"/><rect x="64" y="264" width="12" height="14" fill="#14202e"/><rect x="66" y="266" width="8" height="10" fill="#274a60"/><rect x="132" y="264" width="12" height="14" fill="#14202e"/><rect x="134" y="266" width="8" height="10" fill="#274a60"/><rect x="60" y="282" width="88" height="22" fill="#4b97e8"/><rect x="62" y="284" width="84" height="18" fill="#1d2b3a"/><text x="104" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">سانتریفیوژ</text><g class="bob"><rect x="94" y="142" width="20" height="20" fill="#14202e"/><rect x="96" y="144" width="16" height="16" fill="#fff"/><rect x="103" y="147" width="3" height="7" fill="#4b97e8"/><rect x="103" y="156" width="3" height="3" fill="#4b97e8"/><rect x="100" y="162" width="8" height="2" fill="#14202e"/><rect x="102" y="164" width="4" height="2" fill="#14202e"/></g></g><g id="hotX" class="hot" role="button" tabindex="0" aria-label="خروج به لابی"><rect x="140" y="606" width="80" height="74" fill="transparent" class="hl"/><rect x="150" y="634" width="60" height="48" fill="#14202e"/><rect x="152" y="636" width="56" height="44" fill="#7a4a24"/><rect x="152" y="636" width="56" height="3" fill="#9a6a3a"/><rect x="152" y="677" width="56" height="3" fill="#5b3a1f"/><rect x="158" y="642" width="20" height="32" fill="#5b3a1f"/><rect x="182" y="642" width="20" height="32" fill="#5b3a1f"/><rect x="176" y="656" width="3" height="6" fill="#ffd84a"/><rect x="181" y="656" width="3" height="6" fill="#ffd84a"/><rect x="160" y="616" width="40" height="16" fill="#14202e"/><text x="180" y="628" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">خروج</text></g><g id="walker" style="transform:translate(180px,590px)"><g class="bob2"><g id="face"></g></g></g></svg>
-</div>
+<div id="roomWrap" hidden></div>
 
 <section id="bench" aria-live="polite"></section>
 <div class="result" id="result"><div class="rcard" id="rcard"></div></div>
@@ -254,10 +253,10 @@ function pad(n){return (n<10?'0':'')+n}
 var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 
 /* ---------- stars ---------- */
-var save={cf:0,br:0,ic:0};function tot(){return save.cf+save.br+save.ic}
-try{var s=JSON.parse(localStorage.getItem('labdoor-game-v1')||'null');if(s&&typeof s==='object'){save.cf=+s.cf||0;save.br=+s.br||0;save.ic=+s.ic||0}}catch(e){}
+var save={cf:0,br:0,ic:0,bs:0,pc:0};function tot(){return save.cf+save.br+save.ic+save.bs+save.pc}
+try{var s=JSON.parse(localStorage.getItem('labdoor-game-v1')||'null');if(s&&typeof s==='object'){save.cf=+s.cf||0;save.br=+s.br||0;save.ic=+s.ic||0;save.pc=+s.pc||0;save.bs=+s.bs||0;save.pc=+s.pc||0}}catch(e){}
 function persist(){try{localStorage.setItem('labdoor-game-v1',JSON.stringify(save))}catch(e){}}
-var RANKS=[[0,'کارآموز'],[1,'کمک‌آزمایشگاه'],[3,'تکنسین'],[6,'مسئول بخش'],[9,'مدیر آزمایشگاه']];
+var RANKS=[[0,'کارآموز'],[1,'کمک‌آزمایشگاه'],[4,'تکنسین'],[9,'مسئول بخش'],[14,'مدیر آزمایشگاه']];
 function rank(){var r=RANKS[0][1],t=tot();RANKS.forEach(function(x){if(t>=x[0])r=x[1]});return r}
 function updStars(){$('#starN').textContent=fa(tot());try{$('#avBtn').title=rank()}catch(e){}}
 updStars();
@@ -418,12 +417,12 @@ function charSVG(o){
  return s;
 }
 function paintMe(){
- $('#face').innerHTML=charSVG(me);
+ var fc=$('#face');if(fc)fc.innerHTML=charSVG(me);
  $('#avBtn').innerHTML='<svg viewBox="-27 -99 54 54" shape-rendering="crispEdges" aria-hidden="true">'+charSVG(me).replace(/class="limb [a-zA-Z]+"/g,'')+'</svg>';
 }
-function makeCode(){try{return 'LD2-'+btoa(JSON.stringify({s:[save.cf,save.br,save.ic],m:K.map(function(k){return me[k]})}))}catch(e){return ''}}
+function makeCode(){try{return 'LD2-'+btoa(JSON.stringify({s:[save.cf,save.br,save.ic,save.bs,save.pc],m:K.map(function(k){return me[k]})}))}catch(e){return ''}}
 function readCode(t){try{t=String(t).trim();var p=t.slice(0,4);if(p!=='LD1-'&&p!=='LD2-')return false;var o=JSON.parse(atob(t.slice(4)));var s=o.s,m=o.m;if(!Array.isArray(s)||!Array.isArray(m))return false;
- save.cf=clamp(+s[0]||0,0,3);save.br=clamp(+s[1]||0,0,3);save.ic=clamp(+s[2]||0,0,3);persist();updStars();
+ save.cf=clamp(+s[0]||0,0,3);save.br=clamp(+s[1]||0,0,3);save.ic=clamp(+s[2]||0,0,3);save.bs=clamp(+s[3]||0,0,3);save.pc=clamp(+s[4]||0,0,3);persist();updStars();
  if(p==='LD1-')me=migrate1({skin:m[0],hair:m[1],hc:m[2],coat:m[3],gl:m[4]});else{var q={};K.forEach(function(k,i){q[k]=m[i]});me=sanitize(q)}
  hasChar=true;saveMe();paintMe();return true}catch(e){return false}}
 function saveMe(){try{localStorage.setItem('labdoor-char-v2',JSON.stringify(me))}catch(e){}}
@@ -458,7 +457,7 @@ function openChooser(){
  c.querySelector('#chRnd').addEventListener('click',function(){
   K.forEach(function(k){var a=[],i;for(i=0;i<GRK[k].len;i++)if(need(k,i)<=tot())a.push(i);
    if(['hat','glass','beard','ear','neck'].indexOf(k)>=0&&Math.random()<.55)draft[k]=0;else draft[k]=a[Math.floor(Math.random()*a.length)]});sTop=0;render()});
- c.querySelector('#chOk').addEventListener('click',function(){me=sanitize(draft);hasChar=true;saveMe();paintMe();$('#chooser').classList.remove('on')});
+ c.querySelector('#chOk').addEventListener('click',function(){me=sanitize(draft);hasChar=true;saveMe();paintMe();$('#chooser').classList.remove('on');if(pendingGo){var pg_=pendingGo;pendingGo=null;setTimeout(function(){go(pg_)},300)}});
  var sb=c.querySelector('.svb'),ta=sb.querySelector('textarea');
  c.querySelector('.lnk').addEventListener('click',function(){sb.hidden=!sb.hidden;ta.readOnly=true;ta.value=makeCode()});
  c.querySelector('.cp').addEventListener('click',function(){ta.readOnly=true;ta.value=makeCode();ta.select();try{navigator.clipboard.writeText(ta.value)}catch(e){}toast('کد کپی شد')});
@@ -469,8 +468,7 @@ function openChooser(){
 $('#avBtn').addEventListener('click',openChooser);
 
 /* ---------- walking & opening ---------- */
-var AISLE=180,curX=180,curY=590,busy=false;
-var STOPS={ic:{y:290,side:1},br:{y:290,side:-1},cf:{y:480,side:1},g2:{y:480,side:-1}};
+var AISLE=180,curX=180,curY=780,busy=false,curLab=null,pendingGo=null;
 function walkTo(x,y,cb){
  var w=$('#walker'),d=Math.abs(x-curX)+Math.abs(y-curY),dur=reduce?0:Math.max(.25,d/105);
  w.style.transitionDuration=dur+'s';w.classList.add('walking');
@@ -478,13 +476,26 @@ function walkTo(x,y,cb){
  setTimeout(function(){w.classList.remove('walking');cb()},dur*1000+40);
 }
 function go(id){
- if(busy)return;busy=true;var s=STOPS[id];
+ if(busy)return;busy=true;var s=curLab.devs[id];
  walkTo(AISLE,s.y,function(){walkTo(AISLE+16*s.side,s.y,function(){
-  setTimeout(function(){busy=false;if(id==='cf'||id==='br'||id==='ic')openBench(id);else toast('این دستگاه به‌زودی اضافه می‌شه')},reduce?0:220);
- })});
+  setTimeout(function(){busy=false;openBench(id)},reduce?0:220)})});
 }
-[['#hotC','cf'],['#hotB','br'],['#hotI','ic'],['#hotG2','g2']].forEach(function(p){var e=$(p[0]);e.addEventListener('click',function(){go(p[1])});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(p[1])}})});
-(function(){var x=$('#hotX');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}})})();
+function wireRoom(){
+ var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
+ var x=$('#hotX');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
+}
+var VER='12',loading={};
+function loadJS(src,cb){
+ if(loading[src]){loading[src].push(cb);return}loading[src]=[cb];
+ var s=document.createElement('script');s.src=src+'?v='+VER;
+ function fin(ok){var q=loading[src];delete loading[src];q.forEach(function(f){f(ok)})}
+ s.onload=function(){fin(true)};s.onerror=function(){fin(false)};document.head.appendChild(s);
+}
+function enterLab(id,cb){
+ function ready(){curLab=LD.labs[id];$('#roomWrap').innerHTML=curLab.room;wireRoom();paintMe();showScreen('room');if(cb)cb()}
+ if(LD.labs[id]){ready();return}
+ loadJS('lab-'+id+'.js',function(ok){if(ok&&LD.labs[id])ready();else toast('بارگذاری نشد. اینترنتت رو چک کن')});
+}
 
 var curApp=null,raf=0,lastT=0;
 function closeBench(){
@@ -496,8 +507,14 @@ function frame(now){
  raf=requestAnimationFrame(frame);
 }
 function openBench(id){
+ var d=curLab.devs[id];
+ function run(){var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;curApp=LD.dev[id](b);lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+ if(LD.dev[id]){run();return}
+ toast('در حال بارگذاری…');loadJS(d.f,function(ok){if(ok&&LD.dev[id])run();else toast('بارگذاری نشد. اینترنتت رو چک کن')});
+}
+function openBenchOld(id){
  var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;
- curApp=id==='cf'?centrifuge(b):(id==='ic'?incubator(b):bioreactor(b));
+ curApp=null;
  lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
 function head(b,title){
@@ -519,15 +536,21 @@ function showResult(html,btns){
  btns.forEach(function(b){var x=el('button','btn '+(b.cls||''));x.type='button';x.textContent=b.t;x.addEventListener('click',function(){$('#result').classList.remove('on');b.f()});bw.appendChild(x)});
  c.appendChild(bw);$('#result').classList.add('on');
 }
-var LAB=[{"id": "bio", "fa": "بیوتکنولوژی دارویی", "en": "BIOTECH", "c": "#2ec4a6", "on": 1}, {"id": "ana", "fa": "تجزیهٔ دارویی", "en": "ANALYSIS", "c": "#b46cf0", "on": 0}, {"id": "cli", "fa": "داروسازی بالینی", "en": "CLINICAL", "c": "#f2d03b", "on": 0}, {"id": "tox", "fa": "سم‌شناسی", "en": "TOXICOLOGY", "c": "#ef7a3a", "on": 0}, {"id": "med", "fa": "شیمی دارویی", "en": "MED CHEM", "c": "#4f8cff", "on": 0}, {"id": "phm", "fa": "فارماسیوتیکس", "en": "PHARMACEUTICS", "c": "#f06292", "on": 0}, {"id": "pgn", "fa": "فارماکوگنوزی", "en": "PHARMACOGNOSY", "c": "#7ac74f", "on": 0}, {"id": "pol", "fa": "فارماکولوژی", "en": "PHARMACOLOGY", "c": "#ef5b5b", "on": 0}];
+function pxDisc(cx,cy,r,p,fill){var s='',y,hw;for(y=-r;y<r;y+=p){var m=Math.abs(y+p/2);hw=Math.floor(Math.sqrt(Math.max(0,r*r-m*m))/p)*p;if(hw>0)s+='<rect x="'+(cx-hw)+'" y="'+(cy+y)+'" width="'+(2*hw)+'" height="'+p+'"'+(fill?' fill="'+fill+'"':'')+'/>'}return s}
+function lessonLink(href){var a=el('a','lesson','اتاق این دستگاه ←');a.href=href;return a}
+
+var AC=null;function beep(f,d,t,v){try{if(localStorage.getItem('labdoor-snd')==='0')return}catch(e){}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=v||.04;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+function css(id,t){if(document.getElementById('css-'+id))return;var s=document.createElement('style');s.id='css-'+id;s.textContent=t;document.head.appendChild(s)}
+window.LD=window.LD||{dev:{},labs:{}};LD.api={$:$,clamp:clamp,fa:fa,NS:NS,el:el,head:head,hint:hint,stepRow:stepRow,showResult:showResult,toast:toast,closeBench:closeBench,lessonLink:lessonLink,save:save,persist:persist,updStars:updStars,tot:tot,pxDisc:pxDisc,reduce:reduce,beep:beep,css:css};
+var LAB=[{"id": "bio", "fa": "بیوتکنولوژی دارویی", "en": "BIOTECH", "c": "#2ec4a6", "on": 1, "f": "lab-bio.js"}, {"id": "ana", "fa": "تجزیهٔ دارویی", "en": "ANALYSIS", "c": "#b46cf0", "on": 0}, {"id": "cli", "fa": "داروسازی بالینی", "en": "CLINICAL", "c": "#f2d03b", "on": 0}, {"id": "tox", "fa": "سم‌شناسی", "en": "TOXICOLOGY", "c": "#ef7a3a", "on": 0}, {"id": "med", "fa": "شیمی دارویی", "en": "MED CHEM", "c": "#4f8cff", "on": 0}, {"id": "phm", "fa": "فارماسیوتیکس", "en": "PHARMACEUTICS", "c": "#f06292", "on": 0}, {"id": "pgn", "fa": "فارماکوگنوزی", "en": "PHARMACOGNOSY", "c": "#7ac74f", "on": 0}, {"id": "pol", "fa": "فارماکولوژی", "en": "PHARMACOLOGY", "c": "#ef5b5b", "on": 0}];
 var DOORS={"bio": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#2ec4a6\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#77d9c5\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#218d78\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#fff3b0\"/><rect x=\"40\" y=\"34\" width=\"12\" height=\"4\" fill=\"#fff\"/><rect x=\"70\" y=\"50\" width=\"10\" height=\"6\" fill=\"#ffe27a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#218d78\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#2ec4a6\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#218d78\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#2ec4a6\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#77d9c5\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#77d9c5\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/></g><rect x=\"24\" y=\"144\" width=\"72\" height=\"4\" fill=\"#2ec4a6\" opacity=\".55\"/><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#5b3a1f\"/><g class=\"fl\"><rect x=\"2\" y=\"46\" width=\"10\" height=\"14\" fill=\"#ff9a2e\"/><rect x=\"4\" y=\"40\" width=\"6\" height=\"10\" fill=\"#ffd84a\"/></g><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#5b3a1f\"/><g class=\"fl\"><rect x=\"108\" y=\"46\" width=\"10\" height=\"14\" fill=\"#ff9a2e\"/><rect x=\"110\" y=\"40\" width=\"6\" height=\"10\" fill=\"#ffd84a\"/></g></svg>", "ana": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#59626e\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#9399a1\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#40474f\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#1f2c3b\"/><rect x=\"44\" y=\"40\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"48\" y=\"43\" width=\"6\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"54\" y=\"46\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"20\" fill=\"#c7ced6\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"3\" fill=\"#e6ebf0\"/><rect x=\"52\" y=\"80\" width=\"16\" height=\"12\" fill=\"#c7ced6\"/><rect x=\"56\" y=\"84\" width=\"8\" height=\"8\" fill=\"#59626e\"/><rect x=\"58\" y=\"100\" width=\"4\" height=\"6\" fill=\"#59626e\"/></g><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"2\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"108\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/></svg>", "cli": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#59626e\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#9399a1\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#40474f\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#1f2c3b\"/><rect x=\"44\" y=\"40\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"48\" y=\"43\" width=\"6\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"54\" y=\"46\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"20\" fill=\"#c7ced6\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"3\" fill=\"#e6ebf0\"/><rect x=\"52\" y=\"80\" width=\"16\" height=\"12\" fill=\"#c7ced6\"/><rect x=\"56\" y=\"84\" width=\"8\" height=\"8\" fill=\"#59626e\"/><rect x=\"58\" y=\"100\" width=\"4\" height=\"6\" fill=\"#59626e\"/></g><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"2\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"108\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/></svg>", "tox": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#59626e\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#9399a1\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#40474f\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#1f2c3b\"/><rect x=\"44\" y=\"40\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"48\" y=\"43\" width=\"6\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"54\" y=\"46\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"20\" fill=\"#c7ced6\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"3\" fill=\"#e6ebf0\"/><rect x=\"52\" y=\"80\" width=\"16\" height=\"12\" fill=\"#c7ced6\"/><rect x=\"56\" y=\"84\" width=\"8\" height=\"8\" fill=\"#59626e\"/><rect x=\"58\" y=\"100\" width=\"4\" height=\"6\" fill=\"#59626e\"/></g><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"2\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"108\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/></svg>", "med": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#59626e\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#9399a1\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#40474f\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#1f2c3b\"/><rect x=\"44\" y=\"40\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"48\" y=\"43\" width=\"6\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"54\" y=\"46\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"20\" fill=\"#c7ced6\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"3\" fill=\"#e6ebf0\"/><rect x=\"52\" y=\"80\" width=\"16\" height=\"12\" fill=\"#c7ced6\"/><rect x=\"56\" y=\"84\" width=\"8\" height=\"8\" fill=\"#59626e\"/><rect x=\"58\" y=\"100\" width=\"4\" height=\"6\" fill=\"#59626e\"/></g><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"2\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"108\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/></svg>", "phm": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#59626e\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#9399a1\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#40474f\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#1f2c3b\"/><rect x=\"44\" y=\"40\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"48\" y=\"43\" width=\"6\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"54\" y=\"46\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"20\" fill=\"#c7ced6\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"3\" fill=\"#e6ebf0\"/><rect x=\"52\" y=\"80\" width=\"16\" height=\"12\" fill=\"#c7ced6\"/><rect x=\"56\" y=\"84\" width=\"8\" height=\"8\" fill=\"#59626e\"/><rect x=\"58\" y=\"100\" width=\"4\" height=\"6\" fill=\"#59626e\"/></g><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"2\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"108\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/></svg>", "pgn": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#59626e\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#9399a1\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#40474f\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#1f2c3b\"/><rect x=\"44\" y=\"40\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"48\" y=\"43\" width=\"6\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"54\" y=\"46\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"20\" fill=\"#c7ced6\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"3\" fill=\"#e6ebf0\"/><rect x=\"52\" y=\"80\" width=\"16\" height=\"12\" fill=\"#c7ced6\"/><rect x=\"56\" y=\"84\" width=\"8\" height=\"8\" fill=\"#59626e\"/><rect x=\"58\" y=\"100\" width=\"4\" height=\"6\" fill=\"#59626e\"/></g><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"2\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"108\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/></svg>", "pol": "<svg viewBox=\"0 0 120 150\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><rect x=\"14\" y=\"6\" width=\"92\" height=\"138\" fill=\"#14202e\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"134\" fill=\"#7a4a24\"/><rect x=\"18\" y=\"10\" width=\"84\" height=\"4\" fill=\"#9a6a3a\"/><g class=\"leaf\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"128\" fill=\"#59626e\"/><rect x=\"22\" y=\"16\" width=\"76\" height=\"4\" fill=\"#9399a1\"/><rect x=\"22\" y=\"140\" width=\"76\" height=\"4\" fill=\"#40474f\"/><rect x=\"32\" y=\"26\" width=\"56\" height=\"38\" fill=\"#14202e\"/><rect x=\"36\" y=\"30\" width=\"48\" height=\"30\" fill=\"#1f2c3b\"/><rect x=\"44\" y=\"40\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"48\" y=\"43\" width=\"6\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"54\" y=\"46\" width=\"10\" height=\"3\" fill=\"#3d4a5a\"/><rect x=\"58\" y=\"30\" width=\"4\" height=\"30\" fill=\"#14202e\"/><rect x=\"36\" y=\"43\" width=\"48\" height=\"4\" fill=\"#14202e\"/><rect x=\"32\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"64\" y=\"72\" width=\"24\" height=\"56\" fill=\"#40474f\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"52\" fill=\"#59626e\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"66\" y=\"74\" width=\"20\" height=\"3\" fill=\"#9399a1\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"8\" fill=\"#ffd84a\"/><rect x=\"80\" y=\"96\" width=\"8\" height=\"2\" fill=\"#fff6b0\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"20\" fill=\"#c7ced6\"/><rect x=\"48\" y=\"92\" width=\"24\" height=\"3\" fill=\"#e6ebf0\"/><rect x=\"52\" y=\"80\" width=\"16\" height=\"12\" fill=\"#c7ced6\"/><rect x=\"56\" y=\"84\" width=\"8\" height=\"8\" fill=\"#59626e\"/><rect x=\"58\" y=\"100\" width=\"4\" height=\"6\" fill=\"#59626e\"/></g><rect x=\"4\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"2\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/><rect x=\"110\" y=\"64\" width=\"6\" height=\"34\" fill=\"#3a2a1a\"/><rect x=\"108\" y=\"56\" width=\"10\" height=\"6\" fill=\"#3b4450\"/></svg>"};
 /* ---------- lobby + screens ---------- */
 var screen='lobby';
 function showScreen(n){
  screen=n;$('#lobby').hidden=n!=='lobby';$('#roomWrap').hidden=n!=='room';
- $('#scrTitle').textContent=n==='lobby'?'Game Lab':'آزمایشگاه بیوتکنولوژی';
+ $('#scrTitle').textContent=n==='lobby'?'Game Lab':(curLab?curLab.title:'Game Lab');
  var bb=$('#backBtn');bb.textContent=n==='lobby'?'✕':'→';bb.setAttribute('aria-label',n==='lobby'?'بازگشت به آزمایشگاه اصلی':'بازگشت به لابی');
- if(n==='room'){curX=180;curY=590;var w=$('#walker');w.style.transitionDuration='0s';w.style.transform='translate(180px,590px)';busy=false}
+ if(n==='room'){curX=180;curY=curLab.sy;var w=$('#walker');w.style.transitionDuration='0s';w.style.transform='translate(180px,'+curLab.sy+'px)';busy=false}
  else closeBench();
 }
 $('#backBtn').addEventListener('click',function(e){if(screen==='room'){e.preventDefault();showScreen('lobby')}});
@@ -543,360 +566,18 @@ function buildLobby(){
   b.addEventListener('click',function(){
    if(!d.on){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');toast('آزمایشگاه '+d.fa+' هنوز خاموشه. به‌زودی روشن می‌شه');return}
    if(b.classList.contains('opening'))return;
-   b.classList.add('opening');setTimeout(function(){b.classList.remove('opening');showScreen('room')},reduce?0:620)});
+   b.classList.add('opening');setTimeout(function(){b.classList.remove('opening');enterLab(d.id)},reduce?0:620)});
   g.appendChild(b)});
 }
 
+function init(){
 paintMe();buildLobby();
-var hm=location.hash.match(/^#(cf|br|ic)$/);
-if(hm){showScreen('room');setTimeout(function(){if(!$('#chooser').classList.contains('on'))go(hm[1])},600)}else showScreen('lobby');
+var hm=location.hash.match(/^#(cf|br|ic|bs|pc)$/);
+if(hm){enterLab('bio',function(){setTimeout(function(){if($('#chooser').classList.contains('on'))pendingGo=hm[1];else go(hm[1])},600)})}else showScreen('lobby');
 if(!hasChar)setTimeout(openChooser,300);
-
-function pxDisc(cx,cy,r,p,fill){var s='',y,hw;for(y=-r;y<r;y+=p){var m=Math.abs(y+p/2);hw=Math.floor(Math.sqrt(Math.max(0,r*r-m*m))/p)*p;if(hw>0)s+='<rect x="'+(cx-hw)+'" y="'+(cy+y)+'" width="'+(2*hw)+'" height="'+p+'"'+(fill?' fill="'+fill+'"':'')+'/>'}return s}
-/* =============== CENTRIFUGE : balance puzzle =============== */
-function centrifuge(b){
- head(b,'سانتریفیوژ');
- var LV=[
-  {t:[14,14],bl:[],tip:'دو تا لولهٔ هم‌وزن رو روبه‌روی هم بذار.'},
-  {t:[12,12,12,12],bl:[],tip:'چهار تا لولهٔ برابر داری. هر لوله باید روبه‌روی یه لولهٔ هم‌وزن بیفته.'},
-  {t:[14,14,10],bl:[10,12],tip:'یه لوله جفت نداره. از لولهٔ آبی (آب) هم‌وزنش استفاده کن.'},
-  {t:[13,13,13],bl:[],tip:'سه تا لولهٔ برابر هم می‌تونه متعادل بشه. فکر کن چطوری.'},
-  {t:[15,15,9,12,12],bl:[9,11,15],tip:'چندتا جفت بساز و برای لولهٔ تنها یه لولهٔ آبی هم‌وزن پیدا کن.'}
- ];
- var S={lv:0,placed:[0,0,0,0,0,0],tray:[],sel:-1,mist:0,busy:false};
- var art=el('div','art'),i;
- var svg='<svg viewBox="0 0 300 300" direction="ltr" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="6" width="288" height="288" fill="#14202e"/><rect x="12" y="12" width="276" height="276" fill="#dfe6ee"/><rect x="12" y="12" width="276" height="6" fill="#fff"/><rect x="20" y="20" width="6" height="6" fill="#8a97a6"/><rect x="274" y="20" width="6" height="6" fill="#8a97a6"/><rect x="20" y="274" width="6" height="6" fill="#8a97a6"/><rect x="274" y="274" width="6" height="6" fill="#8a97a6"/>'+pxDisc(150,150,126,6,'#14202e')+pxDisc(150,150,120,6,'#2b343d')+'<g id="cfShake"><g id="rotor">'+pxDisc(150,150,108,6,'#14202e')+pxDisc(150,150,102,6,'#aab5c0')+pxDisc(144,144,70,6,'#bcc6cf')+pxDisc(150,150,18,6,'#14202e')+pxDisc(150,150,12,6,'#7d8894');
- for(i=0;i<6;i++){var a=i*Math.PI/3-Math.PI/2,x=Math.round(150+72*Math.cos(a)),y=Math.round(150+72*Math.sin(a));svg+='<g class="slot" data-i="'+i+'" style="cursor:pointer">'+pxDisc(x,y,26,4,'#14202e')+pxDisc(x,y,22,4,'#3a444e')+'<g class="tb" fill="#c4443a" opacity="0">'+pxDisc(x,y,18,4)+'</g><rect x="'+(x-4)+'" y="'+(y-14)+'" width="8" height="4" fill="#fff" opacity=".35"/><text class="tw" x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" stroke="#14202e" stroke-width="3" paint-order="stroke" font-family="Vazirmatn,Tahoma,sans-serif"></text><rect class="tbadd" x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24" fill="none" stroke="#9fd0e0" stroke-width="3" stroke-dasharray="4 4"/></g>'}
- svg+='</g></g></svg>';art.innerHTML=svg;b.appendChild(art);
- var mission=el('div','mission','');b.appendChild(mission);
- var bar=el('div','bar','<i id="balI"></i>');b.appendChild(bar);
- b.appendChild(el('div','barlab','<span>میزان تعادل</span><span id="balT"></span>'));
- var hs=hint();b.appendChild(hs.box);
- var tray=el('div','tray');b.appendChild(tray);
- var bt=el('div','btns');var bSp=el('button','btn go');bSp.type='button';bSp.textContent='بچرخان';var bCl=el('button','btn alt');bCl.type='button';bCl.textContent='خالی کردن روتور';bt.appendChild(bSp);bt.appendChild(bCl);b.appendChild(bt);
- b.appendChild(lessonLink('centrifuge.html'));
- var slots=art.querySelectorAll('.slot'),rotor=art.querySelector('#rotor'),shake=art.querySelector('#cfShake');
- var uid=0;
- function load(k){
-  S.lv=k;S.placed=[0,0,0,0,0,0];S.sel=-1;S.busy=false;S.tray=[];
-  LV[k].t.forEach(function(w){S.tray.push({id:++uid,w:w,k:'s'})});LV[k].bl.forEach(function(w){S.tray.push({id:++uid,w:w,k:'w'})});
-  mission.innerHTML='<b>مرحلهٔ '+fa(k+1)+' از '+fa(LV.length)+':</b> لوله‌ها رو تو روتور بچین تا دستگاه <b>متعادل</b> بشه. قرمز یعنی نمونهٔ خون و آبی یعنی لولهٔ آب برای متعادل کردن. '+LV[k].tip;
-  render();
- }
- function imb(){var x=0,y=0,n=0;S.placed.forEach(function(t,k){if(t){n++;var a=k*Math.PI/3-Math.PI/2;x+=t.w*Math.cos(a);y+=t.w*Math.sin(a)}});return {v:Math.hypot(x,y),n:n}}
- function render(){
-  slots.forEach(function(g,k){var t=S.placed[k];g.querySelector('.tb').setAttribute('opacity',t?1:0);g.querySelector('.tb').setAttribute('fill',t&&t.k==='w'?'#3fa7d6':'#c4443a');g.querySelector('.tw').textContent=t?fa(t.w):'';g.querySelector('.tbadd').setAttribute('opacity',(!t&&S.sel>=0)?1:0)});
-  tray.textContent='';
-  if(!S.tray.length)tray.appendChild(el('span','empty','همهٔ لوله‌ها تو روتورن'));
-  S.tray.forEach(function(t){var x=el('button','tt'+(t.k==='w'?' w':''));x.type='button';x.textContent=fa(t.w);x.setAttribute('aria-pressed',S.sel===t.id?'true':'false');x.setAttribute('aria-label','لوله '+fa(t.w)+' گرم');x.addEventListener('click',function(){if(S.busy)return;S.sel=S.sel===t.id?-1:t.id;render()});tray.appendChild(x)});
-  var m=imb(),ok=m.n>=2&&m.v<.6;
-  var pct=m.n<2?0:Math.round(clamp(1-m.v/10,0,1)*100);
-  var bi=$('#balI');bi.style.width=pct+'%';bi.style.background=ok?'var(--good)':'var(--coral)';$('#balT').textContent=m.n<2?'—':fa(pct)+'٪';
-  if(m.n<2)hs.set('','لوله‌ها رو از پایین انتخاب کن و روی یه جای روتور بزن.');
-  else if(ok)hs.set('good','متعادله. حالا دستگاه رو بچرخون.');
-  else hs.set('warn','عدم تعادل حدود '+fa(Math.round(m.v*10)/10)+' گرمه. وزن‌های روبه‌روی هم باید برابر باشن.');
- }
- slots.forEach(function(g,k){g.addEventListener('click',function(){
-  if(S.busy)return;
-  if(S.placed[k]){S.tray.push(S.placed[k]);S.placed[k]=0;render();return}
-  if(S.sel<0){toast('اول یه لوله از پایین انتخاب کن');return}
-  var idx=S.tray.findIndex(function(t){return t.id===S.sel});if(idx<0)return;
-  S.placed[k]=S.tray.splice(idx,1)[0];S.sel=-1;render()})});
- bCl.addEventListener('click',function(){if(S.busy)return;S.placed.forEach(function(t,k){if(t){S.tray.push(t);S.placed[k]=0}});S.sel=-1;render()});
- bSp.addEventListener('click',function(){
-  if(S.busy)return;var m=imb();if(m.n<2){toast('حداقل دو تا لوله تو روتور بذار');return}
-  S.busy=true;var ok=m.v<.6;rotor.classList.add('spin');rotor.style.setProperty('--d','.35s');
-  if(!ok){shake.classList.add('shake');setTimeout(function(){rotor.classList.remove('spin');shake.classList.remove('shake');S.mist++;S.busy=false;
-   showResult('<h2>دستگاه لرزید و وایساد</h2><p>عدم تعادل حدود <b>'+fa(Math.round(m.v*10)/10)+'</b> گرم بود. تو دستگاه واقعی این می‌تونه به روتور و یاتاقان آسیب بزنه. لوله‌های روبه‌روی هم رو هم‌وزن کن.</p>',[{t:'دوباره امتحان کن',cls:'alt',f:function(){}}])},1100);return}
-  setTimeout(function(){rotor.classList.remove('spin');S.busy=false;
-   if(S.lv<LV.length-1){showResult('<h2>متعادل شد!</h2><p>دستگاه نرم و بدون لرزش چرخید. بریم مرحلهٔ بعد.</p>',[{t:'مرحلهٔ بعد',f:function(){load(S.lv+1)}}])}
-   else{var st=S.mist<=1?3:(S.mist<=3?2:1);save.cf=Math.max(save.cf,st);persist();updStars();
-    showResult('<h2>همهٔ مرحله‌ها تموم شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>تعداد خطاها: '+fa(S.mist)+'. درست چیدنِ لوله‌ها یکی از مهم‌ترین مهارت‌های کار با سانتریفیوژه.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;load(0)}},{t:'بازگشت به اتاق',f:closeBench}])}},1700);
- });
- load(0);
- return {};
 }
-
-function lessonLink(href){var a=el('a','lesson','اتاق این دستگاه ←');a.href=href;return a}
-
-/* =============== BIOREACTOR : control-room game =============== */
-function bioreactor(b){
- head(b,'بیوراکتور');
- var DUR=40,nf1=new Intl.NumberFormat('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1});
- var G={ph:{min:6,max:8,lo:6.8,hi:7.3},T:{min:28,max:46,lo:35.5,hi:38.5},DO:{min:0,max:100,lo:30,hi:70}};
- var S={ph:7.0,T:37,DO:50,health:1,t:0,state:'run',inz:0,evT:4,evL:0,t0:0};
- var art=el('div','art');
- art.innerHTML='<div class="ev" id="ev"></div><svg viewBox="0 0 300 250" direction="ltr" shape-rendering="crispEdges" aria-hidden="true"><defs><clipPath id="vc"><rect x="90" y="60" width="120" height="168"/></clipPath></defs><rect x="60" y="238" width="180" height="6" fill="#0f2a4a" opacity=".25"/><rect x="128" y="0" width="44" height="38" fill="#14202e"/><rect x="132" y="4" width="36" height="30" fill="#4d5a66"/><rect x="132" y="4" width="36" height="4" fill="#6b7a88"/><rect x="144" y="34" width="12" height="26" fill="#14202e"/><rect x="146" y="34" width="8" height="26" fill="#8d99a6"/><rect x="72" y="40" width="156" height="24" fill="#14202e"/><rect x="76" y="44" width="148" height="16" fill="#8d99a6"/><rect x="76" y="44" width="148" height="4" fill="#aab5c0"/><rect x="228" y="72" width="17" height="84" fill="#14202e"/><rect x="232" y="76" width="9" height="76" fill="#8d99a6"/><rect x="82" y="56" width="136" height="176" fill="#14202e"/><rect x="86" y="52" width="128" height="184" fill="#14202e"/><rect x="86" y="60" width="128" height="168" fill="#dff0f8"/><rect x="90" y="56" width="120" height="176" fill="#dff0f8"/><g clip-path="url(#vc)"><rect id="liq" x="86" y="84" width="128" height="150" fill="#e0704a"/><rect x="86" y="204" width="128" height="30" fill="#000" opacity=".12"/><g id="bubs"></g><g id="cells"></g></g><rect x="148" y="60" width="4" height="146" fill="#14202e"/><rect id="b1" x="120" y="202" width="60" height="9" fill="#aab5c0" stroke="#14202e" stroke-width="3"/><rect id="b2" x="126" y="184" width="48" height="8" fill="#aab5c0" stroke="#14202e" stroke-width="3"/><rect x="94" y="66" width="6" height="150" fill="#fff" opacity=".5"/></svg>';
- b.appendChild(art);
- var cells=art.querySelector('#cells'),bubs=art.querySelector('#bubs'),i,cl=[],bb=[];
- for(i=0;i<24;i++){var c=document.createElementNS(NS,'rect');c.setAttribute('width',4);c.setAttribute('height',4);c.setAttribute('opacity','.95');cells.appendChild(c);cl.push({e:c,x:98+Math.random()*104,y:100+Math.random()*120,p:Math.random()*6})}
- for(i=0;i<14;i++){var u=document.createElementNS(NS,'rect');var bs=4+Math.round(Math.random()*2)*2;u.setAttribute('width',bs);u.setAttribute('height',bs);u.setAttribute('fill','none');u.setAttribute('stroke','#fff');u.setAttribute('stroke-width','2');bubs.appendChild(u);bb.push({e:u,x:110+Math.random()*80,y:230*Math.random()+60,v:30+Math.random()*30})}
- b.appendChild(el('div','mission','<b>ماموریت:</b> تو مسئول اتاق کنترلی. ۴۰ ثانیه مراقب دستگاه باش و نذار pH و دما و اکسیژن از ناحیهٔ <b>سبز</b> بیرون برن. وسطش اتفاق‌های ناگهانی میفته، پس سریع باش!'));
- var gs=el('div','gauges');
- var defs=[['pH','ph','باز ↑','اسید ↓',.2],['دما','T','گرمکن ↑','خنک‌کن ↓',1],['اکسیژن','DO','هوا ↑','هوا ↓',10]],els={};
- defs.forEach(function(d){
-  var g=G[d[1]],c=el('div','gc','<div class="gn"></div><div class="gt"><i class="band"></i><b class="mk"></b></div><div class="gv"></div>');
-  c.querySelector('.gn').textContent=d[0];
-  var band=c.querySelector('.band');band.style.bottom=((g.lo-g.min)/(g.max-g.min)*100)+'%';band.style.height=((g.hi-g.lo)/(g.max-g.min)*100)+'%';
-  var up=el('button','act',d[2]),dn=el('button','act o',d[3]);up.type=dn.type='button';
-  up.addEventListener('click',function(){if(S.state==='run')S[d[1]]+=d[4]});dn.addEventListener('click',function(){if(S.state==='run')S[d[1]]-=d[4]});
-  c.appendChild(up);c.appendChild(dn);gs.appendChild(c);els[d[1]]={mk:c.querySelector('.mk'),v:c.querySelector('.gv')};
- });
- b.appendChild(gs);
- b.appendChild(el('div','bar','<i id="tm" style="background:var(--blue)"></i>'));b.appendChild(el('div','barlab','<span>زمان</span><span id="tmT"></span>'));
- b.appendChild(el('div','bar','<i id="hl" style="background:var(--coral)"></i>'));b.appendChild(el('div','barlab','<span>سلامت سلول‌ها</span><span id="hlT"></span>'));
- b.appendChild(lessonLink('bioreactor.html'));
- var EV=[['سلول‌ها تند رشد کردن و اکسیژن زود تموم شد!','DO',-25],['گرمای هم‌زن دما رو بالا برد!','T',2.2],['سلول‌ها کلی اسید ساختن!','ph',-.45],['هوای اتاق سرد شد و دما اومد پایین!','T',-2],['پمپ هوا کند شد و اکسیژن افتاد!','DO',-18],['یه ماده قلیایی وارد شد و pH رفت بالا!','ph',.4]];
- function inz(k){return S[k]>=G[k].lo&&S[k]<=G[k].hi}
- function fin(win){
-  S.state=win?'win':'dead';var fr=S.inz/DUR;
-  if(win){var st=fr>=.75?3:(fr>=.5?2:1);save.br=Math.max(save.br,st);persist();updStars();
-   showResult('<h2>ماموریت تمام شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>'+fa(Math.round(fr*100))+'٪ از زمان هر سه عدد تو ناحیهٔ سبز بود. اپراتور خوب با آلارم‌ها سریع کار می‌کنه.</p>',[{t:'دوباره',cls:'alt',f:restart},{t:'بازگشت به اتاق',f:closeBench}])}
-  else showResult('<h2>سلول‌ها مردند</h2><p>کلی وقت شرایط خوب نبود. هر وقت یه عدد از ناحیهٔ سبز زد بیرون، سریع با دکمه‌های همون ستون برش گردون.</p>',[{t:'دوباره',cls:'alt',f:restart},{t:'بازگشت به اتاق',f:closeBench}]);
- }
- function restart(){S.ph=7;S.T=37;S.DO=50;S.health=1;S.t=0;S.inz=0;S.evT=4;S.evL=0;S.state='run'}
- function tick(dt){
-  if(S.state==='run'){
-   S.t+=dt;S.ph-=.02*dt;S.T+=(28-S.T)*.02*dt;S.DO-=1.6*dt;
-   S.evT-=dt;if(S.evT<=0){var e=EV[Math.floor(Math.random()*EV.length)];S[e[1]]+=e[2];$('#ev').textContent=e[0];$('#ev').classList.add('on');S.evL=3;S.evT=6+Math.random()*3}
-   if(S.evL>0){S.evL-=dt;if(S.evL<=0)$('#ev').classList.remove('on')}
-   ['ph','T','DO'].forEach(function(k){S[k]=clamp(S[k],G[k].min,G[k].max)});
-   var bad=(!inz('ph'))+(!inz('T'))+(!inz('DO'));
-   if(!bad)S.inz+=dt;
-   S.health=clamp(S.health+(bad?-.05*bad:.025)*dt,0,1);
-   if(S.health<=0)fin(false);else if(S.t>=DUR)fin(true);
-  }
-  ['ph','T','DO'].forEach(function(k){var g=G[k],e=els[k];e.mk.style.bottom=((S[k]-g.min)/(g.max-g.min)*100)+'%';e.mk.className='mk'+(inz(k)?'':' bad');e.v.textContent=k==='DO'?fa(Math.round(S[k])):nf1.format(S[k])});
-  $('#tm').style.width=Math.round(S.t/DUR*100)+'%';$('#tmT').textContent=fa(Math.max(0,Math.ceil(DUR-S.t)))+' ثانیه';
-  $('#hl').style.width=Math.round(S.health*100)+'%';$('#hlT').textContent=fa(Math.round(S.health*100))+'٪';
-  var hp=S.health>.5,rt=S.state==='run';S.t0+=dt;
-  art.querySelector('#liq').setAttribute('fill',hp?'#e0704a':'#9a6a5a');
-  var w1=Math.round((16+44*Math.abs(Math.cos(S.t0*9)))/4)*4;art.querySelector('#b1').setAttribute('width',w1);art.querySelector('#b1').setAttribute('x',150-w1/2);
-  var w2=Math.round((12+36*Math.abs(Math.sin(S.t0*9)))/4)*4;art.querySelector('#b2').setAttribute('width',w2);art.querySelector('#b2').setAttribute('x',150-w2/2);
-  cl.forEach(function(c){c.p+=dt*2;c.e.setAttribute('x',Math.round((c.x+Math.sin(c.p)*6)/2)*2);c.e.setAttribute('y',Math.round((c.y+Math.cos(c.p*1.3)*6)/2)*2);c.e.setAttribute('fill',hp?'#fff6d6':'#8b7a6a')});
-  var nb=Math.round(S.DO/100*bb.length);
-  bb.forEach(function(u,k){if(k<nb){u.y-=u.v*dt;if(u.y<86){u.y=226;u.x=110+Math.random()*80}u.e.setAttribute('x',Math.round(u.x/2)*2);u.e.setAttribute('y',Math.round(u.y/2)*2);u.e.setAttribute('opacity','1')}else u.e.setAttribute('opacity','0')});
- }
- return {tick:tick};
-}
-
-/* =============== INCUBATOR : night-shift arcade =============== */
-function incubator(b){
- head(b,'انکوباتور');
- var nf1=new Intl.NumberFormat('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1}),nfE=new Intl.NumberFormat('en',{minimumFractionDigits:1,maximumFractionDigits:1});
- var SPEC=[
-  {n:'سلول‌های انسانی',T:37,C:5,cell:1,W:1,col:'#fff2c4',d:'سلول‌های انسانی مثل بدن خودمون دمای ۳۷ و گاز CO₂ می‌خوان، و تشت آب جلوی خشک‌شدن محیطشون رو می‌گیره.',fact:'محیط کشت سلول‌های انسانی با CO₂ رنگش رو نگه می‌داره: کم باشه بنفش‌صورتی می‌شه و زیاد باشه زرد.'},
-  {n:'باکتری E. coli',T:37,C:0,cell:0,W:0,col:'#d8f56a',d:'باکتری رودهٔ آدمه. دمای بدن رو دوست داره و CO₂ اضافه نمی‌خواد.',fact:'E. coli تو دمای بدن تو حدود ۲۰ دقیقه دو برابر می‌شه. برای همین تند رشد می‌کنه.'},
-  {n:'مخمر نان',T:30,C:0,cell:0,W:0,col:'#fff0d0',d:'مخمر نون تو هوای خنک‌تر از بدن راحت‌تره و CO₂ اضافه نمی‌خواد.',fact:'مخمر نون حدود ۳۰ درجه از همه راحت‌تره. گرم‌تر که بشه رشدش کند می‌شه.'}
- ];
- var LV=[
-  {sp:0,show:3,time:36,rate:5.4,gi:6.5,gs:17,ev:14,swarm:0,sw:0},
-  {sp:1,show:2,time:33,rate:6.0,gi:5,gs:22,ev:11,swarm:0,sw:0},
-  {sp:2,show:1,time:33,rate:6.2,gi:4.4,gs:25,ev:10,swarm:1,sw:3},
-  {sp:-1,show:0,time:34,rate:6.0,gi:3.8,gs:29,ev:8.5,swarm:1,sw:4}
- ];
- var NL=LV.length,TX=119,TY=116;
- var S={lv:0,lives:3,hinted:false,pick:null,phase:'setup'};
- var snd=true;try{snd=localStorage.getItem('labdoor-snd')!=='0'}catch(e){}
- var AC=null;
- function beep(f,d,t,v){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=v||.035;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
-
- var hud=el('div','ichud','<span class="lvn"></span><button class="snd" type="button"></button><span class="hearts"></span>');
- b.appendChild(hud);
- var sndB=hud.querySelector('.snd');function sndT(){sndB.textContent=snd?'صدا: روشن':'صدا: خاموش'}sndT();
- sndB.addEventListener('click',function(){snd=!snd;try{localStorage.setItem('labdoor-snd',snd?'1':'0')}catch(e){}sndT();beep(660,.08)});
-
- var art=el('div','art');
- art.innerHTML='<div class="ev" id="icev"></div><svg id="icsv" viewBox="0 0 300 210" direction="ltr" shape-rendering="crispEdges" aria-hidden="true">'
-  +'<rect x="30" y="8" width="240" height="196" fill="#14202e"/><rect x="34" y="12" width="232" height="188" fill="#dfe6ee"/><rect x="34" y="12" width="232" height="4" fill="#fff"/>'
-  +'<rect x="44" y="24" width="150" height="164" fill="#14202e"/><rect x="48" y="28" width="142" height="156" fill="#a9d4ea"/><rect id="icAura" x="48" y="28" width="142" height="156" fill="#fff" opacity="0"/>'
-  +'<rect x="48" y="66" width="142" height="4" fill="#14202e"/><rect x="48" y="150" width="142" height="5" fill="#14202e"/><rect id="icTray" x="52" y="172" width="134" height="8" fill="#3fa7d6" opacity="0"/>'
-  +'<rect x="202" y="24" width="56" height="52" fill="#14202e"/><rect x="205" y="27" width="50" height="46" fill="#0a1620"/>'
-  +'<text id="icT" x="230" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#5be3d0" font-family="Silkscreen,Courier New,monospace" direction="ltr" style="unicode-bidi:isolate">30.0°</text><text x="230" y="56" text-anchor="middle" font-size="8" fill="#f6c453" opacity=".8" font-family="Silkscreen,Courier New,monospace" direction="ltr">CO2</text>'
-  +'<text id="icC" x="230" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#f6c453" font-family="Silkscreen,Courier New,monospace" direction="ltr" style="unicode-bidi:isolate">2.0%</text>'
-  +'<rect x="204" y="92" width="54" height="6" fill="#aab6c2"/><rect x="204" y="104" width="54" height="6" fill="#aab6c2"/><rect x="204" y="116" width="54" height="6" fill="#aab6c2"/>'
-  +'<rect x="204" y="150" width="12" height="12" fill="#3fb56b" id="icLed"/><rect x="220" y="150" width="12" height="12" fill="#6b7380"/>'
-  +'<rect x="196" y="40" width="4" height="80" fill="#14202e"/>'
-  +'<g id="icFl"></g><g id="icCells"></g><g id="icGerms"></g><g id="icFx"></g>'
-  +'<text id="icCb" x="8" y="30" font-size="20" font-weight="800" fill="#f6c453" stroke="#14202e" stroke-width="4" paint-order="stroke" font-family="Vazirmatn,Tahoma,sans-serif" direction="ltr"></text>'
-  +'<text id="icBig" x="119" y="118" text-anchor="middle" font-size="46" font-weight="800" fill="#f6c453" stroke="#14202e" stroke-width="6" paint-order="stroke" font-family="Vazirmatn,Tahoma,sans-serif" direction="rtl"></text></svg>';
- b.appendChild(art);
- var svg=art.querySelector('#icsv'),gFl=svg.querySelector('#icFl'),gCe=svg.querySelector('#icCells'),gGe=svg.querySelector('#icGerms'),gFx=svg.querySelector('#icFx');
- var tAura=svg.querySelector('#icAura'),tTray=svg.querySelector('#icTray'),tT=svg.querySelector('#icT'),tC=svg.querySelector('#icC'),tCb=svg.querySelector('#icCb'),tBig=svg.querySelector('#icBig'),led=svg.querySelector('#icLed'),evB=art.querySelector('#icev');
-
- function R(p,x,y,w,h,f){var r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);p.appendChild(r);return r}
- /* pixel flask */
- var med=[],cells=[],FB=148,NW=[12,12,12,12],BW=[18,24,30,36,42,46,50,52,54],FT=FB-61;
- (function(){
-  var y=FT,rows=[],i;NW.forEach(function(w){rows.push([w,4])});BW.forEach(function(w){rows.push([w,5])});
-  R(gFl,TX-9,FT-5,18,6,'#14202e');R(gFl,TX-7,FT-4,14,4,'#596673');
-  var yy=FT;rows.forEach(function(r){R(gFl,TX-r[0]/2-2,yy,r[0]+4,r[1],'#14202e');yy+=r[1]});
-  yy=FT;rows.forEach(function(r,k){var inM=k>=NW.length+3;var e=R(gFl,TX-r[0]/2,yy,r[0],r[1],inM?'#e04a38':'#f4fbff');if(inM){med.push(e);}else e.setAttribute('opacity','.9');yy+=r[1]});
-  var mr=[];yy=FT;rows.forEach(function(r,k){if(k>=NW.length+3)mr.push([TX-r[0]/2,yy,r[0],r[1]]);yy+=r[1]});
-  for(i=0;i<64;i++){var q=mr[Math.floor(Math.random()*mr.length)];var x=Math.round((q[0]+2+Math.random()*(q[2]-7))/3)*3,y2=Math.round((q[1]+Math.random()*(q[3]-2))/1)+0;
-   var c=R(gCe,x,y2,3,3,'#fff2c4');c.setAttribute('opacity','0');cells.push(c)}
-  R(gFl,TX-20,FB,40,2,'rgba(0,0,0,.25)');
- })();
-
- /* germs */
- var GP=['.xxxxx.','xxxxxxx','xwoxwox','xxxxxxx','.xxxxx.','x.x.x.x'];
- function germEl(col){
-  var g=document.createElementNS(NS,'g');g.setAttribute('class','gm');
-  var hit=document.createElementNS(NS,'circle');hit.setAttribute('r','30');hit.setAttribute('fill','rgba(0,0,0,0)');g.appendChild(hit);
-  var inner=document.createElementNS(NS,'g');inner.setAttribute('transform','translate(-10.5,-9)');
-  GP.forEach(function(row,j){for(var i=0;i<7;i++){var ch=row[i];if(ch==='.')continue;R(inner,i*3,j*3,3,3,ch==='x'?col:(ch==='w'?'#fff':'#14202e'))}});
-  g.appendChild(inner);return g;
- }
- var G=[],P=[];
- function spark(x,y,col){for(var i=0;i<8;i++){var a=Math.random()*6.28,v=40+Math.random()*60;P.push({e:R(gFx,x,y,3,3,col),x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.45})}}
- function spawn(fast,side){
-  var s=side==null?Math.floor(Math.random()*4):side,x,y;
-  if(s===0){x=-14;y=20+Math.random()*170}else if(s===1){x=314;y=20+Math.random()*170}else if(s===2){x=20+Math.random()*260;y=-14}else{x=20+Math.random()*260;y=224}
-  var e=germEl(fast?'#b46cf0':'#4fbf4a');gGe.appendChild(e);
-  var o={e:e,x:x,y:y,sp:L.gs*(fast?1.5:1)*(.9+Math.random()*.25),ph:Math.random()*6,fast:fast,dead:false};
-  e.addEventListener('pointerdown',function(ev){ev.preventDefault();ev.stopPropagation();killG(o)});
-  G.push(o);
- }
- function killG(o){
-  if(o.dead||S.phase!=='run')return;o.dead=true;
-  gGe.removeChild(o.e);spark(o.x,o.y,o.fast?'#b46cf0':'#4fbf4a');spark(o.x,o.y,'#fff');
-  S.kills++;S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);S.g=Math.min(100,S.g+1*Math.min(S.combo,5));
-  beep(520+Math.min(S.combo,8)*70,.09,'square');
- }
-
- /* UI */
- var mission=el('div','mission','');b.appendChild(mission);
- function mt(lab,cl,col){var m=el('div','mt','<span>'+lab+'</span><div class="bar"><i style="background:'+col+'"></i></div><b></b>');return {box:m,bar:m.querySelector('i'),t:m.querySelector('b')}}
- var mG=mt('رشد کشت','','var(--good)'),mK=mt('آلودگی','','var(--coral)'),mTm=mt('زمان','','var(--blue)');
- b.appendChild(mG.box);b.appendChild(mK.box);b.appendChild(mTm.box);
- var ui=el('div','ui');b.appendChild(ui);
- var rT=stepRow('دما',function(){if(S.phase!=='over'){S.T=clamp(Math.round(S.T)-1,20,45);beep(300,.04)}},function(){if(S.phase!=='over'){S.T=clamp(Math.round(S.T)+1,20,45);beep(360,.04)}});
- var rC=stepRow('گاز CO₂',function(){if(S.phase!=='over'){S.C=clamp(Math.round(S.C)-1,0,10);beep(300,.04)}},function(){if(S.phase!=='over'){S.C=clamp(Math.round(S.C)+1,0,10);beep(360,.04)}});
- var rW=el('div','row','<span class="nm">تشت آب (رطوبت)</span><button class="pm" type="button" style="width:auto;padding:0 16px;font-size:15px">خاموش</button>');
- var wb=rW.querySelector('button');wb.addEventListener('click',function(){if(S.phase!=='over'){S.W=!S.W;beep(420,.05)}});
- [rT.row,rC.row,rW].forEach(function(r){r.style.margin='8px 16px 0';ui.appendChild(r)});
- var bt=el('div','btns');bt.style.gridTemplateColumns='1fr';var goB=el('button','btn go');goB.type='button';goB.textContent='شروع شیفت ▶';
- var hintB=el('button','btn alt');hintB.type='button';hintB.textContent='سرنخ می‌خوام (یه ستاره کم می‌شه)';
- bt.appendChild(goB);bt.appendChild(hintB);ui.appendChild(bt);
- var hs=hint();b.appendChild(hs.box);
- b.appendChild(lessonLink('incubator.html'));
-
- var L,sp;
- function medCol(){
-  if(S.k>=55)return '#a8b84e';
-  if(!sp.cell)return sp.n.indexOf('مخمر')>=0?'#f2dfa0':'#f0e08a';
-  return S.C<sp.C-1.2?'#d6459a':(S.C>sp.C+1.2?'#e8c030':'#e04a38');
- }
- function hearts(){var h='';for(var i=0;i<3;i++)h+=i<S.lives?'♥':'<i>♥</i>';hud.querySelector('.hearts').innerHTML=h}
- function load(){
-  L=LV[S.lv];
-  if(L.sp<0){if(!S.pick)S.pick=Math.floor(Math.random()*3);sp=SPEC[S.pick]}else sp=SPEC[L.sp];
-  G.forEach(function(o){if(o.e.parentNode)o.e.parentNode.removeChild(o.e)});G=[];
-  S.phase='setup';S.T=30;S.C=2;S.W=false;S.g=0;S.k=0;S.t=0;S.combo=0;S.maxCombo=0;S.kills=0;S.hits=0;S.okT=0;S.okC=0;S.evT=9;S.evL=0;S.gT=5;S.swarmDone=false;S.cd=0;S.bigT=0;S.shownC='';S.shownN=-1;
-  hud.querySelector('.lvn').textContent='مرحلهٔ '+fa(S.lv+1)+' از '+fa(NL);hearts();
-  tBig.textContent='';tCb.textContent='';evB.classList.remove('on');led.setAttribute('fill','#3fb56b');
-  var info;
-  if(L.show===3)info='اعداد مناسب: دما '+fa(sp.T)+'° ، CO₂ '+fa(sp.C)+'٪ ، تشت آب '+(sp.W?'روشن':'لازم نیست')+'.';
-  else if(L.show===2)info='یه سرنخ: دمای مناسبش '+fa(sp.T)+'° ه. CO₂ و تشت آب رو خودت حدس بزن.';
-  else if(L.show===1)info='این بار عدد بهت نمی‌دم! از توضیح بالا حدس بزن.';
-  else info='مرحلهٔ آخره و بدون سرنخ. هر چی از صفحهٔ انکوباتور یادت مونده به کار ببر.';
-  mission.innerHTML='<b>سفارش شب‌شیفت:</b> '+sp.n+' رو کشت بده. '+sp.d+'<br>'+info+'<br><b>حواست باشه:</b> وسط شیفت میکروب‌های سبز از بیرون می‌آن، روشون بزن تا نابود شن! گاهی هم دما یا گاز می‌پره، درستش کن.';
-  mission.hidden=false;mG.box.hidden=mK.box.hidden=mTm.box.hidden=false;
-  bt.hidden=false;goB.hidden=false;hintB.hidden=L.show>=2;
-  hs.set('','اول دما و گاز و تشت آب رو تنظیم کن، بعد «شروع شیفت» رو بزن. شیفت که شروع شد دیگه وقت نیست!');
-  S.shownC='';paint(true);
- }
- goB.addEventListener('click',function(){if(S.phase!=='setup')return;S.phase='cd';S.cd=3;mission.hidden=true;bt.hidden=true;hs.set('','');beep(440,.1)});
- hintB.addEventListener('click',function(){S.hinted=true;hs.set('warn','سرنخ: دما '+fa(sp.T)+'° ، CO₂ '+fa(sp.C)+'٪ ، تشت آب '+(sp.W?'روشن':'لازم نیست')+'.');hintB.hidden=true});
-
- function paint(force){
-  var Td=Math.round(S.T*10)/10,Cd=Math.round(S.C*10)/10;
-  rT.val.textContent=nf1.format(S.T)+' °C';rC.val.textContent=nf1.format(S.C)+'٪';wb.textContent=S.W?'روشن':'خاموش';
-  tT.textContent=nfE.format(S.T)+'°';tC.textContent=nfE.format(S.C)+'%';
-  tTray.setAttribute('opacity',S.W?.85:0);
-  var dT=S.T-sp.T;tAura.setAttribute('fill',dT<-2?'#4a8cff':'#ff8a3c');tAura.setAttribute('opacity',Math.abs(dT)>2?Math.min(.4,(Math.abs(dT)-2)*.08+.12):0);
-  var mc=medCol();if(mc!==S.shownC||force){S.shownC=mc;med.forEach(function(e){e.setAttribute('fill',mc)})}
-  var n=Math.floor(S.g/100*cells.length);if(n!==S.shownN||force){S.shownN=n;cells.forEach(function(c,i){c.setAttribute('opacity',i<n?1:0);c.setAttribute('fill',S.k>=55?'#6b7a2a':sp.col)})}
-  mG.bar.style.width=Math.round(S.g)+'%';mG.t.textContent=fa(Math.round(S.g))+'٪';
-  mK.bar.style.width=Math.round(S.k)+'%';mK.t.textContent=fa(Math.round(S.k))+'٪';
-  var tl=Math.max(0,L.time-S.t);mTm.bar.style.width=Math.round(S.t/L.time*100)+'%';mTm.t.textContent=fa(Math.ceil(tl))+' ث';
-  tCb.textContent=S.combo>=2?'×'+fa(S.combo):'';
- }
- var EVS=[['درِ انکوباتور باز شد! دما افتاد.','T',-2.4],['کپسول CO₂ داره تموم می‌شه!','C',-1.8],['نوسان برق! دما پرید بالا.','T',2.2],['شیر گاز گیر کرد و CO₂ زیاد شد!','C',1.8]];
- function banner(t,cl){evB.textContent=t;evB.classList.add('on');S.evL=2.6;evB.style.background=cl||'#fff';evB.style.color=cl?'#fff':'';beep(180,.25,'sawtooth',.03)}
- function hitFx(){art.classList.remove('hit');void art.offsetWidth;art.classList.add('hit')}
-
- function end(win,reason){
-  S.phase='over';evB.classList.remove('on');tBig.textContent='';
-  if(win){
-   beep(660,.12);setTimeout(function(){beep(880,.2)},130);
-   var st=S.lives-(S.hinted?1:0);st=clamp(st,1,3);
-   var stat='میکروب نابودشده: <b>'+fa(S.kills)+'</b> ، بیشترین کمبو: <b>'+fa(S.maxCombo)+'</b> ، آلودگی نهایی: <b>'+fa(Math.round(S.k))+'٪</b>';
-   if(S.lv<NL-1){
-    showResult('<h2>کشت موفق بود!</h2><p>'+stat+'<br>'+sp.fact+'</p>',[{t:'مرحلهٔ بعد ▶',f:function(){S.lv++;S.pick=null;load()}}]);
-   }else{
-    save.ic=Math.max(save.ic,st);persist();updStars();
-    showResult('<h2>شیفت شب تموم شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>'+stat+'<br>'+sp.fact+(S.hinted?'<br>چون سرنخ گرفتی یه ستاره کم شد.':'')+'</p>',[{t:'از اول',cls:'alt',f:restartAll},{t:'بازگشت به اتاق',f:closeBench}]);
-   }
-   return;
-  }
-  S.lives--;hearts();beep(140,.5,'sawtooth',.05);
-  var msg=[];
-  if(reason==='k')msg.push('میکروب‌ها آلودگی رو به ۱۰۰٪ رسوندن. تو آزمایشگاه واقعی هم یه ذره آلودگی کل کشت رو خراب می‌کنه، برای همین همه‌چی باید استریل باشه.');
-  else{
-   var ft=S.okT/Math.max(1,S.t),fc=S.okC/Math.max(1,S.t);
-   if(S.T>sp.T+4)msg.push('دما خیلی بالا رفت و سلول‌ها آسیب دیدن.');
-   if(ft<.6)msg.push('دما بیشتر وقت از حد مناسب ('+fa(sp.T)+'°) دور بود.');
-   if(fc<.6)msg.push(sp.cell?'CO₂ بیشتر وقت از '+fa(sp.C)+'٪ دور بود.':'این میکروب CO₂ اضافه نمی‌خواد و گاز زیاد محیط رو اسیدی می‌کنه.');
-   if(sp.W&&!S.W)msg.push('تشت آب روشن نبود و محیط داشت خشک می‌شد.');
-   if(S.k>=40)msg.push('آلودگی رشد رو کند کرده بود.');
-   if(!msg.length)msg.push('رشد یه کم کند بود. دقیق‌تر تنظیم کن و میکروب‌ها رو زودتر بزن.');
-  }
-  if(S.lives<=0)showResult('<h2>قلب‌هات تموم شد</h2><p>'+msg.join('<br>')+'<br>از مرحلهٔ اول شروع می‌کنیم.</p>',[{t:'از اول',cls:'alt',f:restartAll},{t:'بازگشت به اتاق',f:closeBench}]);
-  else showResult('<h2>شیفت خراب شد</h2><p>'+msg.join('<br>')+'<br>یه قلب ازت کم شد.</p>',[{t:'دوباره امتحان کن',f:load}]);
- }
- function restartAll(){S.lv=0;S.lives=3;S.hinted=false;S.pick=null;load()}
-
- function tick(dt){
-  var i;
-  for(i=P.length-1;i>=0;i--){var p=P[i];p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.e.setAttribute('x',p.x.toFixed(0));p.e.setAttribute('y',p.y.toFixed(0));p.e.setAttribute('opacity',Math.max(0,p.l*2.2));if(p.l<=0){gFx.removeChild(p.e);P.splice(i,1)}}
-  if(S.evL>0){S.evL-=dt;if(S.evL<=0)evB.classList.remove('on')}
-  if(S.phase==='cd'){
-   var n0=Math.ceil(S.cd);S.cd-=dt;var n1=Math.ceil(S.cd);
-   if(S.cd>0){tBig.textContent=fa(n1);if(n1!==n0)beep(440,.09)}
-   else if(S.cd>-.6){tBig.textContent='برو!';if(S.phase!=='run'&&n0>0)beep(880,.18)}
-   if(S.cd<=0&&S.phase==='cd'){S.phase='run';S.bigT=.7}
-  }
-  if(S.phase==='run'){
-   if(S.bigT>0){S.bigT-=dt;tBig.textContent='برو!';if(S.bigT<=0)tBig.textContent=''}
-   S.t+=dt;
-   S.T=clamp(S.T-.055*dt,20,45);S.C=clamp(S.C-(sp.cell?.04:.02)*dt,0,10);
-   S.evT-=dt;
-   if(S.evT<=0){var pool=sp.cell?EVS:[EVS[0],EVS[2],EVS[3]],e=pool[Math.floor(Math.random()*pool.length)];if(e[1]==='T')S.T=clamp(S.T+e[2],20,45);else S.C=clamp(S.C+e[2],0,10);banner(e[0],'#c4443a');S.evT=L.ev*(.8+Math.random()*.5)}
-   if(Math.abs(S.T-sp.T)<=1.6)S.okT+=dt;
-   if(sp.cell?Math.abs(S.C-sp.C)<=1.6:S.C<=1.6)S.okC+=dt;
-   var fT=clamp(1-Math.abs(S.T-sp.T)/6,0,1),fC=sp.cell?clamp(1-Math.abs(S.C-sp.C)/4.5,0,1):(S.C>1.2?clamp(1-(S.C-1.2)/6,.3,1):1),fW=(sp.W&&!S.W)?.6:1,fK=1-S.k/200;
-   var rate=L.rate*fT*fC*fW*fK;
-   if(S.T>sp.T+4){rate=0;S.g=Math.max(0,S.g-(S.T-sp.T-4)*3*dt)}
-   S.g=Math.min(100,S.g+rate*dt);
-   S.gT-=dt;if(S.gT<=0){spawn(S.lv>=2&&Math.random()<.28);S.gT=L.gi*(.75+Math.random()*.5)}
-   if(L.swarm&&!S.swarmDone&&S.t>L.time*.5){S.swarmDone=true;banner('هجوم گروهی میکروب‌ها!','#7c5cd6');for(i=0;i<(L.sw||3);i++)spawn(i%2===1,i%4)}
-   for(i=G.length-1;i>=0;i--){var o=G[i];if(o.dead){G.splice(i,1);continue}
-    var dx=TX-o.x,dy=TY-o.y,d=Math.hypot(dx,dy)||1;o.ph+=dt*5;
-    o.x+=dx/d*o.sp*dt+(-dy/d)*Math.sin(o.ph)*14*dt;o.y+=dy/d*o.sp*dt+(dx/d)*Math.sin(o.ph)*14*dt;
-    o.e.setAttribute('transform','translate('+o.x.toFixed(1)+','+(o.y+Math.round(Math.sin(o.ph)*1.5)).toFixed(1)+')');
-    if(d<24){o.dead=true;if(o.e.parentNode)o.e.parentNode.removeChild(o.e);G.splice(i,1);S.k=Math.min(100,S.k+(o.fast?15:11));S.hits++;S.combo=0;hitFx();beep(110,.3,'sawtooth',.05);spark(TX,TY,'#e8453c')}}
-   led.setAttribute('fill',(S.k>50||Math.abs(S.T-sp.T)>3)?'#e8453c':'#3fb56b');
-   if(S.g>=100)end(true);else if(S.k>=100)end(false,'k');else if(S.t>=L.time)end(false,'time');
-  }
-  paint();
- }
- load();
- return {tick:tick};
-}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0)});else setTimeout(init,0);
 
 })();
 </script>
-
-</body>
-</html>
+</body></html>

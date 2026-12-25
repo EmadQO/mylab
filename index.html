@@ -265,7 +265,7 @@ function drawGame(){entering=false;
  var a=el('a','big');a.href='game.html';a.setAttribute('aria-label','ورود به Game Lab، اتاق بازی');
  var dr=el('div','bigdoor');dr.innerHTML=DOOR_SVG;a.appendChild(dr);var dc=document.createElement('div');dc.innerHTML=DECOS.join('');while(dc.firstChild)a.appendChild(dc.firstChild);
  var t=el('div','bigtxt');t.appendChild(el('div','nm','Game Lab'));t.appendChild(el('div','fa','اتاق بازی'));
- t.appendChild(el('p',null,'اینجا دیگه درس نیست، بازیه! لوله‌ها رو تو سانتریفیوژ بچین، بیوراکتور رو زنده نگه دار و دمای انکوباتور رو تنظیم کن. بهتره اول بری تو اتاق‌های دستگاه‌ها و یاد بگیری.'));
+ t.appendChild(el('p',null,'اینجا دیگه درس نیست، بازیه! لوله‌ها رو تو سانتریفیوژ بچین، بیوراکتور رو زنده نگه دار و دمای انکوباتور رو تنظیم کن ، تو کابین ایمنی زیستی استریل کار کن و تو ترموسایکلر برنامهٔ PCR رو اجرا کن. بهتره اول بری تو اتاق‌های دستگاه‌ها و یاد بگیری.'));
  var n=learned().length;t.appendChild(el('span','prog',n?nf.format(Math.min(n,list.length))+' از '+nf.format(list.length)+' اتاق دستگاه رو دیدی':'هنوز تو هیچ اتاق دستگاهی نرفتی'));
  t.appendChild(el('span','cta','برو تو اتاق بازی ←'));t.appendChild(el('span','start','▶ PRESS START'));a.appendChild(t);
  a.addEventListener('click',function(e){e.preventDefault();if(!learned().length){modal.classList.add('on');document.getElementById('mLearn').focus();return}enter(a)});

@@ -5,5 +5,9 @@ window.DEVICES = [
   { id: "centrifuge",  fa: "سانتریفیوژ", en: "Centrifuge",  tags: "جداسازی رسوب پلاسما سرم خون چرخش روتور ×g",           path: "centrifuge.html", color: "#1c6fd1",
     icon: '<ellipse cx="32" cy="24" rx="22" ry="8"/><path d="M10 24v20c0 5 10 9 22 9s22-4 22-9V24"/><circle cx="32" cy="24" r="3"/><path d="M20 26l-2 6M44 26l2 6M32 30v8"/>' },
   { id: "incubator",   fa: "انکوباتور",  en: "Incubator",   tags: "گرمخانه کشت سلول باکتری دما CO2 رطوبت",                  path: "incubator.html",  color: "#7c5cd6",
-    icon: '<rect x="12" y="8" width="40" height="48" rx="6"/><rect x="18" y="14" width="22" height="36" rx="3"/><path d="M18 26h22M18 38h22"/><path d="M46 16v8M46 30v10"/>' }
+    icon: '<rect x="12" y="8" width="40" height="48" rx="6"/><rect x="18" y="14" width="22" height="36" rx="3"/><path d="M18 26h22M18 38h22"/><path d="M46 16v8M46 30v10"/>' },
+  { id: "biosafety",   fa: "کابین ایمنی زیستی", en: "Biosafety Cabinet", tags: "هود کابین استریل BSC laminar HEPA هپا آلودگی کشت سلول جریان لایه‌ای کلاس II پنجره",   path: "biosafety.html",  color: "#2f9e6e",
+    icon: '<rect x="10" y="8" width="44" height="14" rx="4"/><rect x="14" y="22" width="36" height="26" rx="2"/><path d="M14 36h36"/><path d="M12 53h40M18 58h28"/><path d="M22 15h10"/>' },
+  { id: "pcr",         fa: "ترموسایکلر (PCR)", en: "Thermocycler", tags: "پی‌سی‌آر PCR تکثیر DNA پرایمر Taq ژنتیک ژن واکنش زنجیره‌ای پلیمراز دما سیکل qPCR",   path: "pcr.html",  color: "#d6457a",
+    icon: '<rect x="8" y="16" width="48" height="12" rx="4"/><rect x="12" y="28" width="40" height="22" rx="3"/><path d="M20 34v10M28 34v10M36 34v10M44 34v10"/><path d="M16 56h32"/>' }
 ];

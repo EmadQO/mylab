@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کابین ایمنی زیستی</title>
+<meta name="claude:search" content="صفحهٔ آموزشی فارسی کابین ایمنی زیستی (Biosafety Cabinet رده II) با تصویر متحرک: پردهٔ هوا، فیلتر هپا و جریان لایه‌ای. می‌توان ارتفاع پنجره، سرعت دست، اتانول و فن را تغییر داد و اثرش را دید.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a cut-away side view of the cabinet on a soft stage, plain control panel beside it. Green = this device and clean air, coral = tips, red = danger. */
+:root{--bg:#edf2f6;--surface:#fff;--fg:#0f2a4a;--muted:#46607a;--acc:#2f9e6e;--acc-ink:#1b7049;--warm:#e8805a;--warm-ink:#a8481f;--line:#c9d6e2;--halo:#fff;--chip:#e4ebf2;--pill:rgba(255,255,255,.95);--shadow:0 18px 50px rgba(15,42,74,.12);--good:#1c8a5c;--bad:#c0392b;--bad-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--acc:#4fd39b;--acc-ink:#6fe0b0;--warm:#f29a76;--warm-ink:#f6b08f;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#4fd39b;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--acc:#4fd39b;--acc-ink:#6fe0b0;--warm:#f29a76;--warm-ink:#f6b08f;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#4fd39b;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px;line-height:1.75;padding-block:22px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1140px;margin:0 auto;padding-top:44px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--acc-ink);font-weight:600;font-size:15px}
+.eyebrow i{display:block;width:38px;height:3px;background:var(--acc);border-radius:2px}
+h1{margin:2px 0 6px;font-size:clamp(34px,8vw,76px);line-height:1.2;font-weight:800;letter-spacing:-1px}
+.lede{margin:0 0 22px;max-width:62ch;color:var(--muted);font-size:17px}
+.wrap{display:grid;gap:22px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start;gap:40px}.stage{position:sticky;top:16px}}
+.stage{position:relative;border-radius:34px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:radial-gradient(circle at 50% 44%,var(--halo) 0%,transparent 66%),var(--surface)}
+.stage svg.main{display:block;width:100%;height:auto;max-height:88vh}
+.alert{position:absolute;right:14px;bottom:72px;left:14px;background:var(--bad);color:var(--bad-ink);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.6}
+.alert[hidden]{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.step{position:relative;text-align:right;background:none;border:0;padding:14px 8px 10px 4px;cursor:pointer;color:var(--muted);font:600 14px/1.45 'Vazirmatn',Tahoma,sans-serif;min-height:68px}
+.step b{display:block;font-size:34px;font-weight:300;line-height:1.1;color:var(--muted)}
+.step::after{content:"";position:absolute;right:0;top:-2.5px;height:3.5px;width:0;background:var(--acc);border-radius:2px}
+.step[aria-current="step"]{color:var(--fg)}.step[aria-current="step"] b{color:var(--acc)}.step[aria-current="step"]::after{width:var(--p,0%)}
+.step:hover{color:var(--fg)}
+.step:focus-visible,.tb:focus-visible,input:focus-visible,.play:focus-visible,.free button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.play{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font:600 15px/1 'Vazirmatn',Tahoma,sans-serif;padding:12px 18px 12px 16px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 6px 18px rgba(15,42,74,.15)}
+.play:hover{border-color:var(--acc)}.play svg{width:18px;height:18px;max-height:none}
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--chip);border-radius:16px;padding:8px 14px;font-size:14px;line-height:1.7;margin-bottom:10px}
+.free[hidden]{display:none}
+.free button{min-height:40px;border:1px solid var(--acc);background:transparent;color:var(--acc-ink);border-radius:999px;padding:4px 14px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.caption{padding:18px 0 6px}
+.caption h2{margin:0 0 6px;font-size:28px;font-weight:800;line-height:1.4}
+.caption p{margin:0 0 12px;font-size:17px;line-height:1.95}
+.tip{display:flex;gap:10px;font-size:15px;line-height:1.8;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.tip strong{color:var(--warm-ink);white-space:nowrap}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:10px}
+.gauge{padding:14px 0 12px;border-top:1.5px solid var(--line);min-width:0}
+.gl{font-size:14.5px;font-weight:600;color:var(--muted)}
+.gv{font-size:44px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}
+.gv small{font-size:16px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 12px 3px 10px;font-size:13.5px;font-weight:600;min-height:28px;line-height:1.5}
+.chip i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.chip.ok{color:var(--good)}.chip.ok i{background:var(--good)}
+.chip.bad{background:var(--bad);color:var(--bad-ink)}.chip.bad i{background:var(--bad-ink)}
+.lab{margin-top:16px;padding-top:20px;border-top:1.5px solid var(--line)}
+.lab h3{margin:0 0 4px;font-size:26px;font-weight:800}
+.lab-p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.9}
+.stat{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;line-height:1.5;margin:4px 0 2px;color:var(--good)}
+.stat i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--good)}
+.stat.warn{color:var(--warm-ink)}.stat.warn i{background:#d99a1e}
+.stat.bad{color:var(--bad)}.stat.bad i{background:var(--bad)}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.tb{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 16px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.tb:hover{border-color:var(--acc)}
+.ctl{padding:12px 0 14px;border-top:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ctl output{color:var(--acc-ink);font-variant-numeric:tabular-nums;text-align:left}
+.ctl .hint{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
+input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28px}
+.fx{display:flex;gap:9px;font-size:14.5px;line-height:1.85;margin:0}
+.fx i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--muted)}
+.fx.good i{background:var(--good)}.fx.warn i{background:#d99a1e}.fx.bad i{background:var(--bad)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line);display:grid;gap:8px}
+.facts h3{margin:0;font-size:20px}
+.facts p{margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+.facts p b{color:var(--fg)}
+.cmp{display:grid;gap:10px;margin:4px 0 2px}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.cm.me{border-color:var(--acc);border-width:1.5px}
+.cm b{display:block;font-size:16px}.cm small{display:inline;direction:ltr;font-weight:400;font-size:12px;color:var(--muted);margin-inline-start:6px}
+.cm .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cm p{margin:6px 0 0;font-size:14px;line-height:1.8}
+.parts{margin-top:40px;padding-top:22px;border-top:1.5px solid var(--line)}
+.parts h3{margin:0;font-size:20px}.parts .pi{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.pg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pg .pc:last-child:nth-child(odd){grid-column:1/-1}}
+.pc{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.pc .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center}
+.pc .ic svg{width:26px;height:26px;fill:none;stroke:var(--acc-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pc .tx{min-width:0}
+.pc b{display:block;font-size:16px}.pc small{display:block;direction:ltr;text-align:right;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.3px}
+.pc p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.85}
+.foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
+.tag{opacity:0;transition:opacity .5s}.tag.on{opacity:1}
+.tag rect{fill:var(--pill);stroke:var(--acc);stroke-width:1.3}.tag text{fill:var(--fg);font:700 13px 'Vazirmatn',Tahoma,sans-serif}.tag line{stroke:var(--acc);stroke-width:1.5}
+/* svg animation */
+.fl{fill:none;stroke:#2f9e6e;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 8;animation:flow 1.1s linear infinite}
+.fl.thin{stroke-width:2}
+.fl.off{stroke:#8a98a6;animation:none}
+.fl.brk{stroke:#d9382c}
+@keyframes flow{to{stroke-dashoffset:-9}}
+.fg{transition:opacity .5s}.fg.dim{opacity:.16}
+.fan{transform-box:view-box;transform-origin:250px 84px}
+.fan.on{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.swl{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}
+.blink{animation:bl 1s steps(2,jump-none) infinite}
+@keyframes bl{50%{opacity:.25}}
+@media(max-width:480px){.gv{font-size:38px}.caption h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fl,.fan.on,.swl,.blink{animation:none!important}}
+
+/* call to action in lede */
+.cta-try{color:var(--acc-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap;cursor:pointer;transition:text-underline-offset .2s,text-decoration-thickness .2s}
+.cta-try:hover{text-underline-offset:7px;text-decoration-thickness:3px}
+.cta-try:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+#lab{scroll-margin-top:76px}
+#lab h3:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
+html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<div class="app">
+<div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
+<h1>کابین ایمنی زیستی</h1>
+<p class="lede">یه کابین با پنجرهٔ جلوییه که با جریان هوای تمیز، هم نمونه‌ات رو از میکروب نگه می‌داره، هم تو و اتاق رو از نمونه. <a class="cta-try" href="#lab">خودت امتحانش کن ↓</a></p>
+<div class="wrap">
+<div class="stage">
+<svg class="main" id="svg" viewBox="0 0 420 470" direction="ltr" role="img" aria-label="برش کناری کابین ایمنی زیستی با پنجرهٔ جلو، پردهٔ هوا، فیلترهای هپا و فن، و یه آدم که دستش رو داخل کابین می‌بره">
+<defs>
+<linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4faf6"/><stop offset="1" stop-color="#dcebe3"/></linearGradient>
+<pattern id="pl" width="6" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L3 0L6 10" fill="none" stroke="#5aa383" stroke-width="1.1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9382c"/></marker>
+</defs>
+<ellipse cx="230" cy="446" rx="190" ry="10" fill="#0f2a4a" opacity=".16"/>
+<!-- person -->
+<path d="M-12 446V272Q-12 238 28 232L62 240V446z" fill="#f3f6f8" stroke="#aebdc6" stroke-width="2.5"/>
+<circle cx="36" cy="198" r="21" fill="#f0c9a6" stroke="#c9a07c" stroke-width="2"/>
+<path d="M15 192Q18 172 38 174Q56 176 57 194Q46 184 15 192z" fill="#5a4636"/>
+<circle cx="46" cy="200" r="2.2" fill="#3a2a20"/>
+<!-- cabinet body -->
+<rect x="96" y="316" width="294" height="104" rx="10" fill="#e6eee9" stroke="#b3c2ba" stroke-width="3.5"/>
+<rect x="352" y="50" width="38" height="276" fill="#e6eee9" stroke="#b3c2ba" stroke-width="3.5"/>
+<rect x="96" y="50" width="294" height="82" rx="14" fill="#e6eee9" stroke="#b3c2ba" stroke-width="3.5"/>
+<rect x="122" y="130" width="230" height="170" fill="url(#gi)" stroke="#b3c2ba" stroke-width="2"/>
+<!-- inner ducts -->
+<rect x="112" y="58" width="258" height="58" rx="8" fill="#d3e4da"/>
+<rect x="110" y="332" width="262" height="26" rx="8" fill="#d3e4da"/>
+<rect x="361" y="66" width="20" height="270" rx="8" fill="#d3e4da"/>
+<!-- exhaust HEPA on top -->
+<rect x="352" y="42" width="38" height="9" rx="2" fill="url(#pl)" stroke="#5aa383" stroke-width="1.6"/>
+<!-- supply HEPA -->
+<rect x="128" y="123" width="218" height="9" rx="2" fill="url(#pl)" stroke="#5aa383" stroke-width="1.6"/>
+<!-- lamps -->
+<rect x="150" y="136" width="76" height="5" rx="2.5" fill="#b9a4f2"/>
+<rect x="246" y="136" width="76" height="5" rx="2.5" fill="#f6d36b"/>
+<!-- service fixtures -->
+<rect x="338" y="214" width="14" height="7" rx="2" fill="#8d99a6"/><circle cx="334" cy="217.5" r="4" fill="#d9981a"/>
+<rect x="340" y="244" width="12" height="14" rx="3" fill="#c5d0d8" stroke="#8d99a6" stroke-width="1.2"/><circle cx="346" cy="248.5" r="1.2" fill="#46607a"/><circle cx="346" cy="253.5" r="1.2" fill="#46607a"/>
+<!-- work surface + grilles -->
+<rect x="118" y="298" width="238" height="9" rx="2" fill="#9eaea6"/>
+<rect x="100" y="297" width="22" height="10" rx="2" fill="#6f8279"/><path d="M104 299v6M109 299v6M114 299v6M119 299v6" stroke="#cfe0d6" stroke-width="1.6"/>
+<rect x="332" y="297" width="20" height="10" rx="2" fill="#6f8279"/><path d="M336 299v6M341 299v6M346 299v6M351 299v6" stroke="#cfe0d6" stroke-width="1.6"/>
+<!-- blower -->
+<circle cx="250" cy="84" r="25" fill="#f4faf6" stroke="#9eb5a8" stroke-width="2.5"/>
+<g class="fan on" id="fan"><circle cx="250" cy="84" r="4" fill="#6f8279"/><path d="M250 80c0-12 14-14 16-6-4 6-10 8-16 6zM254 84c12 0 14 14 6 16-6-4-8-10-6-16zM250 88c0 12-14 14-16 6 4-6 10-8 16-6zM246 84c-12 0-14-14-6-16 6 4 8 10 6 16z" fill="#7fbfa2" stroke="#5aa383" stroke-width="1"/></g>
+<!-- control box -->
+<rect x="108" y="64" width="84" height="46" rx="9" fill="#0f2a3a"/>
+<circle id="led" cx="126" cy="80" r="6" fill="#2fd07e"/>
+<text id="ctlT" x="170" y="85" text-anchor="end" font-size="13" font-weight="800" fill="#bff3da" font-family="Vazirmatn,Tahoma,sans-serif">عادی</text>
+<rect x="118" y="95" width="16" height="7" rx="3.5" fill="#46607a"/><rect x="140" y="95" width="16" height="7" rx="3.5" fill="#46607a"/><rect x="162" y="95" width="16" height="7" rx="3.5" fill="#46607a"/>
+<!-- airflow: step 1 inflow + curtain -->
+<g class="fg" id="f1">
+<path id="cu1" class="fl" marker-end="url(#ah)" d="M118 215C96 240 100 270 112 296"/>
+<path id="cu2" class="fl thin" d="M104 215C84 240 88 272 108 296"/>
+<path class="fl thin" marker-end="url(#ah)" d="M70 268C84 270 98 284 106 296"/>
+</g>
+<!-- step 2 downflow -->
+<g class="fg" id="f2">
+<g id="dn"></g>
+<path class="fl thin" marker-end="url(#ah)" d="M150 112v8M200 112v8M250 112v8M300 112v8M335 112v8"/>
+<path class="fl thin" marker-end="url(#ah)" d="M250 110v8"/>
+</g>
+<!-- step 3 extraction -->
+<g class="fg" id="f3">
+<path class="fl thin" marker-end="url(#ah)" d="M196 276C176 286 150 292 126 299"/>
+<path class="fl thin" marker-end="url(#ah)" d="M300 276C318 286 334 292 342 299"/>
+<path class="fl thin" d="M113 308V345H371"/>
+<path class="fl thin" d="M342 308V345"/>
+<path class="fl thin" d="M371 345V92H278"/>
+<path class="fl thin" marker-end="url(#ah)" d="M371 92V56"/>
+<path class="fl thin" marker-end="url(#ah)" d="M371 38V8"/>
+</g>
+<!-- items -->
+<g id="items">
+<rect x="176" y="268" width="18" height="30" rx="4" fill="#e04a38" stroke="#a82f21" stroke-width="1.6"/><rect x="179" y="262" width="12" height="8" rx="2" fill="#8d99a6"/>
+<ellipse cx="240" cy="294" rx="20" ry="5.5" fill="#fff" stroke="#8aa3b5" stroke-width="2"/><ellipse cx="240" cy="293" rx="15" ry="3.6" fill="#f08a96"/>
+<g id="ds" opacity="0"><circle cx="232" cy="293" r="2.8" fill="#e8d27a"/><circle cx="240" cy="292" r="3.4" fill="#f3efdc"/><circle cx="247" cy="294" r="2.6" fill="#e8d27a"/><circle cx="236" cy="295" r="2" fill="#cfd69a"/><circle cx="244" cy="292.5" r="2.2" fill="#cfd69a"/></g>
+<path d="M286 298v-30h6v30M296 298v-26h6v26M306 298v-30h6v30" fill="#dbeaf5" stroke="#8aa3b5" stroke-width="1.8" stroke-linejoin="round"/>
+<g id="ig" fill="#d9382c" style="transition:opacity .4s"><circle cx="181" cy="280" r="1.8"/><circle cx="188" cy="288" r="1.6"/><circle cx="185" cy="271" r="1.5"/><circle cx="289" cy="283" r="1.7"/><circle cx="304" cy="278" r="1.6"/><circle cx="299" cy="290" r="1.5"/></g>
+</g>
+<!-- turbulence swirls -->
+<g id="swl" opacity="0">
+<g transform="translate(103 236)"><path class="swl" d="M-9 0c0-9 12-10 14-2s-9 10-12 3 5-9 8-6" fill="none" stroke="#d9382c" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(96 268)"><path class="swl" style="animation-duration:1.6s" d="M-9 0c0-9 12-10 14-2s-9 10-12 3 5-9 8-6" fill="none" stroke="#d9382c" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(120 252)"><path class="swl" style="animation-duration:1.9s" d="M-7 0c0-7 10-8 11-1s-7 8-10 3 4-7 6-5" fill="none" stroke="#d9382c" stroke-width="2" stroke-linecap="round"/></g>
+</g>
+<!-- particles -->
+<g id="pt"></g>
+<!-- arm -->
+<rect id="arm" x="44" y="266" width="140" height="20" rx="10" fill="#f3f6f8" stroke="#aebdc6" stroke-width="2.2"/>
+<g id="hand"><ellipse cx="0" cy="0" rx="13" ry="11" fill="#7cc4dc" stroke="#4a93ad" stroke-width="1.8"/><rect x="8" y="-9" width="15" height="5" rx="2.5" fill="#7cc4dc" stroke="#4a93ad" stroke-width="1.4"/><rect x="8" y="-3" width="17" height="5" rx="2.5" fill="#7cc4dc" stroke="#4a93ad" stroke-width="1.4"/><rect x="8" y="3" width="14" height="5" rx="2.5" fill="#7cc4dc" stroke="#4a93ad" stroke-width="1.4"/></g>
+<!-- sash -->
+<rect id="sg" x="113" y="130" width="9" height="85" fill="#cfe3f0" fill-opacity=".5" stroke="#9fb6c6" stroke-width="2"/>
+<rect id="sh" x="107" y="209" width="20" height="7" rx="3.5" fill="#8d99a6"/>
+<path d="M100 210l-10 5 10 5z" fill="#2f9e6e"/><path d="M94 215h12" stroke="#2f9e6e" stroke-width="2"/>
+<g id="tags"></g>
+</svg>
+<div class="alert" id="alert" hidden></div>
+<button class="play" id="play" type="button" aria-pressed="false">
+<svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
+<svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
+<span id="playTxt">توقف</span>
+</button>
+</div>
+<div>
+<div class="steps" id="steps"></div>
+<div class="caption" id="cap" aria-live="polite"></div>
+<div class="gauges">
+<div class="gauge"><div class="gl">جریان هوا</div><div class="gv"><span id="vI">۱۰۰</span> <small>٪</small></div><span class="chip" id="cI"><i></i><span></span></span></div>
+<div class="gauge"><div class="gl">تمیزیِ نمونه</div><div class="gv"><span id="vS">۱۰۰</span> <small>٪</small></div><span class="chip" id="cS"><i></i><span></span></span></div>
+<div class="gauge"><div class="gl">امنیِ تو و اتاق</div><div class="gv"><span id="vU">۱۰۰</span> <small>٪</small></div><span class="chip" id="cU"><i></i><span></span></span></div>
+<div class="gauge"><div class="gl">آمادگی فن</div><div class="gv"><span id="vF">۱۰۰</span> <small>٪</small></div><span class="chip" id="cF"><i></i><span></span></span></div>
+</div>
+<div class="lab" id="lab">
+<h3>خودت امتحان کن</h3>
+<p class="lab-p">پنجره رو بالا ببر، دستت رو تند حرکت بده، اتانول و فن رو عوض کن و ببین هوا چی می‌شه. ذره‌های قرمز میکروب‌ان و نارنجی‌ها ذره‌های نمونه.</p>
+<p class="stat" id="stat" aria-live="polite"><i></i><span></span></p>
+<p class="fx" id="fx"><i></i><span></span></p>
+<div class="try"><button class="tb" data-p="ok" type="button">کار درست</button><button class="tb" data-p="high" type="button">پنجره بالا</button><button class="tb" data-p="fast" type="button">دست تند</button><button class="tb" data-p="off" type="button">فن خاموش</button><button class="tb" data-p="new" type="button">نمونهٔ تازه</button></div>
+<div class="ctl"><label for="rS">ارتفاع پنجره (sash) <output id="oS">۲۰ سانت</output></label><input id="rS" type="range" min="10" max="40" step="1" value="20"><p class="hint">خط سبز کنار پنجرهٔ تصویر یعنی ارتفاع کار (۲۰ سانت). پایین‌تر مشکلی نداره، فقط کار کردن سخت‌تره.</p></div>
+<div class="ctl"><label for="rH">سرعت حرکت دست <output id="oH">آروم</output></label><input id="rH" type="range" min="1" max="4" step="1" value="1"></div>
+<div class="ctl"><label class="sw"><input id="eth" type="checkbox" checked>وسایل رو با اتانول ۷۰٪ پاک کردم</label></div>
+<div class="ctl"><label class="sw"><input id="fan" type="checkbox" checked>فن روشنه</label><p class="hint">تو کار واقعی بعد از روشن کردن فن باید حدود ۳ دقیقه صبر کنی. اینجا برای دیدن، ۶ ثانیه‌ست.</p></div>
+<div class="free" id="freeBar" hidden><span>حالت آزمایش: انیمیشن تو این مرحله می‌مونه. یه مرحله رو انتخاب کن یا:</span><button type="button" id="resume">ادامهٔ خودکار</button></div>
+</div>
+<div class="facts">
+<h3>چند تا نکتهٔ مهم</h3>
+<p><b>سه تا محافظت:</b> این کابین همزمان از سه چیز مراقبت می‌کنه: نمونه (که آلوده نشه)، خودت (که چیزی که باهاش کار می‌کنی بهت نرسه) و هوای اتاق (که چیزی بیرون نره).</p>
+<p><b>رده II یعنی چی؟</b> کابین‌ها رده‌بندی دارن. رده II رایج‌ترین نوع تو کشت سلول‌ه. تو نوع A2 حدود ۷۰٪ هوا دوباره فیلتر می‌شه و برمی‌گرده تو کابین، و حدود ۳۰٪ از هپای دوم می‌ره بیرون. تو نوع B2 همهٔ هوا می‌ره بیرون و هیچی برنمی‌گرده؛ برای وقتی که بخار شیمیایی هم داری.</p>
+<p><b>با دو دستگاه شبیهش قاطی نکن:</b></p>
+<div class="cmp">
+<div class="cm me"><b>کابین ایمنی زیستی <small>Biosafety cabinet</small></b><div class="row"><span class="chip ok"><i></i>از نمونه محافظت می‌کنه</span><span class="chip ok"><i></i>از تو محافظت می‌کنه</span><span class="chip ok"><i></i>هپا داره</span></div></div>
+<div class="cm"><b>هود شیمیایی <small>Fume hood</small></b><div class="row"><span class="chip"><i></i>نمونه استریل نیست</span><span class="chip ok"><i></i>تو رو از بخار شیمیایی دور نگه می‌داره</span><span class="chip"><i></i>هپا نداره</span></div><p>هواش فقط می‌کشه و می‌بره بیرون. برای کشت سلول مناسب نیست.</p></div>
+<div class="cm"><b>میز تمیز <small>Clean bench</small></b><div class="row"><span class="chip ok"><i></i>از نمونه محافظت می‌کنه</span><span class="chip bad"><i></i>از تو محافظت نمی‌کنه</span></div><p>هوای تمیز رو به سمت تو فوت می‌کنه. هیچ‌وقت برای کار با چیز عفونی یا خطرناک ازش استفاده نکن.</p></div>
+</div>
+<p><b>چراغ UV:</b> فقط وقتی کسی نیست روشنش کن. نور UV به پوست و چشم آسیب می‌زنه و جاهایی که نورش نمی‌رسه (زیر وسایل) ضدعفونی نمی‌شه.</p>
+<p><b>آلارم:</b> آلارم فقط خرابیِ جریان هوا یا پنجرهٔ بالا رو می‌فهمه. اینکه دستت تند حرکت می‌کنی رو نمی‌فهمه، پس مراقبش خودت باش.</p>
+</div>
+</div>
+</div>
+<div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg">
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M9 8h14v9H9z"/><path d="M16 21v5M13.5 23.5L16 26l2.5-2.5"/></svg></span><div class="tx"><b>پنجره <small>Sash</small></b><p>شیشهٔ جلوی کابین که بالا و پایین می‌ره. باید روی ارتفاع علامت‌دار بمونه. بالاتر بره، پردهٔ هوا خراب می‌شه. ضمناً مثل یه سپر جلوی صورتته.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="11" width="24" height="10" rx="2"/><path d="M9 14v4M13 14v4M17 14v4M21 14v4"/></svg></span><div class="tx"><b>شبکهٔ جلو <small>Front grille</small></b><p>شیارهای لبهٔ جلوی سطح کار که هوای اتاق رو می‌مکه تو. دست یا وسیله روش نذار که راه هوا بسته نشه.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26v4H3z"/><rect x="8" y="11" width="6" height="10" rx="1"/><ellipse cx="22" cy="19" rx="4.5" ry="1.8"/></svg></span><div class="tx"><b>سطح کار <small>Work surface</small></b><p>جایی که کار می‌کنی. فقط وسایل لازم رو روش بذار تا هوا راحت راه بره. قبل و بعد از کار با اتانول ۷۰٪ پاکش کن.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="9" rx="1.5"/><path d="M6 15l2-9 2 9 2-9 2 9 2-9 2 9 2-9 2 9 2-9 2 9"/><path d="M16 19v8M13 24l3 3 3-3"/></svg></span><div class="tx"><b>فیلتر هپا بالا <small>Supply HEPA filter</small></b><p>فیلتر سقف که هوا رو تمیز می‌کنه و روی سطح کار می‌ریزه. HEPA یعنی ذره‌های ۰٫۳ میکرون و بزرگ‌تر رو تا ۹۹٫۹۷٪ می‌گیره.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="15" width="26" height="9" rx="1.5"/><path d="M6 24l2-9 2 9 2-9 2 9 2-9 2 9 2-9 2 9 2-9 2 9"/><path d="M16 12V4M13 7l3-3 3 3"/></svg></span><div class="tx"><b>فیلتر هپا خروجی <small>Exhaust HEPA filter</small></b><p>هوایی که باید بره بیرون از این فیلتر دوم رد می‌شه. پس میکروب و ذره‌های نمونه با هوای خروجی وارد اتاق نمی‌شن.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3"/><path d="M16 13c0-6 7-7 8-3M19 16c6 0 7 7 3 8M16 19c0 6-7 7-8 3M13 16c-6 0-7-7-3-8"/></svg></span><div class="tx"><b>فن / دمنده <small>Blower</small></b><p>قلب کابین. هوا رو می‌کشه تو و از فیلترها رد می‌کنه. روشنش کن و چند دقیقه صبر کن تا جریان هوا جا بیفته.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="5" rx="2.5"/><path d="M9 17l-2 5M16 17v6M23 17l2 5"/></svg></span><div class="tx"><b>چراغ UV <small>UV lamp</small></b><p>لامپ فرابنفش برای ضدعفونی سطح‌ها وقتی کسی نیست. به پوست و چشم آسیب می‌زنه، پس وقتی کار می‌کنی باید خاموش باشه.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a7 7 0 0 0-4 12.6V21h8v-4.4A7 7 0 0 0 16 4zM13 25h6M14 28h4"/></svg></span><div class="tx"><b>چراغ کار <small>Work light</small></b><p>نور سفید برای دیدن راحت داخل کابین. با UV اشتباهش نگیر، این یکی بی‌خطره و موقع کار روشنه.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h11a5 5 0 0 1 5 5v8"/><path d="M10 13V7M7 7h6"/><path d="M23 26h5"/></svg></span><div class="tx"><b>شیر گاز و پریز <small>Service fixtures</small></b><p>شیر گاز و پریز برق روی دیوار داخل کابین. شعله تو کابین ایمنی زیستی معمولاً ممنوعه، چون جریان هوا رو به‌هم می‌ریزه و گرماش به فیلتر آسیب می‌زنه.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="3"/><circle cx="11" cy="12" r="2"/><path d="M16 12h7M9 19h14"/></svg></span><div class="tx"><b>جعبهٔ کنترل و آلارم جریان هوا <small>Control box &amp; airflow alarm</small></b><p>کلید فن و چراغ‌ها و آلارم. اگه جریان هوا کم بشه یا پنجره از حد مجاز بالاتر بره، آلارم می‌زنه. جدی بگیرش و کار رو متوقف کن.</p></div></div>
+<div class="pc"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4c-3 8 3 12 0 24M16 4c-3 8 3 12 0 24M24 4c-3 8 3 12 0 24"/></svg></span><div class="tx"><b>پردهٔ هوا <small>Air curtain</small></b><p>یه دیوار نامرئی از هوا که دهنهٔ پنجره رو می‌پوشونه. هوای اتاق با سرعت می‌ره تو شبکهٔ جلو، پس نه میکروبِ تو می‌ره داخل نه ذرهٔ نمونه میاد بیرون.</p></div></div>
+</div></div>
+<p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
+</div>
+<a href="game.html#bs" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#d9981a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var ni=new Intl.NumberFormat('fa-IR');
+var NS='http://www.w3.org/2000/svg';
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var st={sash:20,speed:1,eth:true,fan:true,warm:1,contam:0,expo:0,t:0.8};
+var SPD=['آروم','معمولی','تند','خیلی تند'],HP=[0,.1,.4,.7],OM=[1.1,1.9,3.6,6.2],AMP=[16,22,34,44];
+var STEPS=[
+ {t:'پردهٔ هوا',h:'هوای اتاق از جلو کشیده می‌شه تو',p:'فن هوای اتاق رو از شبکهٔ جلو می‌مکه تو. این جریان جلوی دهنهٔ پنجره یه «پردهٔ هوا» می‌سازه که دیده نمی‌شه. میکروب‌های صورت و اتاق رو بیرون نگه می‌داره و ذره‌های نمونه رو هم نمی‌ذاره بیان بیرون.',tip:'جلوی شبکهٔ جلو رو با دست و وسیله نپوشون، وگرنه پرده خراب می‌شه.',tags:[['شبکهٔ جلو',112,306,66,372],['پردهٔ هوا',100,250,52,150]]},
+ {t:'هپا و جریان پایین',h:'هوای تمیز از بالا می‌ریزه پایین',p:'فن هوا رو از فیلتر هپا رد می‌کنه. هپا (HEPA) یه فیلتر خیلی ریزه که ۹۹٫۹۷٪ ذره‌های ۰٫۳ میکرون و بزرگ‌تر رو می‌گیره. هوای تمیز صاف و موازی میاد پایین. به این می‌گن جریان لایه‌ای (laminar flow): یعنی هوا لایه‌لایه و مستقیم می‌ره، بدون چرخ و پیچ‌وتاب.',tip:'دستت رو بالای نمونه رد نکن. هوای تمیز رو از روی نمونه کنار می‌زنی.',tags:[['فیلتر هپا بالا',230,127,232,22],['جریان لایه‌ای',230,200,230,192]]},
+ {t:'مکش و خروج',h:'هوای کنار سطح کار مکیده می‌شه',p:'هوایی که به سطح کار می‌رسه از شبکه‌های جلو و عقب مکیده می‌شه. بیشترش دوباره فیلتر می‌شه و برمی‌گرده بالا، یه قسمتش هم از هپای دوم رد می‌شه و می‌ره بیرون. پس هوای خروجی هم تمیزه.',tip:'هوای بدون فیلتر هیچ‌وقت از کابین بیرون نمیاد.',tags:[['هپای خروجی',368,44,290,22],['شبکهٔ عقب',342,308,290,392]]},
+ {t:'کار تمیز',h:'عادت‌های کار درست',p:'بعد از روشن کردن فن چند دقیقه صبر کن. دست و وسایل رو با اتانول ۷۰٪ پاک کن. وسایل رو از تمیز (سمت چپ خودت) به کثیف (سمت راست) بچین، دستت رو آروم حرکت بده و پنجره رو روی خط علامت‌دار نگه دار.',tip:'چراغ UV فقط وقتی کسی نیست. به پوست و چشم آسیب می‌زنه.',tags:[['خط علامت',90,215,52,122],['سطح کار',230,304,230,392]]}
+];
+var cur=0,DUR=[9500,10500,10500,10500];
+var ap={playing:!reduce,p:0,free:false};
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function stx(e,t){if(e.textContent!==t)e.textContent=t}
+// laminar columns
+(function(){var g=$('#dn'),d='';for(var x=140;x<=336;x+=28)d+='M'+x+' 146V268';var p=document.createElementNS(NS,'path');p.setAttribute('class','fl');p.setAttribute('marker-end','url(#ah)');p.setAttribute('d',d);g.appendChild(p)})();
+function tags(){var g=$('#tags');g.textContent='';if(ap.free)return;STEPS[cur].tags.forEach(function(t){var o=document.createElementNS(NS,'g');o.setAttribute('class','tag on');var w=t[0].length*8+24;o.innerHTML='<line x1="'+t[1]+'" y1="'+t[2]+'" x2="'+t[3]+'" y2="'+t[4]+'"/><rect x="'+(t[3]-w/2)+'" y="'+(t[4]-14)+'" width="'+w+'" height="28" rx="14"/><text x="'+t[3]+'" y="'+(t[4]+5)+'" text-anchor="middle">'+t[0]+'</text>';g.appendChild(o)})}
+function dim(){['f1','f2','f3'].forEach(function(id,k){var on=ap.free||cur===3||cur===k;$('#'+id).classList.toggle('dim',!on)})}
+function setStep(i){cur=i;ap.p=0;var s=STEPS[i],c=$('#cap');c.innerHTML='<h2></h2><p></p><div class="tip"><strong>نکته:</strong><span></span></div>';c.querySelector('h2').textContent=s.h;c.querySelector('p').textContent=s.p;c.querySelector('.tip span').textContent=s.tip;
+ Array.prototype.forEach.call($('#steps').children,function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});tags();dim()}
+STEPS.forEach(function(s,i){var b=el('button','step');b.type='button';b.innerHTML='<b>'+ni.format(i+1)+'</b>'+s.t;b.addEventListener('click',function(){leaveFree();setStep(i)});$('#steps').appendChild(b)});
+function chip(id,cls,txt){var c=$(id);var k='chip '+cls;if(c.className!==k)c.className=k;stx(c.querySelector('span'),txt)}
+// simulation
+function integ(){var o=st.sash,sp=o<=22?0:Math.min(1,(o-22)/10);return st.warm*Math.max(0,1-sp*.95-HP[st.speed-1])}
+function sashY(){return 300-st.sash*4.25}
+var pool=[],ptg=$('#pt');
+for(var i=0;i<80;i++){var c=document.createElementNS(NS,'circle');c.style.display='none';ptg.appendChild(c);pool.push({el:c,on:false})}
+function sp(k,x,y,vx,vy,s){for(var i=0;i<pool.length;i++){var p=pool[i];if(!p.on){p.on=true;p.k=k;p.x=x;p.y=y;p.vx=vx;p.vy=vy;p.s=s;p.a=1;p.el.setAttribute('fill',k==='g'?'#d9382c':'#e59a12');p.el.setAttribute('r',k==='g'?2.8:2.3);p.el.style.display='';return p}}return null}
+function kill(p){p.on=false;p.el.style.display='none'}
+function paint(){pool.forEach(function(p){if(p.on){p.el.setAttribute('cx',p.x.toFixed(1));p.el.setAttribute('cy',p.y.toFixed(1));p.el.setAttribute('opacity',p.a.toFixed(2))}})}
+var tg=0,ta=0;
+function stepP(dt,L){
+ var sy=sashY();tg+=dt;ta+=dt;
+ if(tg>.4){tg=0;sp('g',72+Math.random()*20,170+Math.random()*130,22+Math.random()*10,(Math.random()-.5)*8,'r')}
+ if(ta>.6){ta=0;var e=Math.random()<L,x=232+Math.random()*16,p=sp('a',x,286,0,0,e?'e':'c');
+  if(p){if(e){var ty=sy+(300-sy)/2,dx=104-x,dy=ty-286,d=Math.hypot(dx,dy);p.vx=dx/d*50;p.vy=dy/d*50}else{p.vx=(x<240?-1:1)*40;p.vy=22}}}
+ pool.forEach(function(p){
+  if(!p.on)return;
+  if(p.k==='g'&&p.s==='p'){var dx=112-p.x,dy=300-p.y,d=Math.hypot(dx,dy);if(d<5){kill(p);return}p.vx=dx/d*85;p.vy=dy/d*85}
+  p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(p.k==='g'){
+   if(p.s==='r'){if(L>.25)p.y+=(Math.random()-.5)*L*70*dt;
+    if(p.x>=112){if(p.y>=sy&&p.y<=302){if(Math.random()<L){p.s='i';p.vx=14+Math.random()*8;p.vy=st.warm>.3?8+Math.random()*14:(Math.random()-.5)*10}else p.s='p'}else{p.s='b';p.vx=-18;p.vy=0}}}
+   else if(p.s==='i'){if(L>.3)p.y+=(Math.random()-.5)*40*dt;if(p.y>=293||p.x>345){kill(p);return}}
+   else if(p.s==='b'){p.a-=dt*1.2;if(p.a<=0){kill(p);return}}
+  }else{
+   if(p.s==='c'){if(p.y>=297){p.y=297;p.vy=0}if(p.x<=124||p.x>=340){kill(p);return}}
+   else if(p.x<0||p.y<0){kill(p);return}
+  }
+  if(p.x>420||p.y>470||p.y<-10){kill(p)}
+ });
+ paint();
+}
+function staticScene(L){
+ pool.forEach(kill);var sy=sashY(),s=7,r=function(){s=(s*9301+49297)%233280;return s/233280},i;
+ for(i=0;i<6;i++)sp('g',70+r()*22,190+r()*100,0,0,'r');
+ for(i=0;i<Math.round(L*8);i++)sp('g',130+r()*200,150+r()*140,0,0,'i');
+ for(i=0;i<Math.round(L*5);i++)sp('a',60+r()*50,sy+r()*(300-sy),0,0,'e');
+ for(i=0;i<3;i++)sp('a',150+r()*160,296,0,0,'c');
+ paint();
+}
+var last=performance.now(),lastKey='';
+function tick(now){
+ var dt=Math.min(.1,(now-last)/1000);last=now;
+ st.warm=clamp(st.warm+(st.fan?dt/6:-dt/1.5),0,1);
+ var I=integ(),L=1-I;
+ st.contam=clamp(st.contam+(L*.15+(st.eth?0:.018)-((I>.9&&st.eth)?.004:0))*dt,0,1);
+ st.expo=clamp(st.expo+(L*.1-(I>.9?.02:0))*dt,0,1);
+ if(!reduce){st.t+=dt*OM[st.speed-1];stepP(dt,L)}
+ else{var k=Math.round(L*10)+'|'+st.sash;if(k!==lastKey){lastKey=k;staticScene(L)}}
+ if(ap.playing){ap.p+=dt*1000/DUR[cur];if(ap.free){if(ap.p>.97)ap.p=.97}else if(ap.p>=1)setStep((cur+1)%4)}
+ var cs=document.querySelector('.step[aria-current="step"]');if(cs)cs.style.setProperty('--p',(ap.p*100).toFixed(1)+'%');
+ draw(I,L);requestAnimationFrame(tick)
+}
+function mmss(s){return ni.format(Math.floor(s/60))+':'+ni.format(Math.round(s%60)).replace(/^(.)$/,'۰$1')}
+function draw(I,L){
+ var sy=sashY(),A=AMP[st.speed-1],hx=reduce?190:190+A*Math.sin(st.t),hy=276+(reduce?0:2*Math.cos(st.t*1.3));
+ $('#hand').setAttribute('transform','translate('+hx.toFixed(1)+' '+hy.toFixed(1)+')');
+ var arm=$('#arm');arm.setAttribute('width',(hx-44).toFixed(1));arm.setAttribute('y',(hy-10).toFixed(1));
+ $('#sg').setAttribute('height',(sy-130).toFixed(1));$('#sh').setAttribute('y',(sy-4).toFixed(1));
+ var fo=st.warm>.02;$('#fan').setAttribute('class','fan'+(st.fan||st.warm>.3?' on':''));
+ var c1='M118 '+(sy+2).toFixed(1)+'C96 '+(sy+30).toFixed(1)+' 100 270 112 296',c2='M104 '+(sy+2).toFixed(1)+'C84 '+(sy+30).toFixed(1)+' 88 272 108 296';
+ var u1=$('#cu1'),u2=$('#cu2');u1.setAttribute('d',c1);u2.setAttribute('d',c2);
+ var kls=I<.5?' brk':'';u1.setAttribute('class','fl'+kls+(st.warm<.05?' off':''));u2.setAttribute('class','fl thin'+kls+(st.warm<.05?' off':''));
+ u1.setAttribute('marker-end',I<.5?'url(#ahb)':'url(#ah)');
+ u1.style.opacity=u2.style.opacity=(.35+.65*Math.max(I,.15)).toFixed(2);
+ $('#swl').setAttribute('opacity',clamp(L*1.4,0,1).toFixed(2));
+ $('#ig').style.opacity=st.eth?0:1;
+ $('#ds').setAttribute('opacity',clamp(st.contam*1.6,0,1).toFixed(2));
+ var offAll=st.warm<.05;Array.prototype.forEach.call(document.querySelectorAll('#f2 .fl,#f3 .fl'),function(p){p.classList.toggle('off',offAll)});
+ var alarm=!st.fan||st.warm<.98||st.sash>23,led=$('#led');
+ led.setAttribute('fill',alarm?'#ee4a38':'#2fd07e');led.setAttribute('class',alarm?'blink':'');
+ var ct=$('#ctlT');stx(ct,alarm?'آلارم!':'عادی');ct.setAttribute('fill',alarm?'#ffb4a8':'#bff3da');
+ // gauges
+ var ip=Math.round(I*100),sP=Math.round((1-st.contam)*100),uP=Math.round((1-st.expo)*100),fP=Math.round(st.warm*100);
+ stx($('#vI'),ni.format(ip));stx($('#vS'),ni.format(sP));stx($('#vU'),ni.format(uP));stx($('#vF'),ni.format(fP));
+ chip('#cI',I>=.8?'ok':(I>=.5?'':'bad'),!st.fan&&st.warm<.05?'فن خاموشه':(I>=.8?'سالمه':(I>=.5?'ضعیف شده':'به‌هم ریخته')));
+ chip('#cS',sP>=85?'ok':(sP>=50?'':'bad'),sP>=85?'استریله':(sP>=50?'در خطره':'آلوده شد'));
+ chip('#cU',uP>=85?'ok':(uP>=50?'':'bad'),uP>=85?'امنی':(uP>=50?'کمی در معرض':'در معرض خطر'));
+ chip('#cF',fP>=98?'ok':(st.fan?'':'bad'),fP>=98?'آماده‌ست':(st.fan?'صبر کن '+mmss((1-st.warm)*180):'خاموشه'));
+ // status
+ var s=$('#stat'),cls='stat',tx='هوا سالمه',fx='همه‌چی مرتبه. پردهٔ هوا و جریان لایه‌ای سر جاشونه و نمونه استریل می‌مونه.',fc='good';
+ if(!st.fan&&st.warm<.05){cls+=' bad';tx='فن خاموشه';fx='بدون فن هیچ جریانی نیست و کابین هیچ محافظتی نداره. میکروب‌ها آزادانه می‌رن تو و ذره‌های نمونه میان بیرون.';fc='bad'}
+ else if(st.warm<.98){cls+=' warn';tx='فن داره گرم می‌شه';fx='جریان هوا هنوز جا نیفتاده. تو کار واقعی باید حدود ۳ دقیقه صبر کنی. زود شروع کنی، میکروب می‌ره تو.';fc='warn'}
+ else if(I<.8){cls+=I<.5?' bad':' warn';tx=I<.5?'جریان هوا به‌هم ریخته':'جریان هوا ضعیف شده';fc=I<.5?'bad':'warn';
+  if(st.sash>23)fx='پنجره از خط علامت بالاتره. پردهٔ هوا پاره شده و میکروب‌های اتاق می‌رن تو. پنجره رو بیار پایین.';
+  else fx='دستت تند حرکت می‌کنه و هوا گردابی می‌شه (turbulence، یعنی هوا می‌پیچه و به‌هم می‌ریزه). پرده سوراخ می‌شه. آروم‌تر.'}
+ else if(!st.eth){cls+=' warn';tx='هوا سالمه، ولی وسایل تمیز نیستن';fx='وسایلی که اتانول نخوردن خودشون میکروب میارن تو. کم‌کم نمونه آلوده می‌شه.';fc='warn'}
+ if(s.className!==cls)s.className=cls;stx(s.querySelector('span'),tx);
+ var f=$('#fx');f.className='fx '+fc;stx(f.querySelector('span'),fx);
+ // alert
+ var a=$('#alert'),m='';
+ if(!st.fan)m='فن خاموشه. کابین الان محافظت نمی‌کنه.';
+ else if(st.warm<.98)m='فن هنوز گرم نشده. صبر کن.';
+ else if(st.sash>23)m='آلارم جریان هوا! پنجره بالاتر از خط علامته. بیارش پایین.';
+ else if(st.speed>=3)m='دستت تنده. جریان هوا به‌هم می‌ریزه و آلارم هم صدا نمی‌کنه!';
+ if(m){a.hidden=false;stx(a,m)}else a.hidden=true;
+}
+function sync(){$('#rS').value=st.sash;$('#rH').value=st.speed;$('#oS').textContent=ni.format(st.sash)+' سانت';$('#oH').textContent=SPD[st.speed-1];$('#eth').checked=st.eth;$('#fan').checked=st.fan}
+$('#rS').addEventListener('input',function(){st.sash=+this.value;sync();interact()});
+$('#rH').addEventListener('input',function(){st.speed=+this.value;sync();interact()});
+$('#eth').addEventListener('change',function(){st.eth=this.checked;sync();interact()});
+$('#fan').addEventListener('change',function(){st.fan=this.checked;sync();interact()});
+function syncPlay(){$('#play').setAttribute('aria-pressed',ap.playing?'true':'false');$('#icoPlay').hidden=ap.playing;$('#icoPause').hidden=!ap.playing;$('#playTxt').textContent=ap.playing?'توقف':'پخش'}
+$('#play').addEventListener('click',function(){ap.playing=!ap.playing;syncPlay()});
+function interact(){ap.free=true;$('#freeBar').hidden=false;tags();dim()}
+function leaveFree(){ap.free=false;$('#freeBar').hidden=true;tags();dim()}
+$('#resume').addEventListener('click',leaveFree);
+var P={ok:{sash:20,speed:1,eth:true,fan:true,reset:1},high:{sash:32,speed:1,eth:true,fan:true},fast:{sash:20,speed:4,eth:true,fan:true},off:{sash:20,speed:1,eth:true,fan:false}};
+Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){b.addEventListener('click',function(){var k=b.dataset.p;
+ if(k==='new'){st.contam=0;st.expo=0}else{var p=P[k];st.sash=p.sash;st.speed=p.speed;st.eth=p.eth;st.fan=p.fan;if(p.reset){st.contam=0;st.expo=0}}
+ sync();interact()})});
+setStep(reduce?1:0);ap.p=reduce?.7:0;syncPlay();sync();requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var a=document.querySelector('.cta-try'),t=document.getElementById('lab');
+if(!a||!t)return;
+a.addEventListener('click',function(e){
+ e.preventDefault();
+ var r=false;try{r=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+ t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
+ var h=t.querySelector('h3');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(_){h.focus()}}
+});
+})();
+</script>
+</body>
+</html>
