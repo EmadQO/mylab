@@ -228,7 +228,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .foot{font-weight:600}
 @media (max-width:480px){.dgdoor{width:210px}.dgtxt{text-align:center}.dgtxt .en{text-align:center}.dgtxt .cta{margin-inline-start:0}.dgate{padding:22px 16px 18px}}
 @media (prefers-reduced-motion:reduce){.fx{display:none}.dgdoor .dl,.dgdoor .dr,.dgdoor .led,.dgdoor .cat .tl{transition:none;animation:none}.dgate,.hallwrap.drop{transition:none;animation:none}}
-.lede .tame{display:block;color:var(--fg);font-size:1.08em;margin-bottom:2px}.whip{width:30px;height:22px;vertical-align:-4px;color:var(--ol);transform-origin:20% 70%;animation:crack 2.4s ease-in-out infinite}@keyframes crack{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(8deg)}}@media (prefers-reduced-motion:reduce){.whip{animation:none}}
+.lede .tame{display:block;color:var(--fg);font-size:1.08em;margin-bottom:2px}.whip{width:92px;height:72px;vertical-align:-30px;margin-inline-start:6px;overflow:visible;color:var(--ol)}@media (prefers-reduced-motion:reduce){.whip{animation:none}}
 /*HOME-END*/
 </style>
 </head>
@@ -259,7 +259,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <g class="sr"><rect x="61" y="64" width="45" height="62" fill="#c4803a" stroke="#5a3716" stroke-width="2"/><path d="M61 80h45M61 96h45M61 112h45" stroke="#5a3716" stroke-width="1.5"/><path d="M69 70v50M77 70v50M85 70v50M93 70v50M101 70v50" stroke="#5a3716" stroke-width="1" opacity=".5"/></g>
 </svg></h1>
 
-<p class="lede"><b class="tame">امروز میخوای کدومشونو رام کنی؟ <svg class="whip" viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="14" width="9" height="5" rx="2.5" transform="rotate(-25 5 16)" fill="#8a5a2b" stroke="currentColor" stroke-width="1.6"/><path d="M9 13C14 6 18 18 22 10S27 3 30 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M28 3l3 2-1 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b> اول برو تو اتاق دستگاه‌ها (Device Room) و کار هر دستگاه رو یاد بگیر. بعدش بیا اتاق بازی (Game Lab) و خودت رو امتحان کن.</p>
+<p class="lede"><b class="tame">امروز میخوای کدومشونو رام کنی؟ <svg class="whip" id="whip" viewBox="-8 -12 72 56" aria-hidden="true"><g class="rh0"><path class="rb" fill="#b8742f" stroke="#5a3716" stroke-width="1.1" stroke-linejoin="round"/><path class="rh" fill="none" stroke="#e0a45c" stroke-width=".7" stroke-linecap="round" opacity=".8"/></g><g class="rf"><path d="M0 0L3.2-2.3M0 0L3.4 2.1" stroke="#2b2320" stroke-width="1.5" stroke-linecap="round"/></g><g class="rx" opacity="0"><path d="M0-5L0-8M5-3L7-5M5 3L7 5M0 5L0 8M-5-3L-7-5" stroke="#f2c14e" stroke-width="1.4" stroke-linecap="round"/></g><g transform="rotate(-10 47 30)"><rect x="43" y="19" width="8" height="21" rx="2.2" fill="#a2602a" stroke="#4a2a12" stroke-width="1.2"/><path d="M43.5 24l7 3M43.5 28l7 3M43.5 32l7 3" stroke="#5a3716" stroke-width="1.1"/><rect x="41.6" y="17.6" width="10.8" height="3.4" rx="1.4" fill="#f2c14e" stroke="#4a2a12" stroke-width="1"/><rect x="41.8" y="37.6" width="10.4" height="3.2" rx="1.4" fill="#f2c14e" stroke="#4a2a12" stroke-width="1"/><circle cx="47" cy="42.4" r="2.4" fill="#f2c14e" stroke="#4a2a12" stroke-width="1"/><rect x="42" y="15.6" width="10" height="2.4" rx="1.2" fill="#3b2f2a"/></g></svg></b> اول برو تو اتاق دستگاه‌ها (Device Room) و کار هر دستگاه رو یاد بگیر. بعدش بیا اتاق بازی (Game Lab) و خودت رو امتحان کن.</p>
 <ol class="steps"><li><a href="#learnHead" data-go="learnHead"><b>۱</b>یاد بگیر: برو تو Device Room</a></li><li><a href="#gameSec" data-go="gameSec"><b>۲</b>تمرین کن: بیا Game Lab</a></li></ol>
 </div>
 <div class="search">
@@ -428,7 +428,41 @@ Array.prototype.forEach.call(document.querySelectorAll('.steps a'),function(a){a
 
 })();
 </script>
-<script id="homefx">(function(){
+<script id="whipfx">(function(){
+var svg=document.getElementById('whip');if(!svg)return;
+var NS='http://www.w3.org/2000/svg',N=30;
+function bez(p,t){var u=1-t;return [u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]]}
+var REST=[[45,22],[52,-4],[18,42],[5,12]],BACK=[[45,22],[60,16],[44,-8],[58,-2]];
+function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function bump(x,a,b){return x<0?0:(x<a?sm(x/a):Math.max(0,1-sm((x-a)/b)))}
+var rest=[],back=[],str=[];
+for(var i=0;i<=N;i++){var t=i/N;rest.push(bez(REST,t));back.push(bez(BACK,t));str.push([45-t*52,22-t*7-Math.sin(Math.PI*t)*2.5])}
+var body=svg.querySelector('.rb'),hl=svg.querySelector('.rh'),fork=svg.querySelector('.rf'),burst=svg.querySelector('.rx');
+var T=3.4,st=performance.now(),rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function frame(now){
+ var tau=(typeof window.__whipT==='number')?window.__whipT:((now-st)/1000)%T,P=[];
+ var wb=bump(tau-1.0,0.45,0.0)*1; // windup in
+ var wbw=tau<1.0?0:(tau<1.45?sm((tau-1.0)/.45):(tau<1.62?1-sm((tau-1.45)/.17):0));
+ for(var i=0;i<=N;i++){var t=i/N;
+  var x=rest[i][0],y=rest[i][1];
+  var idle=Math.sin(tau*2.2-t*3)*0.7*t;y+=idle;
+  x+=wbw*(back[i][0]-x);y+=wbw*(back[i][1]-y);
+  var ws=bump(tau-1.5-t*0.34,0.1,0.42);
+  x+=ws*(str[i][0]-x);y+=ws*(str[i][1]-y);
+  if(tau>1.95){var q=tau-1.95;var a=3.6*Math.pow(t,1.5)*Math.exp(-3.2*q)*Math.sin(16*q-8*t);y+=a;x+=a*0.25}
+  P.push([x,y])}
+ var L=[],R=[];
+ for(i=0;i<=N;i++){var a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,w=(2.6-i/N*1.5)/2;L.push((P[i][0]+nx*w).toFixed(2)+','+(P[i][1]+ny*w).toFixed(2));R.push((P[i][0]-nx*w).toFixed(2)+','+(P[i][1]-ny*w).toFixed(2))}
+ body.setAttribute('d','M'+L.join('L')+'L'+R.reverse().join('L')+'Z');
+ var hh=[];for(i=0;i<=N;i++){hh.push(P[i][0].toFixed(2)+','+(P[i][1]-0.5).toFixed(2))}hl.setAttribute('d','M'+hh.join('L'));
+ var e=P[N],p=P[N-2],ang=Math.atan2(e[1]-p[1],e[0]-p[0])*180/Math.PI;
+ fork.setAttribute('transform','translate('+e[0].toFixed(2)+','+e[1].toFixed(2)+') rotate('+ang.toFixed(1)+')');
+ var bt=tau>1.88&&tau<2.12?1-Math.abs(tau-2.0)/0.12:0;
+ burst.setAttribute('opacity',Math.max(0,bt).toFixed(2));burst.setAttribute('transform','translate('+e[0].toFixed(2)+','+e[1].toFixed(2)+') scale('+(0.6+bt).toFixed(2)+')');
+ if(!rm)requestAnimationFrame(frame)}
+if(rm){st=performance.now()-0.2*1000;frame(performance.now())}else requestAnimationFrame(frame);
+})();
+</script><script id="homefx">(function(){
 var C='#ef8a62',Y='#f2c14e',G='#8bc9b0',B='#9fd4f0',Pk='#f3a8c0',Pu='#b9a6e8';
 var D=[
  '<path d="M19 6h10M21 6v14L10 40a4 4 0 0 0 4 6h20a4 4 0 0 0 4-6L27 20V6"/><path d="M14 34h20l4 6a3 3 0 0 1-3 4H13a3 3 0 0 1-3-4z" fill="'+C+'"/>',
