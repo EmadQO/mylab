@@ -15,5 +15,9 @@ window.DEVICES = [
   { id: "gel",         fa: "الکتروفورز ژل", en: "Gel Electrophoresis", tags: "الکتروفورز ژل آگارز DNA باند نردبان ولتاژ جداسازی gel electrophoresis agarose ladder",   path: "gel.html",  color: "#4a6fd6",
     icon: '<rect x="8" y="10" width="48" height="44" rx="6"/><path d="M16 18h8M28 18h8M40 18h8"/><path d="M18 30h6M30 36h6M42 44h6M18 44h6"/>' },
   { id: "microscope",  fa: "میکروسکوپ", en: "Microscope", tags: "میکروسکوپ لام عدسی فوکوس سلول بزرگ‌نمایی شمارش microscope focus objective cell",   path: "microscope.html",  color: "#8a4fc7",
-    icon: '<rect x="24" y="6" width="12" height="22" rx="3" transform="rotate(25 30 17)"/><path d="M18 52h28M32 52V36"/><path d="M20 30a14 14 0 0 0 20 8"/><path d="M14 58h36"/>' }
+    icon: '<rect x="24" y="6" width="12" height="22" rx="3" transform="rotate(25 30 17)"/><path d="M18 52h28M32 52V36"/><path d="M20 30a14 14 0 0 0 20 8"/><path d="M14 58h36"/>' },
+  { id: "spectrophotometer", fa: "اسپکتروفتومتر", en: "Spectrophotometer", tags: "اسپکتروفتومتر نانودراپ جذب طول‌موج کوت بیر لامبرت غلظت spectrophotometer nanodrop absorbance cuvette", path: "spectrophotometer.html", color: "#1aa7c0",
+    icon: '<rect x="8" y="22" width="48" height="26" rx="5"/><path d="M8 35h18M26 28l10 7-10 7z"/><path d="M36 35h20"/>' },
+  { id: "micropipette", fa: "میکروپیپت", en: "Micropipette", tags: "میکروپیپت پیپت نوک حجم میکرولیتر micropipette pipette tip plunger", path: "micropipette.html", color: "#8a9a24",
+    icon: '<rect x="26" y="6" width="12" height="14" rx="3"/><rect x="22" y="20" width="20" height="22" rx="6"/><path d="M28 42l2 16h4l2-16"/>' }
 ];
