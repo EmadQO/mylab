@@ -169,7 +169,7 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 @media (max-width:480px){.bigdoor{width:min(300px,100%);height:auto}}
 @media (prefers-reduced-motion:reduce){.bigdoor .lf,.bigdoor .flg,.bigdoor .tc rect,.big.open::after{animation:none;transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}.brandh{background:none!important;-webkit-text-fill-color:initial!important;color:inherit!important;letter-spacing:0;margin:14px 0 6px;display:flex;align-items:flex-end;gap:2px;direction:ltr;width:fit-content;line-height:1}
-.brandh .lab{font-family:Rye,"Rockwell","Georgia",serif;font-weight:400;font-size:clamp(64px,19vw,112px);line-height:.9;letter-spacing:2px;background:linear-gradient(170deg,#18b5c2 8%,var(--teal) 50%,#0b4f63 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 3px 0 var(--warm)) drop-shadow(0 0 1px #0b4f63);padding-bottom:4px}
+.brandh .lab{font-family:Rye,"Rockwell","Georgia",serif;font-weight:400;font-size:clamp(64px,19vw,112px);line-height:.9;letter-spacing:3px;color:#f7b955;-webkit-text-fill-color:#f7b955;background:none;filter:none;padding-bottom:6px;text-shadow:3px 0 0 var(--ol),-3px 0 0 var(--ol),0 3px 0 var(--ol),0 -3px 0 var(--ol),2px 2px 0 var(--ol),-2px -2px 0 var(--ol),2px -2px 0 var(--ol),-2px 2px 0 var(--ol),0 8px 0 var(--ol),3px 8px 0 var(--ol),-3px 8px 0 var(--ol),6px 10px 0 var(--teal)}
 .brandh .saloon{height:clamp(96px,28vw,150px);width:auto;overflow:visible;margin-bottom:-2px}
 .brandh .sl,.brandh .sr{transform-box:fill-box;animation:swgL 2.6s ease-in-out infinite alternate}
 .brandh .sl{transform-origin:0% 50%}
@@ -258,7 +258,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <g class="sr"><rect x="61" y="64" width="45" height="62" fill="#c4803a" stroke="#5a3716" stroke-width="2"/><path d="M61 80h45M61 96h45M61 112h45" stroke="#5a3716" stroke-width="1.5"/><path d="M69 70v50M77 70v50M85 70v50M93 70v50M101 70v50" stroke="#5a3716" stroke-width="1" opacity=".5"/></g>
 </svg></h1>
 
-<p class="lede">امروز کدوم دستگاه رو رام کنیم؟ اول برو تو اتاق دستگاه‌ها (Device Room) و کارش رو یاد بگیر. بعدش بیا اتاق بازی (Game Lab) و خودت رو امتحان کن.</p>
+<p class="lede">اول برو تو اتاق دستگاه‌ها (Device Room) و کار هر دستگاه رو یاد بگیر. بعدش بیا اتاق بازی (Game Lab) و خودت رو امتحان کن.</p>
 <ol class="steps"><li><a href="#learnHead" data-go="learnHead"><b>۱</b>یاد بگیر: برو تو Device Room</a></li><li><a href="#gameSec" data-go="gameSec"><b>۲</b>تمرین کن: بیا Game Lab</a></li></ol>
 </div>
 <div class="search">
@@ -274,7 +274,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <button id="hallClose" class="hclose" type="button">بستن دروازه ↑</button>
 </section>
 <section id="gameSec" class="gamewrap"></section>
-<p class="foot">دستگاه‌ها به ترتیب حروف الفبای فارسی چیده شدن و به‌مرور اتاق‌های جدید اضافه می‌شه. گربهٔ سرِ در هم می‌گه: «خوابم برد، ولی دستگاه‌های جدید هنوز میان.»</p>
+<p class="foot">دستگاه‌ها به ترتیب حروف الفبای فارسی چیده شدن و به‌مرور اتاق‌های جدید اضافه می‌شه.</p>
 </div>
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><h2 id="mt">اول برو تو اتاق یه دستگاه</h2><p>اتاق بازی واسه تمرین چیزاییه که تو اتاق‌های دستگاه‌ها یاد می‌گیری. بهتره اول یکی‌شون رو ببینی.</p><div class="row"><button id="mLearn" type="button">باشه، می‌رم یاد می‌گیرم</button><button id="mGo" type="button" class="alt">با این حال می‌رم تو اتاق بازی</button></div></div></div>
 <script src="devices.js"></script>
