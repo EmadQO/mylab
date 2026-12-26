@@ -72,6 +72,19 @@ button,input{font-family:inherit}
 .hint{margin:8px 18px 0;font-size:13.5px;line-height:1.8;color:var(--muted);min-height:2.6em;display:flex;gap:8px;align-items:flex-start}
 .hint i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:9px;background:var(--line)}
 .hint.good i{background:var(--good)}.hint.warn i{background:#d99a00}.hint.bad i{background:var(--bad)}
+.ldg{position:absolute;inset:0;z-index:20;background:rgba(15,42,74,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;font:800 17px Vazirmatn,Tahoma,sans-serif;text-align:center;padding:20px}
+.ldg[hidden]{display:none!important}
+.ldsq{display:flex;gap:8px}.ldsq i{width:16px;height:16px;background:#ffd84a;box-shadow:0 3px 0 #14202e;animation:ldb 1s steps(1) infinite}
+.ldsq i:nth-child(2){animation-delay:.2s;background:#2ec4a6}.ldsq i:nth-child(3){animation-delay:.4s;background:#e8805a}
+@keyframes ldb{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ldg small{font:600 13px Vazirmatn,Tahoma,sans-serif;opacity:.8}
+.gate{position:absolute;inset:0;z-index:8;background:rgba(15,42,74,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px max(18px,env(safe-area-inset-bottom,0px))}
+.gate[hidden]{display:none!important}
+.gcard{width:100%;max-width:520px;background:#fff9e0;border:4px solid #14202e;box-shadow:0 6px 0 #14202e;padding:14px 16px;color:#14202e;font:600 14.5px/1.9 Vazirmatn,Tahoma,sans-serif}
+.gcard h4{margin:0 0 6px;font:800 16px Vazirmatn,Tahoma,sans-serif}
+.gcard .gtx{max-height:46vh;overflow:auto}
+.gcard .btn{display:block;width:100%;margin-top:12px;height:50px;font-size:17px}
+.gcard small{display:block;margin-top:8px;color:#46607a;font-size:12.5px}
 .toast{position:absolute;left:50%;top:66px;transform:translateX(-50%) translateY(-20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.25s;z-index:30;max-width:88%;text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .result{position:absolute;inset:0;z-index:10;background:rgba(15,42,74,.55);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
@@ -244,7 +257,7 @@ html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <section id="lobby" aria-label="لابی Game Lab"></section>
 <div id="roomWrap" hidden></div><div id="roomMore" hidden>↓ پایین‌تر هم دستگاه هست</div><div id="roomLess" hidden>↑ بالاتر هم دستگاه هست</div>
 
-<section id="bench" aria-live="polite"></section>
+<section id="bench" aria-live="polite"></section><div class="gate" id="gate" hidden><div class="gcard"><h4>اول توضیح رو بخون</h4><div class="gtx"></div><button class="btn go" id="gateGo" type="button">خوندم، شروع کن!</button><small>تا دکمه رو نزنی زمان نمی‌گذره.</small></div></div><div class="ldg" id="ldg" hidden><div class="ldsq"><i></i><i></i><i></i></div><b>در حال بارگذاری…</b><small>یه لحظه صبر کن</small></div>
 <div class="result" id="result"><div class="rcard" id="rcard"></div></div>
 <div class="result" id="chooser"><div class="rcard" id="chcard"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -484,11 +497,16 @@ function walkTo(x,y,cb){
  w.style.transform='translate('+x+'px,'+y+'px)';curX=x;curY=y;
  follow(dur*1000+500);setTimeout(function(){w.classList.remove('walking');cb()},dur*1000+40);
 }
+var camRaf=0,camY=0;
 function follow(ms){
- var w=$('#walker'),W=$('#roomWrap'),end=performance.now()+ms;
- (function f(){var r=w.getBoundingClientRect(),q=W.getBoundingClientRect();var d=r.top+r.height/2-(q.top+q.height*.5);
-  if(Math.abs(d)>q.height*.08)W.scrollTop+=d*.18;
-  if(performance.now()<end)requestAnimationFrame(f)})();
+ var w=$('#walker'),W=$('#roomWrap'),end=performance.now()+ms+500,last=performance.now();
+ cancelAnimationFrame(camRaf);camY=W.scrollTop;
+ (function f(now){var dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  var r=w.getBoundingClientRect(),q=W.getBoundingClientRect();
+  var tgt=r.top+r.height/2-q.top+W.scrollTop-q.height*.5;tgt=Math.max(0,Math.min(W.scrollHeight-W.clientHeight,tgt));
+  camY+=(tgt-camY)*(1-Math.exp(-dt*2.2));
+  W.scrollTop=camY;
+  if(now<end)camRaf=requestAnimationFrame(f)})(performance.now());
 }
 function moreHint(){var W=$('#roomWrap'),m=$('#roomMore'),u=$('#roomLess');if(!m)return;var sc=W.scrollHeight>W.clientHeight+8;m.hidden=screen!=='room'||!sc||W.scrollTop+W.clientHeight>=W.scrollHeight-24;u.hidden=screen!=='room'||!sc||W.scrollTop<=24}
 function go(id){
@@ -500,7 +518,7 @@ function wireRoom(){
  var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
  var x=$('#hotX');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
 }
-var VER='14',loading={};
+var VER='15',loading={};
 function loadJS(src,cb){
  if(loading[src]){loading[src].push(cb);return}loading[src]=[cb];
  var s=document.createElement('script');s.src=src+'?v='+VER;
@@ -510,23 +528,37 @@ function loadJS(src,cb){
 function enterLab(id,cb){
  function ready(){curLab=LD.labs[id];$('#roomWrap').innerHTML=curLab.room;wireRoom();paintMe();showScreen('room');var W_=$('#roomWrap');W_.scrollTop=W_.scrollHeight;W_.onscroll=moreHint;setTimeout(moreHint,50);if(cb)cb()}
  if(LD.labs[id]){ready();return}
- loadJS('lab-'+id+'.js',function(ok){if(ok&&LD.labs[id])ready();else toast('بارگذاری نشد. اینترنتت رو چک کن')});
+ showLdg('در حال بارگذاری آزمایشگاه…');loadJS('lab-'+id+'.js',function(ok){if(ok&&LD.labs[id]){setTimeout(function(){ready();hideLdg()},40)}else{hideLdg();toast('بارگذاری نشد. اینترنتت رو چک کن')}});
 }
 
+function showLdg(t){var l=$('#ldg');l.querySelector('b').textContent=t||'در حال بارگذاری…';l.hidden=false}
+function hideLdg(){$('#ldg').hidden=true}
+var holdTick=false,gateNorm='',benchT=0;
+function gateOff(){holdTick=false;var g=$('#gate');if(g)g.hidden=true}
+function gateCheck(){
+ var b=$('#bench');if(!b.classList.contains('on')||b.classList.contains('ic')||holdTick&&false)return;
+ if($('#result').classList.contains('on')||performance.now()-benchT<450)return;
+ var m=b.querySelector('.mission');if(!m||m.hidden)return;
+ var txt=(m.textContent||'').trim();if(!txt)return;
+ var n=txt.replace(/\([^)]*\)/g,'').replace(/[0-9۰-۹٪%]/g,'').replace(/\s+/g,' ');
+ if(n===gateNorm)return;gateNorm=n;
+ var g=$('#gate');g.querySelector('.gtx').innerHTML=m.innerHTML;g.hidden=false;holdTick=true;
+}
+try{new MutationObserver(gateCheck).observe($('#bench'),{childList:true,subtree:true,characterData:true});$('#gateGo').addEventListener('click',gateOff)}catch(e){}
 var curApp=null,raf=0,lastT=0;
-function closeBench(){setTimeout(function(){if(typeof moreHint==='function')moreHint()},60);
+function closeBench(){gateOff();gateNorm='';setTimeout(function(){if(typeof moreHint==='function')moreHint()},60);
  cancelAnimationFrame(raf);curApp=null;var b=$('#bench');b.classList.remove('on');b.textContent='';$('#result').classList.remove('on');
 }
 function frame(now){
  var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
- if(curApp&&curApp.tick)curApp.tick(dt);
+ if(curApp&&curApp.tick&&!holdTick)curApp.tick(dt);
  raf=requestAnimationFrame(frame);
 }
 function openBench(id){
  var d=curLab.devs[id];
- function run(){$('#roomMore').hidden=true;$('#roomLess').hidden=true;var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;curApp=LD.dev[id](b);lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+ function run(){gateOff();gateNorm='';benchT=performance.now();$('#roomMore').hidden=true;$('#roomLess').hidden=true;var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;curApp=LD.dev[id](b);lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
  if(LD.dev[id]){run();return}
- toast('در حال بارگذاری…');loadJS(d.f,function(ok){if(ok&&LD.dev[id])run();else toast('بارگذاری نشد. اینترنتت رو چک کن')});
+ showLdg('در حال بارگذاری دستگاه…');loadJS(d.f,function(ok){hideLdg();if(ok&&LD.dev[id])run();else toast('بارگذاری نشد. اینترنتت رو چک کن')});
 }
 function openBenchOld(id){
  var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;

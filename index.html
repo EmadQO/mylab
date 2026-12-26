@@ -178,13 +178,26 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}.brandh{
 @keyframes swgR{0%{transform:scaleX(1) skewY(0)}100%{transform:scaleX(.16) skewY(5deg)}}
 @media (prefers-reduced-motion:reduce){.brandh .sl,.brandh .sr{animation:none;transform:scaleX(.45)}}
 
+/*HOME-START*/
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--teal) 9%,transparent) 1.5px,transparent 1.5px),linear-gradient(90deg,color-mix(in srgb,var(--teal) 9%,transparent) 1.5px,transparent 1.5px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 70%,transparent);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 70%,transparent)}
+.fx{position:fixed;z-index:-1;pointer-events:none;image-rendering:pixelated;opacity:.26;animation:fxr linear infinite;will-change:transform}
+.fx svg{display:block;width:100%;height:100%}
+@keyframes fxr{from{transform:translate(0,0) rotate(-8deg);opacity:0}12%{opacity:.26}50%{transform:translate(22px,-55vh) rotate(8deg)}88%{opacity:.26}to{transform:translate(-14px,-115vh) rotate(-6deg);opacity:0}}
+.steps a{border-radius:6px!important;border:3px solid var(--fg)!important;box-shadow:0 4px 0 var(--fg);font-weight:800}
+.steps a:hover{box-shadow:0 6px 0 var(--fg)!important;transform:translateY(-2px)}
+.steps b{border-radius:4px!important}
+.search input{border-radius:6px;border:3px solid var(--fg);box-shadow:0 4px 0 var(--fg)}
+header{position:relative;padding-bottom:26px;margin-bottom:26px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--teal) 0 12px,transparent 12px 20px);opacity:.45}
+.letter{font-family:Silkscreen,Vazirmatn,monospace}
+@media (prefers-reduced-motion:reduce){.fx{display:none}}
+/*HOME-END*/
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <div>
-<div class="eyebrow"><i></i>دستگاه‌ها و تجهیزات</div>
 <h1 class="brandh" aria-label="LabDoor"><span class="lab" aria-hidden="true">Lab</span>
 <svg class="saloon" viewBox="0 0 120 140" aria-hidden="true" shape-rendering="geometricPrecision">
 <rect x="12" y="18" width="96" height="112" fill="#243a52"/>
@@ -338,8 +351,23 @@ Array.prototype.forEach.call(document.querySelectorAll('.steps a'),function(a){a
  try{r=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
  if(t)t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
 })});
-for(var i=0;i<14;i++){var b=document.createElement('i');b.className='bub';var s=10+Math.random()*34;b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*100)+'%;bottom:-60px;animation-duration:'+(14+Math.random()*18)+'s;animation-delay:'+(-Math.random()*20)+'s';document.body.appendChild(b)}
+
 })();
 </script>
-</body>
+<script id="homefx">(function(){
+var T='#0e7c86',W='#e8805a',Y='#d9981a',P='#7a5cff',G='#3fbf6c';
+var SP=[
+ ['...XXX...|...X.X...|...X.X...|..XX.XX..|.XXOOOXX.|XOOOOOOOX|XOOOOOOOX|.XXXXXXX.',{X:T,O:W}],
+ ['..XX..|.X..X.|.X..X.|.X..X.|.XOOX.|.XOOX.|.XOOX.|..XX..',{X:T,O:Y}],
+ ['XX....XX|.XX..XX.|..XXXX..|...XX...|..XXXX..|.XX..XX.|XX....XX|........',{X:P}],
+ ['....X....|...XXX...|XXXXXXXXX|.XXXXXXX.|..XXXXX..|..XXXXX..|.XXX.XXX.|.XX...XX.',{X:Y}],
+ ['..XXXXXX..|.X......X.|X..OO....X|X.OOOO...X|X..OO....X|.X......X.|..XXXXXX..',{X:T,O:G}],
+ ['...XXXX...|..X....X..|.X.XXXX.X.|.X.X..X.X.|.X.XXXX.X.|..X....X..|...XXXX...',{X:W}]
+];
+function mk(i){var s=SP[i],rows=s[0].split('|'),w=rows[0].length,h=rows.length,o='';
+ rows.forEach(function(r,y){for(var x=0;x<r.length;x++){var ch=r[x];if(ch!=='.')o+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+s[1][ch]+'"/>'}});
+ return '<svg viewBox="0 0 '+w+' '+h+'" shape-rendering="crispEdges" aria-hidden="true">'+o+'</svg>'}
+for(var i=0;i<14;i++){var d=document.createElement('i');d.className='fx';var z=26+Math.floor(Math.random()*4)*8;d.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(Math.random()*96)+'%;bottom:-70px;animation-duration:'+(30+Math.random()*30)+'s;animation-delay:'+(-Math.random()*50)+'s';d.innerHTML=mk(i%SP.length);document.body.appendChild(d)}
+})();
+</script></body>
 </html>
