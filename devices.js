@@ -23,5 +23,13 @@ window.DEVICES = [
   { id: "elisa", fa: "الایزا ریدر", en: "ELISA Plate Reader", tags: "الایزا الیزا پلیت ریدر آنتی‌بادی پلیت ۹۶ چاهک جذب ELISA plate reader antibody TMB", path: "elisa.html", color: "#e2582f",
     icon: '<rect x="6" y="14" width="52" height="34" rx="6"/><circle cx="18" cy="26" r="3"/><circle cx="30" cy="26" r="3"/><circle cx="42" cy="26" r="3"/><circle cx="18" cy="38" r="3"/><circle cx="30" cy="38" r="3"/><circle cx="42" cy="38" r="3"/>' },
   { id: "flow", fa: "فلوسایتومتر", en: "Flow Cytometer", tags: "فلوسایتومتر فلوسیتومتری سلول لیزر گیت FSC SSC فلورسانس flow cytometer cytometry gating", path: "flow.html", color: "#b0309a",
-    icon: '<path d="M32 6v14"/><circle cx="32" cy="28" r="6"/><path d="M8 28h18M38 28h18"/><path d="M24 44h16M20 52h24"/>' }
+    icon: '<path d="M32 6v14"/><circle cx="32" cy="28" r="6"/><path d="M8 28h18M38 28h18"/><path d="M24 44h16M20 52h24"/>' },
+  { id: "balance", fa: "ترازو", en: "Analytical Balance", tags: "ترازو ترازوی تحلیلی وزن گرم تار قایق balance scale weighing tare", path: "balance.html", color: "#5f7a8a",
+    icon: '<rect x="10" y="40" width="44" height="10" rx="3"/><path d="M20 40V26h24v14"/><rect x="24" y="14" width="16" height="8" rx="2"/>' },
+  { id: "phmeter", fa: "پی‌اچ متر", en: "pH Meter", tags: "پی اچ متر الکترود بافر کالیبراسیون اسید قلیا pH meter electrode buffer calibration", path: "phmeter.html", color: "#2f9a6a",
+    icon: '<rect x="8" y="14" width="26" height="36" rx="5"/><rect x="13" y="19" width="16" height="9" rx="2"/><path d="M46 8v30"/><ellipse cx="46" cy="44" rx="5" ry="7"/>' },
+  { id: "freezer", fa: "فریزر ۸۰-", en: "-80 °C Freezer", tags: "فریزر منفی هشتاد فوق سرد نمونه انجماد یخ زدایی freezer ultra low minus 80 samples", path: "freezer.html", color: "#2d78b0",
+    icon: '<rect x="14" y="6" width="36" height="52" rx="5"/><path d="M14 22h36M14 38h36"/><path d="M42 28v6M42 44v6"/>' },
+  { id: "waterbath", fa: "بن‌ماری و شیکر", en: "Water Bath & Shaker", tags: "بن ماری شیکر انکوباتور آب گرم دما لوله water bath shaker incubator", path: "waterbath.html", color: "#b5700f",
+    icon: '<rect x="8" y="30" width="48" height="24" rx="5"/><path d="M14 40q6-6 12 0t12 0t12 0"/><path d="M22 10v18M32 10v18M42 10v18"/>' }
 ];
