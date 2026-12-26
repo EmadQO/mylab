@@ -169,7 +169,7 @@ h1{background:linear-gradient(100deg,var(--fg) 30%,var(--teal) 75%,var(--warm));
 @media (max-width:480px){.bigdoor{width:min(300px,100%);height:auto}}
 @media (prefers-reduced-motion:reduce){.bigdoor .lf,.bigdoor .flg,.bigdoor .tc rect,.big.open::after{animation:none;transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}.brandh{background:none!important;-webkit-text-fill-color:initial!important;color:inherit!important;letter-spacing:0;margin:14px 0 6px;display:flex;align-items:flex-end;gap:2px;direction:ltr;width:fit-content;line-height:1}
-.brandh .lab{font-family:Rye,"Rockwell","Georgia",serif;font-weight:400;font-size:clamp(64px,19vw,112px);line-height:.9;letter-spacing:3px;color:#f7b955;-webkit-text-fill-color:#f7b955;background:none;filter:none;padding-bottom:6px;text-shadow:3px 0 0 var(--ol),-3px 0 0 var(--ol),0 3px 0 var(--ol),0 -3px 0 var(--ol),2px 2px 0 var(--ol),-2px -2px 0 var(--ol),2px -2px 0 var(--ol),-2px 2px 0 var(--ol),0 8px 0 var(--ol),3px 8px 0 var(--ol),-3px 8px 0 var(--ol),6px 10px 0 var(--teal)}
+.brandh .lab{font-family:Rye,"Rockwell","Georgia",serif;font-weight:400;font-size:clamp(64px,19vw,112px);line-height:.9;letter-spacing:3px;color:#f7b955;-webkit-text-fill-color:#f7b955;background:none;filter:none;padding-bottom:6px;text-shadow:3px 0 0 var(--ol),-3px 0 0 var(--ol),0 3px 0 var(--ol),0 -3px 0 var(--ol),2px 2px 0 var(--ol),-2px -2px 0 var(--ol),2px -2px 0 var(--ol),-2px 2px 0 var(--ol),0 8px 0 var(--ol),3px 8px 0 var(--ol),-3px 8px 0 var(--ol),5px 10px 0 #b4582f}
 .brandh .saloon{height:clamp(96px,28vw,150px);width:auto;overflow:visible;margin-bottom:-2px}
 .brandh .sl,.brandh .sr{transform-box:fill-box;animation:swgL 2.6s ease-in-out infinite alternate}
 .brandh .sl{transform-origin:0% 50%}
@@ -201,13 +201,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .plate{border:2.5px solid var(--ol);border-radius:14px;box-shadow:0 4px 0 var(--ol)}
 .devwrap{margin:0 0 22px}
 .dgate{--o:var(--ol);display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;width:100%;margin:18px 0 0;padding:26px 24px 20px;font:inherit;color:var(--fg);text-align:inherit;cursor:pointer;background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 92%,#fff),color-mix(in srgb,var(--teal) 14%,var(--surface)));border:3px solid var(--o);border-radius:30px;box-shadow:0 8px 0 var(--o),0 18px 30px -12px var(--shadow);transition:transform .15s,box-shadow .15s}
-.dgate:hover{transform:translateY(-2px);box-shadow:0 10px 0 var(--o),0 22px 34px -12px var(--shadow)}
+@media (hover:hover){.dgate:hover{transform:translateY(-2px);box-shadow:0 10px 0 var(--o),0 22px 34px -12px var(--shadow)}.dgate:hover .dl{transform:translateX(-14px)}.dgate:hover .dr{transform:translateX(14px)}.dgate.open:hover .dl{transform:translateX(-74px)}.dgate.open:hover .dr{transform:translateX(74px)}}
 .dgate:active{transform:translateY(5px);box-shadow:0 3px 0 var(--o)}
 .dgate:focus-visible{outline:4px solid var(--warm);outline-offset:4px}
 .dgdoor{width:250px;flex:none}
 .dgdoor svg{display:block;width:100%;height:auto;overflow:visible}
 .dgdoor .dl,.dgdoor .dr{transition:transform .55s cubic-bezier(.5,.1,.2,1)}
-.dgate:hover .dl{transform:translateX(-14px)}.dgate:hover .dr{transform:translateX(14px)}
 .dgate.open .dl{transform:translateX(-74px)}.dgate.open .dr{transform:translateX(74px)}
 .dgdoor .led{animation:ledp 1.6s ease-in-out infinite}
 @keyframes ledp{50%{opacity:.25}}
@@ -248,6 +247,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .hallwrap{padding:18px 8px 18px}
 }
 .hallwrap #learnHead{display:none}
+.hall{align-items:end}
+.hall>.door{align-self:end;justify-content:flex-end}
+@media (max-width:480px){.hall{align-items:flex-end}}
 /*HOME-END*/
 </style>
 </head>
