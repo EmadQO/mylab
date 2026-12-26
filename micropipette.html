@@ -129,14 +129,22 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <p class="lede">ابزار دقیق برای جابه‌جا کردن حجم‌های خیلی کم مایع، از کسری از میکرولیتر تا یه میلی‌لیتر. <a class="cta-try" href="#lab">خودت امتحانش کن ↓</a></p>
 <div class="wrap">
 <div class="stage">
-<svg class="main" id="svg" viewBox="0 0 420 470" direction="ltr" role="img" aria-label="پیپت در حال کشیدن و ریختن مایع بین دو ظرف"><rect x="14" y="14" width="392" height="442" rx="18" fill="var(--chip)"/>
+<svg class="main" id="svg" viewBox="0 0 420 470" direction="ltr" role="img" aria-label="پیپت در حال کشیدن و ریختن مایع بین دو ظرف"><defs><clipPath id="tipc"><path d="M-13 -70H13L2 0H-2Z"/></clipPath><clipPath id="cupS"><path d="M55 360H165L150 440H70Z"/></clipPath><clipPath id="cupD"><path d="M255 360H365L350 440H270Z"/></clipPath></defs>
+<rect x="14" y="14" width="392" height="442" rx="18" fill="var(--chip)"/>
 <rect x="30" y="30" width="360" height="410" rx="14" fill="#f1f4dc" stroke="#8a9a24" stroke-width="3"/>
-<g id="pp"><rect x="190" y="50" width="22" height="70" rx="4" fill="#e8e8f0" stroke="#14202e" stroke-width="3"/><rect id="knob" x="183" y="40" width="36" height="16" rx="5" fill="#d6453a" stroke="#14202e" stroke-width="3"/>
-<rect x="170" y="120" width="62" height="110" rx="12" fill="#c5d44e" stroke="#14202e" stroke-width="4"/><rect x="186" y="140" width="30" height="40" rx="3" fill="#14202e"/><text id="dial" x="201" y="168" text-anchor="middle" font-size="20" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">100</text>
-<path id="tip" d="M188 230h26l-8 90h-10z" fill="#e8f4f8" stroke="#14202e" stroke-width="3"/><rect id="liq" x="196" y="320" width="10" height="0" fill="#e8805a"/></g>
-<path d="M90 330l12 90h110l12-90" fill="#dff4f8" stroke="#8a9a24" stroke-width="4"/><rect id="src" x="96" y="380" width="134" height="38" fill="#e8805a" opacity=".85"/>
-<path d="M290 360l8 60h62l8-60" fill="#dff4f8" stroke="#8a9a24" stroke-width="4"/><rect id="dst" x="302" y="418" width="54" height="0" fill="#e8805a" opacity=".85"/>
-<text id="lbl" x="210" y="448" text-anchor="middle" font-size="14" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
+<rect id="src" x="50" y="392" width="120" height="48" fill="#e8805a" clip-path="url(#cupS)"/><path d="M55 360H165L150 440H70Z" fill="#dff4f8" fill-opacity=".35" stroke="#5f6d12" stroke-width="4" stroke-linejoin="round"/>
+<rect id="dst" x="250" y="440" width="120" height="0" fill="#e8805a" clip-path="url(#cupD)"/><path d="M255 360H365L350 440H270Z" fill="#dff4f8" fill-opacity=".35" stroke="#5f6d12" stroke-width="4" stroke-linejoin="round"/>
+<text x="110" y="458" text-anchor="middle" font-size="13" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif">نمونه</text><text x="310" y="458" text-anchor="middle" font-size="13" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif">لولهٔ مقصد</text>
+<g id="pp" transform="translate(210 290)">
+<g id="tg"><path d="M-13 -70H13L2 0H-2Z" fill="#e8f4f8" fill-opacity=".85" stroke="#14202e" stroke-width="3" stroke-linejoin="round"/><rect id="liq" x="-14" y="0" width="28" height="0" fill="#e8805a" clip-path="url(#tipc)"/></g>
+<rect x="-16" y="-76" width="32" height="8" rx="2" fill="#6b7a1a" stroke="#14202e" stroke-width="3"/>
+<rect x="-31" y="-160" width="62" height="86" rx="12" fill="#c5d44e" stroke="#14202e" stroke-width="4"/>
+<rect x="-17" y="-146" width="34" height="38" rx="3" fill="#14202e"/><text id="dial" x="0" y="-119" text-anchor="middle" font-size="22" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">000</text>
+<g id="ej"><rect x="31" y="-150" width="9" height="26" rx="3" fill="#d6453a" stroke="#14202e" stroke-width="3"/></g>
+<g id="pl"><rect x="-6" y="-212" width="12" height="54" fill="#e8e8f0" stroke="#14202e" stroke-width="3"/><rect x="-18" y="-226" width="36" height="16" rx="5" fill="#d6453a" stroke="#14202e" stroke-width="3"/></g>
+</g>
+<path d="M178 400H242L236 440H184Z" fill="#7a8a9a" stroke="#14202e" stroke-width="3" stroke-linejoin="round"/><rect x="172" y="392" width="76" height="10" rx="3" fill="#4d5b69" stroke="#14202e" stroke-width="3"/><text x="210" y="428" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">پسماند</text>
+<text id="lbl" x="210" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
 <button class="play" id="play" type="button" aria-pressed="false">
 <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
 <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
@@ -189,7 +197,7 @@ var STEPS=[
  {t:'تنظیم حجم',h:'اول، حجم رو روی پیپت تنظیم می‌کنن',p:'پیچ بالای پیپت رو می‌چرخونن تا عدد دلخواه تو پنجره بیاد. هیچ‌وقت بیشتر از محدودهٔ پیپت نچرخون، چون خراب می‌شه. بعد نوک (tip) مناسب رو روش فشار می‌دن.',tip:'P1000 عدد رو ×۱۰ می‌خونه. P20 رقم آخر اعشاره.'},
  {t:'کشیدن مایع',h:'بعد، پلانجر رو تا توقف اول فشار می‌دن',p:'نوک رو چند میلی‌متر تو مایع می‌برن و پلانجر رو آروم رها می‌کنن. رها کردن سریع حباب هوا می‌کشه و حجم کم می‌شه.',tip:'نوک رو عمیق نبر. فقط ۲ تا ۳ میلی‌متر کافیه.'},
  {t:'ریختن',h:'بعد، مایع رو تو ظرف مقصد می‌ریزن',p:'نوک رو به دیوارهٔ ظرف تکیه می‌دن و پلانجر رو تا توقف اول فشار می‌دن. بعد برای خالی شدن کامل، تا توقف دوم (blow-out) می‌برن.',tip:'پلانجر رو تا انتها فشار بده و بعد پیپت رو بیرون بیار، نه قبلش.'},
- {t:'دور انداختن نوک',h:'آخر، نوک رو دور می‌ندازن',p:'با دکمهٔ جداکننده نوک رو می‌اندازن تو ظرف زباله. برای هر نمونه نوک جدید می‌گیرن تا آلودگی نشه.',tip:'پیپت پر مایع رو افقی نکن، مایع می‌ره تو بدنه.'}
+ {t:'دور انداختن نوک',h:'آخر، نوک رو دور می‌ندازن',p:'نوک مصرف‌شده زباله‌ست. با دکمهٔ جداکننده نوک رو بالای ظرف مخصوص پسماند می‌ندازن، نه رو میز یا زمین. برای هر نمونه هم نوک جدید می‌گیرن تا آلودگی نشه.',tip:'پیپت پر مایع رو افقی نکن، مایع می‌ره تو بدنه.'}
 ];
 var DUR=[6000,7000,7500,5000];
 var PARTS=[['پیچ تنظیم حجم','Volume adjustment','با چرخوندنش حجم دلخواه تنظیم می‌شه.','<rect x="8" y="6" width="16" height="8" rx="2"/><path d="M16 14v14"/>'],
@@ -221,24 +229,34 @@ function paintLab(){
  sv('circle',{cx:f(clamp(L.V,.2,1000)),cy:68,r:8,fill:cls==='ok'?'#6ce0a0':'#ff6b5b',stroke:'#fff','stroke-width':2},g);
  var t=sv('text',{x:150,y:110,'text-anchor':'middle','font-size':11,fill:'#9fb2c2','font-family':'Vazirmatn,Tahoma,sans-serif'},g);t.textContent='سبز = محدودهٔ پیپت  |  دایره = حجم تو';
 }
+function sg(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function lerp(a,b,t){return a+(b-a)*t}
+function put(x,y,d,tipOp,tipDy,lh,sH,dH,ejd){
+ $('#pp').setAttribute('transform','translate('+x+' '+y+')');$('#pl').setAttribute('transform','translate(0 '+d+')');
+ var tg=$('#tg');tg.setAttribute('transform','translate(0 '+tipDy+')');tg.setAttribute('opacity',tipOp);
+ var l=$('#liq');l.setAttribute('y',-lh);l.setAttribute('height',lh);
+ $('#src').setAttribute('y',440-sH);$('#src').setAttribute('height',sH);$('#dst').setAttribute('y',440-dH);$('#dst').setAttribute('height',dH);
+ $('#ej').setAttribute('transform','translate(0 '+(ejd||0)+')');
+}
 function draw(step,p){
- var knob=$('#knob'),dial=$('#dial'),tip=$('#tip'),liq=$('#liq'),src=$('#src'),dst=$('#dst'),pp=$('#pp'),lbl=$('#lbl');
- var ps='-',v='۱۰۰',pl='-',tp='۰';
- tip.setAttribute('opacity',1);tip.setAttribute('transform','translate(0,0)');knob.setAttribute('y',40);liq.setAttribute('height',0);
- pp.setAttribute('transform','translate(0,0)');src.setAttribute('y',380);src.setAttribute('height',38);dst.setAttribute('height',0);dst.setAttribute('y',418);
- if(step===0){tip.setAttribute('opacity',p>.5?1:0);tip.setAttribute('transform','translate(0,'+(p>.5?0:-30)+')');dial.textContent=String(Math.round(60+ease(p*2)*40));ps='تنظیم';lbl.textContent='عدد رو بچرخون'}
- if(step===1){dial.textContent='100';var d=ease(p<.3?p/.3:1);var down=p<.25?p/.25*90:90;pp.setAttribute('transform','translate(-36,'+(p<.35?down*0.8:80)+')');knob.setAttribute('y',p<.25?40+p/.25*10:(p<.6?50:50-(p-.6)/.4*10));var f=p<.6?0:ease((p-.6)/.4);liq.setAttribute('y',320-f*40);liq.setAttribute('height',f*40);src.setAttribute('height',38-f*8);src.setAttribute('y',380+f*8);ps='کشیدن';pl='توقف اول';tp='۳';lbl.textContent=p<.25?'فشار تا توقف اول':(p<.6?'ورود به مایع':'رها کردن آروم')}
- if(step===2){dial.textContent='100';pp.setAttribute('transform','translate(100,80)');knob.setAttribute('y',p<.5?50:56);var f=p<.5?1:1;liq.setAttribute('y',320);liq.setAttribute('height',40*(1-ease(p)));dst.setAttribute('y',418-ease(p)*30);dst.setAttribute('height',ease(p)*30);src.setAttribute('height',30);src.setAttribute('y',388);ps='ریختن';pl=p>.6?'توقف دوم':'توقف اول';tp='۳';lbl.textContent=p<.6?'تخلیه تا توقف اول':'فشار تا توقف دوم'}
- if(step===3){dial.textContent='100';pp.setAttribute('transform','translate(100,80)');dst.setAttribute('y',388);dst.setAttribute('height',30);src.setAttribute('height',30);src.setAttribute('y',388);tip.setAttribute('transform','translate(0,'+(p>.4?ease((p-.4)/.6)*200:0)+')');tip.setAttribute('opacity',p>.95?0:1);ps='نوک می‌افته';lbl.textContent='نوک رو بنداز'}
+ var ps='-',pl='-',tp='۰',lb='',dv=100;
+ if(step===0){dv=Math.round(100*ease(sg(p,.1,.55)));var t=ease(sg(p,.55,1));put(210,290,0,t,-50*(1-t),0,48,0,0);ps='تنظیم';lb=p<.55?'عدد رو بچرخون':'نوک رو فشار بده';}
+ if(step===1){var x=lerp(210,110,ease(sg(p,0,.2))),y=lerp(290,395,ease(sg(p,.3,.5)))-105*ease(sg(p,.85,1)),d=14*ease(sg(p,.2,.3))-14*sg(p,.5,.85),k=sg(p,.5,.85);
+  put(x,y,d,1,0,50*k,48-8*k,0,0);ps='کشیدن';pl='توقف اول';tp=p>.3&&p<.85?'۳':'۰';lb=p<.3?'فشار تا توقف اول':(p<.5?'نوک رو ببر تو مایع':(p<.85?'آروم رها کن':'نوک رو بالا بیار'));}
+ if(step===2){var x=lerp(110,310,ease(sg(p,0,.25)))+12*ease(sg(p,.25,.4))-12*ease(sg(p,.8,.9)),y=lerp(290,375,ease(sg(p,.25,.4)))-85*ease(sg(p,.8,1)),d=14*ease(sg(p,.4,.65))+10*ease(sg(p,.65,.8))-24*ease(sg(p,.9,1)),k=ease(sg(p,.4,.8));
+  put(x,y,d,1,0,50*(1-k),40,8*k,0);ps='ریختن';pl=p>.65&&p<.9?'توقف دوم':'توقف اول';lb=p<.25?'ببر سمت لولهٔ مقصد':(p<.4?'نوک رو بچسبون به دیواره':(p<.65?'فشار تا توقف اول':(p<.8?'فشار تا توقف دوم':'پیپت رو بیرون بیار')));}
+ if(step===3){var mv=ease(sg(p,0,.3)),e=ease(sg(p,.35,.45)),f=ease(sg(p,.45,.9));put(lerp(310,210,mv),lerp(290,320,mv),0,1,125*f,0,40,8,8*e*(1-sg(p,.5,.6)));ps='نوک می‌افته';lb='نوک رو بنداز تو ظرف پسماند';}
+ $('#dial').textContent=ni.format(dv).replace(/[٬,]/g,'').padStart(3,'۰');
+ $('#lbl').textContent=lb;
  $('#vS').textContent=ps;$('#vV').textContent=ni.format(100);$('#vD').textContent=pl;$('#vB').textContent=tp;
- chip('#cS',step===3?'ok':'bad',step===3?'تمام':'در حال کار');chip('#cV',step===0?'bad':'ok',step===0?'در حال تنظیم':'تنظیم شد');chip('#cD',step===1?'ok':(step===2?'bad':'ok'),pl);chip('#cB',step===3?'ok':'bad',step===3?'جدا شد':'روی پیپته');
+ chip('#cS',step===3?'ok':'bad',step===3?'تمام':'در حال کار');chip('#cV',step===0?'bad':'ok',step===0?'در حال تنظیم':'تنظیم شد');chip('#cD',pl==='-'?'bad':'ok',pl);chip('#cB',step===3?'ok':'bad',step===3?'جدا شد':'روی پیپته');
 }
 ['rP','rV','rT','rS'].forEach(function(id){var e=$('#'+id);e.addEventListener('input',function(){var v=+this.value;if(id==='rP')L.P=[2,20,200,1000][v];if(id==='rV')L.V=v;if(id==='rT')L.T=v;if(id==='rS')L.S=v;paintLab()})});
 var PS={ok:[1,200,100,3,1],low:[2,1000,50,3,1],fast:[2,200,100,3,3],deep:[2,200,100,9,1],big:[1,20,150,3,1]};
 Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){b.addEventListener('click',function(){var p=PS[b.dataset.p];L={P:p[1],V:p[2],T:p[3],S:p[4]};$('#rP').value=p[0]+1;$('#rV').value=L.V;$('#rT').value=L.T;$('#rS').value=L.S;paintLab()})});
 
 
-var cur=0,ap={playing:!reduce,p:0};
+var cur=0,ap={playing:!reduce,p:0};window.__dbg=function(s,q){ap.playing=false;setStep(s);ap.p=q;syncPlay()};
 function setStep(i){cur=i;ap.p=0;var s=STEPS[i],c=$('#cap');c.innerHTML='<h2></h2><p></p><div class="tip"><strong>نکته:</strong><span></span></div>';c.querySelector('h2').textContent=s.h;c.querySelector('p').textContent=s.p;c.querySelector('.tip span').textContent=s.tip;
  Array.prototype.forEach.call($('#steps').children,function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
 STEPS.forEach(function(s,i){var b=el('button','step');b.type='button';b.innerHTML='<b>'+ni.format(i+1)+'</b>'+s.t;b.addEventListener('click',function(){setStep(i)});$('#steps').appendChild(b)});

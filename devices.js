@@ -19,5 +19,9 @@ window.DEVICES = [
   { id: "spectrophotometer", fa: "اسپکتروفتومتر", en: "Spectrophotometer", tags: "اسپکتروفتومتر نانودراپ جذب طول‌موج کوت بیر لامبرت غلظت spectrophotometer nanodrop absorbance cuvette", path: "spectrophotometer.html", color: "#1aa7c0",
     icon: '<rect x="8" y="22" width="48" height="26" rx="5"/><path d="M8 35h18M26 28l10 7-10 7z"/><path d="M36 35h20"/>' },
   { id: "micropipette", fa: "میکروپیپت", en: "Micropipette", tags: "میکروپیپت پیپت نوک حجم میکرولیتر micropipette pipette tip plunger", path: "micropipette.html", color: "#8a9a24",
-    icon: '<rect x="26" y="6" width="12" height="14" rx="3"/><rect x="22" y="20" width="20" height="22" rx="6"/><path d="M28 42l2 16h4l2-16"/>' }
+    icon: '<rect x="26" y="6" width="12" height="14" rx="3"/><rect x="22" y="20" width="20" height="22" rx="6"/><path d="M28 42l2 16h4l2-16"/>' },
+  { id: "elisa", fa: "الایزا ریدر", en: "ELISA Plate Reader", tags: "الایزا الیزا پلیت ریدر آنتی‌بادی پلیت ۹۶ چاهک جذب ELISA plate reader antibody TMB", path: "elisa.html", color: "#e2582f",
+    icon: '<rect x="6" y="14" width="52" height="34" rx="6"/><circle cx="18" cy="26" r="3"/><circle cx="30" cy="26" r="3"/><circle cx="42" cy="26" r="3"/><circle cx="18" cy="38" r="3"/><circle cx="30" cy="38" r="3"/><circle cx="42" cy="38" r="3"/>' },
+  { id: "flow", fa: "فلوسایتومتر", en: "Flow Cytometer", tags: "فلوسایتومتر فلوسیتومتری سلول لیزر گیت FSC SSC فلورسانس flow cytometer cytometry gating", path: "flow.html", color: "#b0309a",
+    icon: '<path d="M32 6v14"/><circle cx="32" cy="28" r="6"/><path d="M8 28h18M38 28h18"/><path d="M24 44h16M20 52h24"/>' }
 ];

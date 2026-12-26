@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کابین ایمنی زیستی | LabDoor</title>
+<meta name="claude:search" content="صفحهٔ آموزشی فارسی الایزا (ELISA) و پلیت‌ریدر با انیمیشن ساندویچ آنتی‌بادی در ته چاهک: پوشش، نمونه، آنتی‌بادی دوم و رنگ‌گیری با TMB. با تغییر تعداد شستشو و زمان رنگ‌گیری می‌شه دید زمینه و سیگنال چطور تغییر می‌کنن.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a cut-away side view of the cabinet on a soft stage, plain control panel beside it. Green = this device and clean air, coral = tips, red = danger. */
+:root{--bg:#edf2f6;--surface:#fff;--fg:#0f2a4a;--muted:#46607a;--acc:#e2582f;--acc-ink:#a3330f;--warm:#e8805a;--warm-ink:#a8481f;--line:#c9d6e2;--halo:#fff;--chip:#e4ebf2;--pill:rgba(255,255,255,.95);--shadow:0 18px 50px rgba(15,42,74,.12);--good:#1c8a5c;--bad:#c0392b;--bad-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--acc:#f4977a;--acc-ink:#f8c0ad;--warm:#f29a76;--warm-ink:#f6b08f;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#f4977a;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--acc:#f4977a;--acc-ink:#f8c0ad;--warm:#f29a76;--warm-ink:#f6b08f;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#f4977a;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px;line-height:1.75;padding-block:22px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1140px;margin:0 auto;padding-top:44px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--acc-ink);font-weight:600;font-size:15px}
+.eyebrow i{display:block;width:38px;height:3px;background:var(--acc);border-radius:2px}
+h1{margin:2px 0 6px;font-size:clamp(34px,8vw,76px);line-height:1.2;font-weight:800;letter-spacing:-1px}
+.lede{margin:0 0 22px;max-width:62ch;color:var(--muted);font-size:17px}
+.wrap{display:grid;gap:22px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start;gap:40px}.stage{position:sticky;top:16px}}
+.stage{position:relative;border-radius:34px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:radial-gradient(circle at 50% 44%,var(--halo) 0%,transparent 66%),var(--surface)}
+.stage svg.main{display:block;width:100%;height:auto;max-height:88vh}
+.alert{position:absolute;right:14px;bottom:72px;left:14px;background:var(--bad);color:var(--bad-ink);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.6}
+.alert[hidden]{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.step{position:relative;text-align:right;background:none;border:0;padding:14px 8px 10px 4px;cursor:pointer;color:var(--muted);font:600 14px/1.45 'Vazirmatn',Tahoma,sans-serif;min-height:68px}
+.step b{display:block;font-size:34px;font-weight:300;line-height:1.1;color:var(--muted)}
+.step::after{content:"";position:absolute;right:0;top:-2.5px;height:3.5px;width:0;background:var(--acc);border-radius:2px}
+.step[aria-current="step"]{color:var(--fg)}.step[aria-current="step"] b{color:var(--acc)}.step[aria-current="step"]::after{width:var(--p,0%)}
+.step:hover{color:var(--fg)}
+.step:focus-visible,.tb:focus-visible,input:focus-visible,.play:focus-visible,.free button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.play{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font:600 15px/1 'Vazirmatn',Tahoma,sans-serif;padding:12px 18px 12px 16px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 6px 18px rgba(15,42,74,.15)}
+.play:hover{border-color:var(--acc)}.play svg{width:18px;height:18px;max-height:none}
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--chip);border-radius:16px;padding:8px 14px;font-size:14px;line-height:1.7;margin-bottom:10px}
+.free[hidden]{display:none}
+.free button{min-height:40px;border:1px solid var(--acc);background:transparent;color:var(--acc-ink);border-radius:999px;padding:4px 14px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.caption{padding:18px 0 6px}
+.caption h2{margin:0 0 6px;font-size:28px;font-weight:800;line-height:1.4}
+.caption p{margin:0 0 12px;font-size:17px;line-height:1.95}
+.tip{display:flex;gap:10px;font-size:15px;line-height:1.8;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.tip strong{color:var(--warm-ink);white-space:nowrap}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:10px}
+.gauge{padding:14px 0 12px;border-top:1.5px solid var(--line);min-width:0}
+.gl{font-size:14.5px;font-weight:600;color:var(--muted)}
+.gv{font-size:44px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}
+.gv small{font-size:16px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 12px 3px 10px;font-size:13.5px;font-weight:600;min-height:28px;line-height:1.5}
+.chip i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.chip.ok{color:var(--good)}.chip.ok i{background:var(--good)}
+.chip.bad{background:var(--bad);color:var(--bad-ink)}.chip.bad i{background:var(--bad-ink)}
+.lab{margin-top:16px;padding-top:20px;border-top:1.5px solid var(--line)}
+.lab h3{margin:0 0 4px;font-size:26px;font-weight:800}
+.lab-p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.9}
+.stat{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;line-height:1.5;margin:4px 0 2px;color:var(--good)}
+.stat i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--good)}
+.stat.warn{color:var(--warm-ink)}.stat.warn i{background:#d99a1e}
+.stat.bad{color:var(--bad)}.stat.bad i{background:var(--bad)}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.tb{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 16px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.tb:hover{border-color:var(--acc)}
+.ctl{padding:12px 0 14px;border-top:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ctl output{color:var(--acc-ink);font-variant-numeric:tabular-nums;text-align:left}
+.ctl .hint{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
+input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28px}
+.fx{display:flex;gap:9px;font-size:14.5px;line-height:1.85;margin:0}
+.fx i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--muted)}
+.fx.good i{background:var(--good)}.fx.warn i{background:#d99a1e}.fx.bad i{background:var(--bad)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line);display:grid;gap:8px}
+.facts h3{margin:0;font-size:20px}
+.facts p{margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+.facts p b{color:var(--fg)}
+.cmp{display:grid;gap:10px;margin:4px 0 2px}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.cm.me{border-color:var(--acc);border-width:1.5px}
+.cm b{display:block;font-size:16px}.cm small{display:inline;direction:ltr;font-weight:400;font-size:12px;color:var(--muted);margin-inline-start:6px}
+.cm .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cm p{margin:6px 0 0;font-size:14px;line-height:1.8}
+.parts{margin-top:40px;padding-top:22px;border-top:1.5px solid var(--line)}
+.parts h3{margin:0;font-size:20px}.parts .pi{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.pg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pg .pc:last-child:nth-child(odd){grid-column:1/-1}}
+.pc{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.pc .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center}
+.pc .ic svg{width:26px;height:26px;fill:none;stroke:var(--acc-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pc .tx{min-width:0}
+.pc b{display:block;font-size:16px}.pc small{display:block;direction:ltr;text-align:right;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.3px}
+.pc p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.85}
+.foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
+.tag{opacity:0;transition:opacity .5s}.tag.on{opacity:1}
+.tag rect{fill:var(--pill);stroke:var(--acc);stroke-width:1.3}.tag text{fill:var(--fg);font:700 13px 'Vazirmatn',Tahoma,sans-serif}.tag line{stroke:var(--acc);stroke-width:1.5}
+/* svg animation */
+.fl{fill:none;stroke:#e2582f;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 8;animation:flow 1.1s linear infinite}
+.fl.thin{stroke-width:2}
+.fl.off{stroke:#8a98a6;animation:none}
+.fl.brk{stroke:#d9382c}
+@keyframes flow{to{stroke-dashoffset:-9}}
+.fg{transition:opacity .5s}.fg.dim{opacity:.16}
+.fan{transform-box:view-box;transform-origin:250px 84px}
+.fan.on{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.swl{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}
+.blink{animation:bl 1s steps(2,jump-none) infinite}
+@keyframes bl{50%{opacity:.25}}
+@media(max-width:480px){.gv{font-size:38px}.caption h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fl,.fan.on,.swl,.blink{animation:none!important}}
+
+/* call to action in lede */
+.cta-try{color:var(--acc-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap;cursor:pointer;transition:text-underline-offset .2s,text-decoration-thickness .2s}
+.cta-try:hover{text-underline-offset:7px;text-decoration-thickness:3px}
+.cta-try:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+#lab{scroll-margin-top:76px}
+#lab h3:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
+html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<div class="app">
+<div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
+<h1>الایزا ریدر</h1>
+<p class="lede">روشی که با آنتی‌بادی و رنگ، مقدار یه پروتئین رو تو نمونه اندازه می‌گیره. پلیت‌ریدر رنگ هر چاهک رو می‌خونه. <a class="cta-try" href="#lab">خودت امتحانش کن ↓</a></p>
+<div class="wrap">
+<div class="stage">
+<svg class="main" id="svg" viewBox="0 0 420 470" direction="ltr" role="img" aria-label="نمای چاهک الایزا با ساندویچ آنتی‌بادی و رنگ‌گیری"><defs><clipPath id="wc"><path d="M118 90H302L284 410Q284 424 270 424H150Q136 424 136 410Z"/></clipPath></defs>
+<rect x="14" y="14" width="392" height="442" rx="18" fill="var(--chip)"/>
+<rect x="30" y="30" width="360" height="410" rx="14" fill="#fbf3e8" stroke="#e2582f" stroke-width="3"/>
+<rect id="liq" x="100" y="200" width="220" height="230" fill="#fff7e6" opacity="0" clip-path="url(#wc)"/>
+<path id="y0" d="M156 408v-14M156 394l-6-8M156 394l6-8" stroke="#e2582f" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><rect id="b0" x="145" y="410" width="22" height="6" fill="#9aa7b4" opacity="0"/><circle id="a0" cx="156" cy="378" r="5" fill="#3da45a" opacity="0"/><path id="d0" d="M156 372v-16M156 356l-6-8M156 356l6-8" stroke="#3a7be0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><circle id="e0" cx="156" cy="338" r="5" fill="#ffd84a" stroke="#14202e" stroke-width="1.5" opacity="0"/><path id="y1" d="M183 408v-14M183 394l-6-8M183 394l6-8" stroke="#e2582f" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><rect id="b1" x="172" y="410" width="22" height="6" fill="#9aa7b4" opacity="0"/><circle id="a1" cx="183" cy="378" r="5" fill="#3da45a" opacity="0"/><path id="d1" d="M183 372v-16M183 356l-6-8M183 356l6-8" stroke="#3a7be0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><circle id="e1" cx="183" cy="338" r="5" fill="#ffd84a" stroke="#14202e" stroke-width="1.5" opacity="0"/><path id="y2" d="M210 408v-14M210 394l-6-8M210 394l6-8" stroke="#e2582f" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><rect id="b2" x="199" y="410" width="22" height="6" fill="#9aa7b4" opacity="0"/><circle id="a2" cx="210" cy="378" r="5" fill="#3da45a" opacity="0"/><path id="d2" d="M210 372v-16M210 356l-6-8M210 356l6-8" stroke="#3a7be0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><circle id="e2" cx="210" cy="338" r="5" fill="#ffd84a" stroke="#14202e" stroke-width="1.5" opacity="0"/><path id="y3" d="M237 408v-14M237 394l-6-8M237 394l6-8" stroke="#e2582f" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><rect id="b3" x="226" y="410" width="22" height="6" fill="#9aa7b4" opacity="0"/><circle id="a3" cx="237" cy="378" r="5" fill="#3da45a" opacity="0"/><path id="d3" d="M237 372v-16M237 356l-6-8M237 356l6-8" stroke="#3a7be0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><circle id="e3" cx="237" cy="338" r="5" fill="#ffd84a" stroke="#14202e" stroke-width="1.5" opacity="0"/><path id="y4" d="M264 408v-14M264 394l-6-8M264 394l6-8" stroke="#e2582f" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><rect id="b4" x="253" y="410" width="22" height="6" fill="#9aa7b4" opacity="0"/><circle id="a4" cx="264" cy="378" r="5" fill="#3da45a" opacity="0"/><path id="d4" d="M264 372v-16M264 356l-6-8M264 356l6-8" stroke="#3a7be0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/><circle id="e4" cx="264" cy="338" r="5" fill="#ffd84a" stroke="#14202e" stroke-width="1.5" opacity="0"/>
+<path d="M118 90H302L284 410Q284 424 270 424H150Q136 424 136 410Z" fill="#dff4f8" fill-opacity=".28" stroke="#14202e" stroke-width="5" stroke-linejoin="round"/>
+<g id="beam" opacity="0"><rect x="196" y="40" width="28" height="48" rx="6" fill="#14202e"/><rect x="190" y="436" width="40" height="8" rx="2" fill="#14202e"/><path d="M210 434V92" stroke="#ffd84a" stroke-width="8" opacity=".55"/></g>
+<text id="lab1" x="210" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
+<button class="play" id="play" type="button" aria-pressed="false">
+<svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
+<svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
+<span id="playTxt">توقف</span>
+</button>
+</div>
+<div>
+<div class="steps" id="steps"></div>
+<div class="caption" id="cap" aria-live="polite"></div>
+<div class="gauges"><div class="gauge"><div class="gl">مرحله</div><div class="gv"><span id="vS">-</span> <small></small></div><span class="chip" id="cS"><i></i><span></span></span></div><div class="gauge"><div class="gl">طول‌موج</div><div class="gv"><span id="vW">-</span> <small>nm</small></div><span class="chip" id="cW"><i></i><span></span></span></div><div class="gauge"><div class="gl">جذب</div><div class="gv"><span id="vA">-</span> <small></small></div><span class="chip" id="cA"><i></i><span></span></span></div><div class="gauge"><div class="gl">نتیجه</div><div class="gv"><span id="vT">-</span> <small></small></div><span class="chip" id="cT"><i></i><span></span></span></div></div>
+<div class="lab" id="lab">
+<h3>خودت امتحان کن</h3>
+<p class="lab-p">تعداد شستشو و زمان رنگ‌گیری رو عوض کن و ببین زمینه و سیگنال چطور تغییر می‌کنن.</p>
+<p class="stat" id="stat" aria-live="polite"><i></i><span></span></p>
+<div class="try"><button class="tb" data-p="ok" type="button">اجرای خوب</button><button class="tb" data-p="nowash" type="button">بدون شستشو</button><button class="tb" data-p="short" type="button">رنگ‌گیری کم</button><button class="tb" data-p="long" type="button">رنگ‌گیری طولانی</button></div>
+<div class="ctl"><label for="rW">تعداد شستشو <output id="oW">۳ بار</output></label><input id="rW" type="range" min="0" max="5" step="1" value="3"></div>
+<div class="ctl"><label for="rT">زمان رنگ‌گیری TMB <output id="oT">۱۵ دقیقه</output></label><input id="rT" type="range" min="0" max="45" step="1" value="15"></div>
+<svg id="sv" viewBox="0 0 300 200" direction="ltr" role="img" aria-label="سیگنال و زمینه" style="width:100%;max-width:360px;display:block;margin:10px auto 0"></svg>
+</div>
+<div class="facts">
+<h3>چند تا نکتهٔ مهم</h3>
+<p><b>چرا ساندویچ؟</b> آنتی‌ژن بین دو آنتی‌بادی قرار می‌گیره. دو بار تشخیص، دقت و اختصاصی بودن رو بالا می‌بره.</p>
+<p><b>چرا دوتایی؟</b> اگه دو تکرار فرق زیادی داشته باشن، یعنی پیپت کردن مشکل داشته و باید تکرار کرد.</p>
+<p><b>نمونهٔ خارج از منحنی:</b> اگه جذب نمونه بالاتر از بالاترین استاندارد بود، نمونه رو رقیق کن و ضریب رقت رو در جواب ضرب کن.</p>
+<p><b>ایمنی:</b> محلول توقف اسیده. دستکش و عینک بزن و پسماند رو طبق دستورالعمل دور بریز.</p>
+</div>
+</div>
+</div>
+<div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg" id="pg"></div></div>
+<p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
+</div>
+<a href="game.html#el" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#e2582f;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<script>
+(function(){
+'use strict';
+
+var $=function(s){return document.querySelector(s)};
+var ni=new Intl.NumberFormat('fa-IR');var NS='http://www.w3.org/2000/svg';
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function sv(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function chip(id,cls,txt){var c=$(id);c.className='chip '+cls;c.querySelector('span').textContent=txt}
+function ease(t){t=clamp(t,0,1);return t*t*(3-2*t)}
+
+
+var STEPS=[
+ {t:'پوشش و بلاک',h:'اول، ته چاهک رو آنتی‌بادی می‌پوشونن',p:'آنتی‌بادی گیرنده (capture) به ته پلاستیک پلیت می‌چسبه. بعد یه ماده مثل BSA (بلاک‌کننده) جاهای خالی رو می‌گیره تا بعداً چیزی غلط نچسبه.',tip:'بعد از هر مرحله پلیت رو سه بار با بافر می‌شورن.'},
+ {t:'نمونه',h:'بعد، نمونه رو می‌ریزن',p:'اگه تو نمونه آنتی‌ژن (همون پروتئین هدف) باشه، به آنتی‌بادی پوشش می‌چسبه. بقیه مواد با شستشو می‌رن.',tip:'استانداردها و نمونه‌ها دوتایی گذاشته می‌شن.'},
+ {t:'آنتی‌بادی دوم',h:'بعد، آنتی‌بادی دوم با آنزیم میاد',p:'آنتی‌بادی دوم (detection) به آنتی‌ژن می‌چسبه. روش یه آنزیم (مثل HRP) سوار شده. این‌جا آنتی‌ژن بین دو آنتی‌بادی «ساندویچ» می‌شه.',tip:'اگه آنتی‌ژن نباشه، آنتی‌بادی دوم جایی برای چسبیدن نداره و شسته می‌شه.'},
+ {t:'رنگ و خوندن',h:'آخر، سوبسترا میاد و رنگ درمیاد',p:'آنزیم TMB رو آبی می‌کنه. بعد محلول توقف (اسید) رنگ رو زرد می‌کنه. پلیت‌ریدر نور ۴۵۰ نانومتر رو رد می‌کنه و جذب (A) رو می‌خونه. هرچی رنگ تیره‌تر، آنتی‌ژن بیشتر.',tip:'جذب باید داخل بازهٔ منحنی استاندارد باشه.'}
+];
+var DUR=[7500,6000,6500,9000];
+var PARTS=[['پلیت ۹۶ چاهکی','96-well plate','پلیت پلاستیکی با ۹۶ چاهک. هر چاهک یه واکنش جدا.','<rect x="4" y="8" width="24" height="16" rx="3"/><circle cx="10" cy="13" r="2"/><circle cx="16" cy="13" r="2"/><circle cx="22" cy="13" r="2"/><circle cx="10" cy="19" r="2"/><circle cx="16" cy="19" r="2"/><circle cx="22" cy="19" r="2"/>'],
+['آنتی‌بادی پوشش','Capture antibody','به ته چاهک می‌چسبه و آنتی‌ژن هدف رو می‌گیره.','<path d="M16 26V14M16 14l-6-8M16 14l6-8"/>'],
+['بلاک‌کننده','Blocking buffer (BSA)','جاهای خالی پلاستیک رو می‌گیره تا زمینه کم بشه.','<rect x="6" y="20" width="20" height="5"/>'],
+['آنتی‌ژن','Antigen','پروتئین یا مولکولی که می‌خوایم اندازه بگیریم.','<circle cx="16" cy="16" r="6"/>'],
+['آنتی‌بادی دوم','Detection antibody','به آنتی‌ژن می‌چسبه و آنزیم داره.','<path d="M16 26V14M16 14l-6-8M16 14l6-8"/><circle cx="16" cy="5" r="3"/>'],
+['آنزیم HRP','Horseradish peroxidase','آنزیمی که سوبسترا رو رنگی می‌کنه.','<circle cx="16" cy="16" r="7"/><path d="M12 16h8"/>'],
+['سوبسترا TMB','TMB substrate','با آنزیم آبی می‌شه.','<path d="M8 8h16l-3 18h-10z"/>'],
+['محلول توقف','Stop solution','اسید؛ واکنش رو متوقف می‌کنه و رنگ رو زرد می‌کنه.','<path d="M8 8h16v16h-16z"/>'],
+['پلیت‌ریدر','Plate reader','جذب هر چاهک رو در ۴۵۰ نانومتر می‌خونه.','<rect x="4" y="12" width="24" height="12" rx="3"/><path d="M16 4v8"/>'],
+['منحنی استاندارد','Standard curve','با غلظت‌های معلوم رسم می‌شه و غلظت نمونه از روش خونده می‌شه.','<path d="M4 26q10 0 16-10t8-12"/>']];
+var L={W:3,T:15};
+function paintLab(){
+ $('#oW').textContent=ni.format(L.W)+' بار';$('#oT').textContent=ni.format(L.T)+' دقیقه';
+ var bg=.05+.9*Math.exp(-.9*L.W),sig=1.4*(1-Math.exp(-L.T/9));var a=bg+sig;
+ var g=$('#sv');g.textContent='';sv('rect',{x:0,y:0,width:300,height:200,fill:'#14202e'},g);
+ sv('rect',{x:70,y:180-bg*55,width:50,height:bg*55,fill:'#ee7a52'},g);sv('rect',{x:180,y:180-sig*55,width:50,height:sig*55,fill:'#6ce0a0'},g);
+ var t=sv('text',{x:95,y:196,'text-anchor':'middle','font-size':11,fill:'#9fb2c2','font-family':'Vazirmatn,Tahoma,sans-serif'},g);t.textContent='زمینه';
+ t=sv('text',{x:205,y:196,'text-anchor':'middle','font-size':11,fill:'#9fb2c2','font-family':'Vazirmatn,Tahoma,sans-serif'},g);t.textContent='سیگنال';
+ var st=$('#stat'),cls='bad',msg;
+ if(a>2.5)msg='جذب کل خیلی بالاست و دستگاه اشباع می‌شه. زمان رنگ‌گیری رو کم کن.';
+ else if(bg>.35)msg='زمینه زیاده چون شستشو کمه. بعد هر مرحله حداقل سه بار بشور.';
+ else if(sig<.4)msg='سیگنال ضعیفه. زمان رنگ‌گیری کم بوده، یه کم بیشتر صبر کن.';
+ else{cls='ok';msg='سیگنال قوی و زمینه کمه. جذب کل حدود '+ni.format(+a.toFixed(2))+'، داخل بازهٔ خوب.'}
+ st.className='stat '+cls;st.querySelector('span').textContent=msg;
+}
+$('#rW').addEventListener('input',function(){L.W=+this.value;paintLab()});$('#rT').addEventListener('input',function(){L.T=+this.value;paintLab()});
+var PS={ok:[3,15],nowash:[0,15],short:[3,2],long:[3,40]};
+Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){b.addEventListener('click',function(){var p=PS[b.dataset.p];L={W:p[0],T:p[1]};$('#rW').value=L.W;$('#rT').value=L.T;paintLab()})});
+function sg(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function draw(step,p){
+ var A=0,ps='-',lb='';
+ for(var i=0;i<5;i++){
+  var o=function(k,v){$('#'+k+i).setAttribute('opacity',v)};
+  var f=clamp(sg(p,.05+i*.04,.2+i*.04),0,1);
+  o('y',step>=1?1:(step===0?f:0));
+  o('b',step>=1?1:(step===0?clamp(sg(p,.55+i*.04,.7+i*.04),0,1):0));
+  o('a',step>=2?1:(step===1?f:0));
+  o('d',step>=3?1:(step===2?f:0));
+  o('e',step>=3?1:(step===2?clamp(sg(p,.5+i*.04,.65+i*.04),0,1):0));
+ }
+ var liq=$('#liq'),beam=$('#beam');beam.setAttribute('opacity',0);liq.setAttribute('opacity',step===0&&p>.4?.5:(step===1?.6:(step===2?.5:0)));liq.setAttribute('fill','#fff7e6');
+ if(step===0){ps=p<.5?'پوشش':'بلاک';lb=p<.5?'آنتی‌بادی پوشش':'بلاک‌کننده'}
+ if(step===1){ps='نمونه';lb='آنتی‌ژن می‌چسبه'}
+ if(step===2){ps='آنتی‌بادی دوم';lb='ساندویچ کامل می‌شه'}
+ if(step===3){var tm=sg(p,0,.35),sp=sg(p,.4,.55),rd=sg(p,.6,.8);liq.setAttribute('y',200);liq.setAttribute('opacity',.85*Math.max(tm,0));
+  liq.setAttribute('fill',sp>.5?'#f0d23a':'#4aa3f0');ps=p<.4?'رنگ آبی':(p<.6?'توقف (زرد)':'خوندن');lb=p<.4?'TMB رنگ می‌ده':(p<.6?'اسید رنگ رو زرد می‌کنه':'نور ۴۵۰ nm');
+  if(p>.6){beam.setAttribute('opacity',rd);A=1.2*rd}}
+ $('#lab1').textContent=lb;
+ $('#vS').textContent=ps;$('#vW').textContent=step===3&&p>.6?ni.format(450):'-';$('#vA').textContent=step===3?ni.format(+A.toFixed(2)):'-';$('#vT').textContent=step===3&&p>.8?'تمام':'-';
+ chip('#cS',step===3?'ok':'bad',step===3?'آخرین مرحله':'در حال ساخت ساندویچ');chip('#cW',step===3&&p>.6?'ok':'bad',step===3&&p>.6?'روی ۴۵۰':'خاموش');chip('#cA',A>0?'ok':'bad',A>0?'خونده شد':'-');chip('#cT',step===3&&p>.8?'ok':'bad',step===3&&p>.8?'نتیجه آماده':'منتظر');
+}
+
+
+var cur=0,ap={playing:!reduce,p:0};window.__dbg=function(s,q){ap.playing=false;setStep(s);ap.p=q;syncPlay()};
+function setStep(i){cur=i;ap.p=0;var s=STEPS[i],c=$('#cap');c.innerHTML='<h2></h2><p></p><div class="tip"><strong>نکته:</strong><span></span></div>';c.querySelector('h2').textContent=s.h;c.querySelector('p').textContent=s.p;c.querySelector('.tip span').textContent=s.tip;
+ Array.prototype.forEach.call($('#steps').children,function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+STEPS.forEach(function(s,i){var b=el('button','step');b.type='button';b.innerHTML='<b>'+ni.format(i+1)+'</b>'+s.t;b.addEventListener('click',function(){setStep(i)});$('#steps').appendChild(b)});
+PARTS.forEach(function(p){var d=el('div','pc');d.innerHTML='<span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">'+p[3]+'</svg></span><div class="tx"><b></b><p></p></div>';d.querySelector('b').innerHTML=p[0]+' <small>'+p[1]+'</small>';d.querySelector('p').textContent=p[2];$('#pg').appendChild(d)});
+function syncPlay(){$('#play').setAttribute('aria-pressed',ap.playing?'true':'false');$('#icoPlay').hidden=ap.playing;$('#icoPause').hidden=!ap.playing;$('#playTxt').textContent=ap.playing?'توقف':'پخش'}
+$('#play').addEventListener('click',function(){ap.playing=!ap.playing;syncPlay()});
+var last=performance.now();
+function tick(now){var dt=Math.min(.1,(now-last)/1000);last=now;
+ if(ap.playing){ap.p+=dt*1000/DUR[cur];if(ap.p>=1)setStep((cur+1)%4)}
+ var p=clamp(ap.p,0,1);draw(cur,p);
+ var s=$('#steps').children[cur];if(s)s.style.setProperty('--p',(p*100).toFixed(1)+'%');
+ requestAnimationFrame(tick)}
+setStep(reduce?2:0);ap.p=reduce?.5:0;syncPlay();paintLab();requestAnimationFrame(tick);
+
+})();
+</script>
+<script>
+(function(){
+var a=document.querySelector('.cta-try'),t=document.getElementById('lab');
+if(!a||!t)return;
+a.addEventListener('click',function(e){
+ e.preventDefault();
+ var r=false;try{r=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+ t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
+ var h=t.querySelector('h3');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(_){h.focus()}}
+});
+})();
+</script>
+</body>
+</html>

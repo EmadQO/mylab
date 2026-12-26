@@ -2,7 +2,7 @@
 var A=LD.api,$=A.$,clamp=A.clamp,fa=A.fa,NS=A.NS,el=A.el,head=A.head,hint=A.hint,stepRow=A.stepRow,showResult=A.showResult,toast=A.toast,closeBench=A.closeBench,lessonLink=A.lessonLink,save=A.save,persist=A.persist,updStars=A.updStars,tot=A.tot,pxDisc=A.pxDisc,reduce=A.reduce;
 function pipette(b){
  head(b,'میکروپیپت');
- A.css('mp','.mpsv{width:100%;display:block;background:#1d2b3a;border:4px solid #14202e;touch-action:manipulation}.pop{display:block;width:100%;margin:8px 0 0;padding:10px 6px;background:#fff;border:3px solid #14202e;box-shadow:0 3px 0 #14202e;cursor:pointer;font:700 14px Vazirmatn,Tahoma,sans-serif;color:#14202e}.pop.bad{background:#f3b0a6;box-shadow:none;opacity:.6}.pop.ok{background:#9be3c8}.mpctl{margin:10px 16px 0;display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--px);box-shadow:0 4px 0 var(--px);padding:8px 12px;font-weight:700;font-size:13.5px}.mpctl input{flex:1;accent-color:#8a9a24;min-width:0;height:28px}.mpctl b{width:60px;text-align:left;flex:none}.mpb{margin:12px 16px 0;width:calc(100% - 32px);height:54px;font-size:18px}.mpq{margin:8px 16px 0;font-weight:800;font-size:14.5px;line-height:1.8}.pbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 16px 0}.pbs .pbtn{padding:10px 4px;background:#fff;border:3px solid #14202e;box-shadow:0 3px 0 #14202e;font:800 14px Vazirmatn,Tahoma,sans-serif;cursor:pointer;color:#14202e}.pbs .pbtn small{display:block;font-weight:600;font-size:11.5px}.pbs .pbtn.sel{background:#e3ee8e;transform:translateY(2px);box-shadow:0 1px 0 #14202e}');
+ A.css('mp','.mpsv{width:100%;display:block;background:#1d2b3a;border:4px solid #14202e;touch-action:manipulation}.pop{display:block;width:100%;margin:8px 0 0;padding:10px 6px;background:#fff;border:3px solid #14202e;box-shadow:0 3px 0 #14202e;cursor:pointer;font:700 14px Vazirmatn,Tahoma,sans-serif;color:#14202e}.pop.bad{background:#f3b0a6;box-shadow:none;opacity:.6}.pop.ok{background:#9be3c8}.mpctl{margin:10px 16px 0;display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--px);box-shadow:0 4px 0 var(--px);padding:8px 12px;font-weight:700;font-size:13.5px}.mpctl input{flex:1;accent-color:#8a9a24;min-width:0;height:28px}.mpctl b{width:60px;text-align:left;flex:none}.zb{position:relative;height:8px;background:#cfd6c0;border:2px solid #14202e;margin-bottom:2px}.zb i{position:absolute;top:0;bottom:0}.z1{left:44%;width:12%;background:#3fbf6c}.z2{left:96%;width:4%;background:#d6453a}.mpb{margin:12px 16px 0;width:calc(100% - 32px);height:54px;font-size:18px}.mpq{margin:8px 16px 0;font-weight:800;font-size:14.5px;line-height:1.8}.pbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 16px 0}.pbs .pbtn{padding:10px 4px;background:#fff;border:3px solid #14202e;box-shadow:0 3px 0 #14202e;font:800 14px Vazirmatn,Tahoma,sans-serif;cursor:pointer;color:#14202e}.pbs .pbtn small{display:block;font-weight:600;font-size:11.5px}.pbs .pbtn.sel{background:#e3ee8e;transform:translateY(2px);box-shadow:0 1px 0 #14202e}');
  var hud=el('div','ichud','<span class="lvn"></span><span class="bsm"></span>');b.appendChild(hud);
  var art=el('div','art');b.appendChild(art);
  var mission=el('div','mission','');b.appendChild(mission);
@@ -47,45 +47,57 @@ function pipette(b){
   prog(D.n,D.list.length);hs.set('','سؤال '+fa(D.n+1)+' از '+fa(D.list.length));
  }
  /* ---------- L2: draw and dispense ---------- */
- var R={r:0,ph:0,v:0,last:0,lt:0,sv:null};
+ var R={tdy:0,drop:false,fin:false,r:0,ph:0,x:210,y:175,tx:210,ty:175,d:0,lh:0,sH:34,dH:0,ok:false};
  function l2(){clear();S.mode='l2';R.r=0;r2()}
- var PH=['۱. پلانجر رو تا توقف اول (ناحیهٔ سبز) فشار بده.','۲. نوک رو توی مایع فرو ببر.','۳. پلانجر رو آروم رها کن تا مایع کشیده بشه. سریع رها کنی حباب میاد.','۴. نوک رو ببر تو لولهٔ مقصد.','۵. پلانجر رو تا توقف دوم (ته) فشار بده تا همه خالی بشه.'];
+ var PH=['۱. پلانجر رو تا توقف اول (ناحیهٔ سبز) فشار بده.','۲. دکمه رو بزن تا نوک بره تو مایع.','۳. پلانجر رو آروم رها کن تا مایع کشیده بشه. سریع رها کنی حباب میاد.','۴. دکمه رو بزن تا نوک بره تو لولهٔ مقصد.','۵. پلانجر رو تا توقف دوم (ته) فشار بده تا همه خالی بشه.','۶. نوک رو ببر بالای ظرف پسماند. نوک مصرف‌شده زباله‌ست و فقط باید تو اون ظرف بیفته.','۶. نوک در حال افتادنه…'];
+ var PIPSVG='<defs><clipPath id="mpTip"><path d="M-13 -70H13L2 0H-2Z"/></clipPath><clipPath id="mpCS"><path d="M50 205H150L138 262H62Z"/></clipPath><clipPath id="mpCD"><path d="M270 205H370L358 262H282Z"/></clipPath></defs>'
+ +'<rect id="mpSrc" x="40" y="228" width="120" height="34" fill="#e8805a" clip-path="url(#mpCS)"/><path d="M50 205H150L138 262H62Z" fill="#dff4f8" fill-opacity=".25" stroke="#c5d44e" stroke-width="3" stroke-linejoin="round"/>'
+ +'<rect id="mpDst" x="260" y="262" width="120" height="0" fill="#e8805a" clip-path="url(#mpCD)"/><path d="M270 205H370L358 262H282Z" fill="#dff4f8" fill-opacity=".25" stroke="#c5d44e" stroke-width="3" stroke-linejoin="round"/>'
+ +'<text x="100" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">نمونه</text><text x="320" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">لولهٔ مقصد</text>'
+ +'<g id="mpBinBack"></g><g id="mpPP" transform="translate(210 175) scale(.62)"><g id="mpTg"><path d="M-13 -70H13L2 0H-2Z" fill="#e8f4f8" fill-opacity=".85" stroke="#14202e" stroke-width="3" stroke-linejoin="round"/><rect id="mpLq" x="-14" y="0" width="28" height="0" fill="#e8805a" clip-path="url(#mpTip)"/></g>'
+ +'<rect x="-16" y="-76" width="32" height="8" rx="2" fill="#6b7a1a" stroke="#14202e" stroke-width="3"/><rect x="-31" y="-160" width="62" height="86" rx="12" fill="#c5d44e" stroke="#14202e" stroke-width="4"/>'
+ +'<rect x="-17" y="-146" width="34" height="38" rx="3" fill="#14202e"/><text x="0" y="-119" text-anchor="middle" font-size="22" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">100</text>'
+ +'<rect x="31" y="-150" width="9" height="26" rx="3" fill="#d6453a" stroke="#14202e" stroke-width="3"/>'
+ +'<g id="mpPl"><rect x="-6" y="-212" width="12" height="54" fill="#e8e8f0" stroke="#14202e" stroke-width="3"/><rect x="-18" y="-226" width="36" height="16" rx="5" fill="#d6453a" stroke="#14202e" stroke-width="3"/></g></g>'
+ +'<path d="M176 228h68l-6 34h-56z" fill="#7a8a9a" stroke="#14202e" stroke-width="2.5" stroke-linejoin="round"/><rect x="172" y="222" width="76" height="8" rx="2" fill="#4d5b69" stroke="#14202e" stroke-width="2"/><text x="210" y="250" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Vazirmatn,Tahoma,sans-serif">پسماند</text>';
+ function paintP(){
+  var g=art.querySelector('#mpPP');if(!g)return;
+  g.setAttribute('transform','translate('+R.x.toFixed(1)+' '+R.y.toFixed(1)+') scale(.62)');
+  art.querySelector('#mpTg').setAttribute('transform','translate(0 '+R.tdy.toFixed(1)+')');art.querySelector('#mpPl').setAttribute('transform','translate(0 '+R.d.toFixed(1)+')');
+  var l=art.querySelector('#mpLq');l.setAttribute('y',-R.lh);l.setAttribute('height',R.lh);
+  var s_=art.querySelector('#mpSrc');s_.setAttribute('y',262-R.sH);s_.setAttribute('height',R.sH);
+  var d_=art.querySelector('#mpDst');d_.setAttribute('y',262-R.dH);d_.setAttribute('height',R.dH)}
+ function done2(){R.r++;prog(R.r,2);S.mode='wait';
+  if(R.r>=2){setTimeout(function(){showResult('<h2>مایع رو دقیق جابه‌جا کردی!</h2><p>تا توقف اول فشار بده، آروم رها کن تا حباب نیاد، و برای تخلیه تا توقف دوم برو. نوک مصرف‌شده زباله‌ست: همیشه با دکمهٔ جداکننده بنداز تو ظرف پسماند، نه رو میز یا زمین.</p>',[{t:'مرحلهٔ آخر',cls:'go',f:function(){intro(2)}}])},400)}else{hs.set('good','عالی!');setTimeout(function(){S.mode='l2';r2()},800)}}
  function r2(){
-  art.textContent='';body.textContent='';R.ph=0;R.v=0;
-  mission.innerHTML='<b>کشیدن و ریختن ('+fa(R.r+1)+' از ۲):</b> مراحل رو به ترتیب انجام بده. با لغزنده پلانجر رو حرکت بده و با دکمه نوک رو جابه‌جا کن.';
-  var sv=mksv(200);R.sv=sv;
-  E(sv,'rect',{x:40,y:10,width:12,height:56,rx:3,fill:'#e8e8f0',stroke:'#14202e','stroke-width':2});R.kn=E(sv,'rect',{x:34,y:6,width:24,height:12,rx:4,fill:'#d6453a',stroke:'#14202e','stroke-width':2});
-  E(sv,'rect',{x:26,y:66,width:40,height:70,rx:8,fill:'#c5d44e',stroke:'#14202e','stroke-width':3});
-  E(sv,'rect',{x:34,y:56,width:24,height:6,fill:'#3fbf6c',opacity:.0});
-  R.tip=E(sv,'path',{d:'M38 136h16l-5 40h-6z',fill:'#e8f4f8',stroke:'#14202e','stroke-width':2});R.liq=E(sv,'rect',{x:43,y:176,width:6,height:0,fill:'#e8805a'});
-  E(sv,'path',{d:'M130 150l8 40h40l8-40',fill:'#dff4f8',stroke:'#fff','stroke-width':2,opacity:.8});R.sl=E(sv,'rect',{x:140,y:160,width:36,height:28,fill:'#e8805a',opacity:.9});TX(sv,158,148,'نمونه',10);
-  E(sv,'path',{d:'M222 150l8 40h40l8-40',fill:'#dff4f8',stroke:'#fff','stroke-width':2,opacity:.8});R.dl=E(sv,'rect',{x:232,y:186,width:36,height:0,fill:'#e8805a',opacity:.9});TX(sv,250,148,'مقصد',10);
-  E(sv,'rect',{x:70,y:20,width:200,height:30,rx:4,fill:'#14202e'});R.msg=TX(sv,170,40,'',11,'#ffd84a');
-  art.appendChild(sv);
-  var c=el('div','mpctl','<span>پلانجر</span><input id="mpP" type="range" min="0" max="100" step="1" value="0"><b></b>');body.appendChild(c);
-  var sl=c.querySelector('input'),sb=c.querySelector('b');R.sl_=sl;
-  var act=el('button','btn go mpb','فرو بردن نوک');act.type='button';body.appendChild(act);R.act=act;
-  function show(){R.msg.textContent=PH[R.ph].slice(0,34);hs.set('',PH[R.ph]);act.hidden=!(R.ph===1||R.ph===3);act.textContent=R.ph===1?'فرو بردن نوک در نمونه':'بردن نوک به لولهٔ مقصد'}
-  function plunger(v){R.kn.setAttribute('y',6+v*.38);sb.textContent=fa(v)}
+  art.textContent='';body.textContent='';R.ph=0;R.x=R.tx=210;R.y=R.ty=175;R.d=0;R.lh=0;R.sH=34;R.dH=0;R.tdy=0;R.drop=false;R.fin=false;
+  mission.innerHTML='<b>کشیدن و ریختن ('+fa(R.r+1)+' از ۲):</b> مراحل رو به ترتیب انجام بده. با لغزنده پلانجر رو فشار بده و با دکمه نوک رو جابه‌جا کن.';
+  var sv=mksv(270);sv.setAttribute('viewBox','0 0 420 270');sv.innerHTML=PIPSVG;art.appendChild(sv);
+  var c=el('div','mpctl','<span>پلانجر</span><div dir="ltr" style="flex:1;min-width:0"><div class="zb"><i class="z1"></i><i class="z2"></i></div><input id="mpP" type="range" min="0" max="100" step="1" value="0"></div><b></b>');body.appendChild(c);
+  var sl=c.querySelector('input'),sb=c.querySelector('b');
+  var act=el('button','btn go mpb','');act.type='button';body.appendChild(act);
+  function show(){hs.set('',PH[R.ph]);act.hidden=!(R.ph===1||R.ph===3||R.ph===5);act.textContent=R.ph===1?'بردن نوک تو نمونه':(R.ph===3?'بردن نوک به لولهٔ مقصد':(R.ph===5?'بردن نوک بالای ظرف پسماند':'جدا کردن نوک'));
+   if(R.ph===1){R.tx=100;R.ty=235}else if(R.ph===3){R.tx=345;R.ty=215}else if(R.ph===0){R.tx=210;R.ty=175}}
+  function dOf(v){return v<=50?v/50*14:14+(v-50)/50*10}
+  function plunger(v){R.d=dOf(v);sb.textContent=fa(v)}
   var lastV=0,lastT=0;
   sl.addEventListener('input',function(){if(S.mode!=='l2')return;var v=+sl.value,now=performance.now();plunger(v);
    if(R.ph===0){if(v>56){mist('از توقف اول رد شدی! برگرد و روی ناحیهٔ سبز بایست.');sl.value=0;plunger(0)}else if(v>=44){R.ph=1;A.beep(600,.06,'triangle');show()}}
-   else if(R.ph===1){if(v<40){sl.value=50;plunger(50);}}
+   else if(R.ph===1){if(v<40){sl.value=50;plunger(50)}}
    else if(R.ph===2){var dt=Math.max(1,now-lastT),sp=(lastV-v)/dt*1000;
-    if(v<lastV&&sp>70&&lastT&&v<46){mist('خیلی سریع رها کردی! حباب هوا کشیده شد.');R.ph=1;sl.value=50;plunger(50);R.liq.setAttribute('height',0);show();lastV=50;lastT=0;return}
-    var f=clamp((50-v)/50,0,1);R.liq.setAttribute('y',176-f*30);R.liq.setAttribute('height',f*30);R.sl.setAttribute('height',28-f*10);R.sl.setAttribute('y',160+f*10);
+    if(v<lastV&&sp>70&&lastT&&v<46){mist('خیلی سریع رها کردی! حباب هوا کشیده شد.');R.ph=1;R.lh=0;R.sH=34;R.tx=210;R.ty=175;sl.value=50;plunger(50);setTimeout(function(){R.tx=100;R.ty=235},500);show();lastV=50;lastT=0;return}
+    var f=clamp((50-v)/50,0,1);R.lh=f*50;R.sH=34-f*8;
     if(v<=2){R.ph=3;A.beep(600,.06,'triangle');show()}}
    else if(R.ph===3){if(v>3){sl.value=0;plunger(0)}}
-   else if(R.ph===4){if(v>=96){R.liq.setAttribute('height',0);R.dl.setAttribute('y',186-14);R.dl.setAttribute('height',14);A.beep(700,.1,'triangle');R.r++;prog(R.r,2);
-     if(R.r>=2){S.mode='none';setTimeout(function(){showResult('<h2>مایع رو دقیق جابه‌جا کردی!</h2><p>تا توقف اول فشار بده، آروم رها کن تا حباب نیاد، و برای تخلیه تا توقف دوم برو. نوک رو بعد از کار حتماً دور بنداز.</p>',[{t:'مرحلهٔ آخر',cls:'go',f:function(){intro(2)}}])},350)}else{hs.set('good','عالی!');setTimeout(r2,700)}}}
+   else if(R.ph===4){var g=clamp(1-v/60,0,1);R.lh=50*g;R.dH=8*(1-g);
+    if(v>=96){R.lh=0;R.dH=8;A.beep(700,.1,'triangle');R.ph=5;sl.value=100;show()}}
    lastV=v;lastT=now});
   act.addEventListener('click',function(){if(S.mode!=='l2')return;
-   if(R.ph===1){R.ph=2;lastV=50;lastT=0;R.tip.setAttribute('transform','translate(112,12)');R.kn.parentNode&&0;A.beep(500,.05,'triangle');show()}
-   else if(R.ph===3){R.ph=4;R.tip.setAttribute('transform','translate(204,12)');show()}});
-  var d=el('div','mpq','');d.textContent='';body.appendChild(d);
-  prog(R.r,2);show();plunger(0);
-  // move tip with plunger group positions
-  var up=el('button','btn alt mpb','آوردن نوک بالا (برای شروع مجدد)');
+   if(R.ph===1){R.ph=2;lastV=50;lastT=0;A.beep(500,.05,'triangle');show()}
+   else if(R.ph===3){R.ph=4;show()}
+   else if(R.ph===5){if(!R.eject){R.eject=true;R.tx=210;R.ty=185;act.textContent='جدا کردن نوک تو ظرف پسماند';return}R.ph=6;R.drop=true;act.hidden=true;hs.set('','نوک رفت تو ظرف پسماند.')}});
+  R.eject=false;
+  prog(R.r,2);show();plunger(0);paintP();
  }
  /* ---------- L3: choose pipette and load the plate ---------- */
  var T={n:0,list:[],sel:null};
@@ -97,8 +109,8 @@ function pipette(b){
   if(T.n>=T.list.length){S.mode='none';finish();return}
   var q=T.list[T.n];T.sel=null;
   mission.innerHTML='<b>پر کردن پلیت ('+fa(T.n+1)+' از '+fa(T.list.length)+'):</b> باید <b>'+fa(String(q.v).replace('.','٫'))+' µL</b> بریزی تو چاهک روشن. پیپتی رو انتخاب کن که این حجم تو محدودهٔ اونه، بعد روی چاهک بزن.';
-  var sv=mksv(170);E(sv,'rect',{x:10,y:10,width:280,height:150,rx:8,fill:'#2b3d52',stroke:'#fff','stroke-width':2});
-  for(var i=0;i<24;i++){var cx=36+(i%6)*46,cy=34+Math.floor(i/6)*38;var w=E(sv,'circle',{cx:cx,cy:cy,r:14,fill:i===q.well?'#ffd84a':'#0f1a26',stroke:'#7aa0c0','stroke-width':2,style:'cursor:pointer','data-t':i===q.well?'1':'0'});
+  var sv=mksv(190);E(sv,'rect',{x:8,y:8,width:284,height:174,rx:10,fill:'#2b3d52',stroke:'#fff','stroke-width':2});
+  for(var i=0;i<24;i++){var cx=40+(i%6)*44,cy=36+Math.floor(i/6)*40;var w=E(sv,'circle',{cx:cx,cy:cy,r:13,fill:i===q.well?'#ffd84a':'#0f1a26',stroke:'#7aa0c0','stroke-width':2,style:'cursor:pointer','data-t':i===q.well?'1':'0'});
    (function(w,i){w.addEventListener('click',function(){if(S.mode!=='l3')return;
     if(!T.sel){mist('اول پیپت رو انتخاب کن.');return}
     if(i!==q.well){mist('این چاهک نیست. چاهک زرد رو بزن.');return}
@@ -117,7 +129,7 @@ function pipette(b){
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> میکروپیپت حجم‌های خیلی کم مایع رو دقیق جابه‌جا می‌کنه. عدد رو بخون، دو توقف رو بشناس و پیپت مناسب رو انتخاب کن.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);
- return {tick:function(dt){}};
+ return {tick:function(dt){if(S.mode==='l2'||S.mode==='wait'){var k=1-Math.exp(-7*dt);if(R.drop&&!R.fin){R.tdy+=dt*240;if(R.tdy>=125){R.fin=true;done2()}}R.x+=(R.tx-R.x)*k;R.y+=(R.ty-R.y)*k;paintP()}}};
 }
 LD.dev.mp=pipette;
 
