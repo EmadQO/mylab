@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Game Lab</title>
+<title>Game Lab | LabDoor</title>
 <meta name="claude:search" content="بازی آموزشی فارسی با سبک پیکسلی شبیه ماینکرفت و روبلاکس: یک لابی با چند در برای رشته‌های داروسازی، که فقط در آزمایشگاه بیوتکنولوژی روشن است. داخلش روی سانتریفیوژ، بیوراکتور یا انکوباتور بزن و با دکمه‌ها و اسلایدرها یک مأموریت کوچک انجام بده.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,10 +222,15 @@ body{background:#0f1923}
 .btns[hidden],.mission[hidden],.mt[hidden],#bench .btn[hidden]{display:none!important}
 html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#game{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#game input,#game textarea{-webkit-user-select:text;user-select:text}#rotor.spin{animation-timing-function:steps(20)}
 .art .ev{border-radius:0!important;border:3px solid #14202e;box-shadow:3px 3px 0 #14202e;font-weight:800}
+#bench.ge{--p1:#6f8ff0;--p2:#2e48a8;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 25%,transparent 0 50%) 0 0/32px 32px,#6d86e0}
+#bench.mi{--p1:#9a74e8;--p2:#4f2c9c;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 25%,transparent 0 50%) 0 0/32px 32px,#8e6fdc}
 #bench.ac{--p1:#e8b84a;--p2:#9a6a10;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 25%,transparent 0 50%) 0 0/32px 32px,#e3b655}
 #bench.pc{--p1:#e86a9a;--p2:#9c2257;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 25%,transparent 0 50%) 0 0/32px 32px,#e0709c}
 #bench.bs{--p1:#4fc08d;--p2:#1b7049;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 25%,transparent 0 50%) 0 0/32px 32px,#3fae7d}
 #roomWrap svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+#roomLess{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));background:#14202e;color:#fff;border:3px solid #fff;font:800 13px Vazirmatn,Tahoma,sans-serif;padding:6px 14px;z-index:5;pointer-events:none;animation:rmu 1.2s steps(2) infinite}
+@keyframes rmu{50%{transform:translate(-50%,-4px)}}
+#roomLess[hidden]{display:none!important}
 #roomMore{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#14202e;color:#fff;border:3px solid #fff;font:800 13px Vazirmatn,Tahoma,sans-serif;padding:6px 14px;z-index:5;pointer-events:none;animation:rmb 1.2s steps(2) infinite}
 @keyframes rmb{50%{transform:translate(-50%,4px)}}
 #roomMore[hidden]{display:none!important}
@@ -237,7 +242,7 @@ html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:tr
 <div class="tr"><button class="round" id="avBtn" type="button" aria-label="انتخاب شخصیت"></button><div class="stars" aria-label="ستاره‌ها"><b>★</b><span id="starN">۰</span></div></div>
 </div>
 <section id="lobby" aria-label="لابی Game Lab"></section>
-<div id="roomWrap" hidden></div><div id="roomMore" hidden>↓ پایین‌تر هم دستگاه هست</div>
+<div id="roomWrap" hidden></div><div id="roomMore" hidden>↓ پایین‌تر هم دستگاه هست</div><div id="roomLess" hidden>↑ بالاتر هم دستگاه هست</div>
 
 <section id="bench" aria-live="polite"></section>
 <div class="result" id="result"><div class="rcard" id="rcard"></div></div>
@@ -257,10 +262,10 @@ function pad(n){return (n<10?'0':'')+n}
 var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 
 /* ---------- stars ---------- */
-var save={cf:0,br:0,ic:0,bs:0,pc:0,ac:0};function tot(){return save.cf+save.br+save.ic+save.bs+save.pc+save.ac}
-try{var s=JSON.parse(localStorage.getItem('labdoor-game-v1')||'null');if(s&&typeof s==='object'){save.cf=+s.cf||0;save.br=+s.br||0;save.ic=+s.ic||0;save.pc=+s.pc||0;save.ac=+s.ac||0;save.bs=+s.bs||0;save.pc=+s.pc||0}}catch(e){}
+var save={cf:0,br:0,ic:0,bs:0,pc:0,ac:0,ge:0,mi:0};function tot(){return save.cf+save.br+save.ic+save.bs+save.pc+save.ac+save.ge+save.mi}
+try{var s=JSON.parse(localStorage.getItem('labdoor-game-v1')||'null');if(s&&typeof s==='object'){save.cf=+s.cf||0;save.br=+s.br||0;save.ic=+s.ic||0;save.pc=+s.pc||0;save.ac=+s.ac||0;save.ge=+s.ge||0;save.mi=+s.mi||0;save.bs=+s.bs||0;save.pc=+s.pc||0}}catch(e){}
 function persist(){try{localStorage.setItem('labdoor-game-v1',JSON.stringify(save))}catch(e){}}
-var RANKS=[[0,'کارآموز'],[1,'کمک‌آزمایشگاه'],[5,'تکنسین'],[11,'مسئول بخش'],[16,'مدیر آزمایشگاه']];
+var RANKS=[[0,'کارآموز'],[1,'کمک‌آزمایشگاه'],[6,'تکنسین'],[14,'مسئول بخش'],[21,'مدیر آزمایشگاه']];
 function rank(){var r=RANKS[0][1],t=tot();RANKS.forEach(function(x){if(t>=x[0])r=x[1]});return r}
 function updStars(){$('#starN').textContent=fa(tot());try{$('#avBtn').title=rank()}catch(e){}}
 updStars();
@@ -424,9 +429,9 @@ function paintMe(){
  var fc=$('#face');if(fc)fc.innerHTML=charSVG(me);
  $('#avBtn').innerHTML='<svg viewBox="-27 -99 54 54" shape-rendering="crispEdges" aria-hidden="true">'+charSVG(me).replace(/class="limb [a-zA-Z]+"/g,'')+'</svg>';
 }
-function makeCode(){try{return 'LD2-'+btoa(JSON.stringify({s:[save.cf,save.br,save.ic,save.bs,save.pc,save.ac],m:K.map(function(k){return me[k]})}))}catch(e){return ''}}
+function makeCode(){try{return 'LD2-'+btoa(JSON.stringify({s:[save.cf,save.br,save.ic,save.bs,save.pc,save.ac,save.ge,save.mi],m:K.map(function(k){return me[k]})}))}catch(e){return ''}}
 function readCode(t){try{t=String(t).trim();var p=t.slice(0,4);if(p!=='LD1-'&&p!=='LD2-')return false;var o=JSON.parse(atob(t.slice(4)));var s=o.s,m=o.m;if(!Array.isArray(s)||!Array.isArray(m))return false;
- save.cf=clamp(+s[0]||0,0,3);save.br=clamp(+s[1]||0,0,3);save.ic=clamp(+s[2]||0,0,3);save.bs=clamp(+s[3]||0,0,3);save.pc=clamp(+s[4]||0,0,3);save.ac=clamp(+s[5]||0,0,3);persist();updStars();
+ save.cf=clamp(+s[0]||0,0,3);save.br=clamp(+s[1]||0,0,3);save.ic=clamp(+s[2]||0,0,3);save.bs=clamp(+s[3]||0,0,3);save.pc=clamp(+s[4]||0,0,3);save.ac=clamp(+s[5]||0,0,3);save.ge=clamp(+s[6]||0,0,3);save.mi=clamp(+s[7]||0,0,3);persist();updStars();
  if(p==='LD1-')me=migrate1({skin:m[0],hair:m[1],hc:m[2],coat:m[3],gl:m[4]});else{var q={};K.forEach(function(k,i){q[k]=m[i]});me=sanitize(q)}
  hasChar=true;saveMe();paintMe();return true}catch(e){return false}}
 function saveMe(){try{localStorage.setItem('labdoor-char-v2',JSON.stringify(me))}catch(e){}}
@@ -485,7 +490,7 @@ function follow(ms){
   if(Math.abs(d)>q.height*.08)W.scrollTop+=d*.18;
   if(performance.now()<end)requestAnimationFrame(f)})();
 }
-function moreHint(){var W=$('#roomWrap'),m=$('#roomMore');if(!m)return;m.hidden=screen!=='room'||W.scrollTop+W.clientHeight>=W.scrollHeight-24||W.scrollHeight<=W.clientHeight+8}
+function moreHint(){var W=$('#roomWrap'),m=$('#roomMore'),u=$('#roomLess');if(!m)return;var sc=W.scrollHeight>W.clientHeight+8;m.hidden=screen!=='room'||!sc||W.scrollTop+W.clientHeight>=W.scrollHeight-24;u.hidden=screen!=='room'||!sc||W.scrollTop<=24}
 function go(id){
  if(busy)return;busy=true;var s=curLab.devs[id];
  walkTo(AISLE,s.y,function(){walkTo(AISLE+16*s.side,s.y,function(){
@@ -495,7 +500,7 @@ function wireRoom(){
  var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
  var x=$('#hotX');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
 }
-var VER='13',loading={};
+var VER='14',loading={};
 function loadJS(src,cb){
  if(loading[src]){loading[src].push(cb);return}loading[src]=[cb];
  var s=document.createElement('script');s.src=src+'?v='+VER;
@@ -519,7 +524,7 @@ function frame(now){
 }
 function openBench(id){
  var d=curLab.devs[id];
- function run(){$('#roomMore').hidden=true;var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;curApp=LD.dev[id](b);lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+ function run(){$('#roomMore').hidden=true;$('#roomLess').hidden=true;var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;curApp=LD.dev[id](b);lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
  if(LD.dev[id]){run();return}
  toast('در حال بارگذاری…');loadJS(d.f,function(ok){if(ok&&LD.dev[id])run();else toast('بارگذاری نشد. اینترنتت رو چک کن')});
 }
@@ -583,7 +588,7 @@ function buildLobby(){
 
 function init(){
 paintMe();buildLobby();
-var hm=location.hash.match(/^#(cf|br|ic|bs|pc|ac)$/);
+var hm=location.hash.match(/^#(cf|br|ic|bs|pc|ac|ge|mi)$/);
 if(hm){enterLab('bio',function(){setTimeout(function(){if($('#chooser').classList.contains('on'))pendingGo=hm[1];else go(hm[1])},600)})}else showScreen('lobby');
 if(!hasChar)setTimeout(openChooser,300);
 }

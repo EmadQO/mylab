@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>میکروسکوپ | LabDoor</title>
+<meta name="claude:search" content="صفحهٔ آموزشی فارسی میکروسکوپ نوری با انیمیشن چهار مرحله: گذاشتن لام، نور و عدسی کوچک، بزرگ‌نمایی و فوکوس و دیدن و شمارش سلول‌ها. می‌توان عدسی، فوکوس و نور را عوض کرد.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a cut-away side view of the cabinet on a soft stage, plain control panel beside it. Green = this device and clean air, coral = tips, red = danger. */
+:root{--bg:#edf2f6;--surface:#fff;--fg:#0f2a4a;--muted:#46607a;--acc:#8a4fc7;--acc-ink:#5c2d96;--warm:#e8805a;--warm-ink:#a8481f;--line:#c9d6e2;--halo:#fff;--chip:#e4ebf2;--pill:rgba(255,255,255,.95);--shadow:0 18px 50px rgba(15,42,74,.12);--good:#1c8a5c;--bad:#c0392b;--bad-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--acc:#b78be6;--acc-ink:#cfb0f2;--warm:#f29a76;--warm-ink:#f6b08f;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#b78be6;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--acc:#b78be6;--acc-ink:#cfb0f2;--warm:#f29a76;--warm-ink:#f6b08f;--line:#25415a;--halo:#1a3a52;--chip:#18304a;--pill:rgba(15,34,51,.94);--shadow:0 18px 50px rgba(0,0,0,.45);--good:#b78be6;--bad:#f07a68;--bad-ink:#2a0a05;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px;line-height:1.75;padding-block:22px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:1140px;margin:0 auto;padding-top:44px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--acc-ink);font-weight:600;font-size:15px}
+.eyebrow i{display:block;width:38px;height:3px;background:var(--acc);border-radius:2px}
+h1{margin:2px 0 6px;font-size:clamp(34px,8vw,76px);line-height:1.2;font-weight:800;letter-spacing:-1px}
+.lede{margin:0 0 22px;max-width:62ch;color:var(--muted);font-size:17px}
+.wrap{display:grid;gap:22px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start;gap:40px}.stage{position:sticky;top:16px}}
+.stage{position:relative;border-radius:34px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:radial-gradient(circle at 50% 44%,var(--halo) 0%,transparent 66%),var(--surface)}
+.stage svg.main{display:block;width:100%;height:auto;max-height:88vh}
+.alert{position:absolute;right:14px;bottom:72px;left:14px;background:var(--bad);color:var(--bad-ink);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.6}
+.alert[hidden]{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.step{position:relative;text-align:right;background:none;border:0;padding:14px 8px 10px 4px;cursor:pointer;color:var(--muted);font:600 14px/1.45 'Vazirmatn',Tahoma,sans-serif;min-height:68px}
+.step b{display:block;font-size:34px;font-weight:300;line-height:1.1;color:var(--muted)}
+.step::after{content:"";position:absolute;right:0;top:-2.5px;height:3.5px;width:0;background:var(--acc);border-radius:2px}
+.step[aria-current="step"]{color:var(--fg)}.step[aria-current="step"] b{color:var(--acc)}.step[aria-current="step"]::after{width:var(--p,0%)}
+.step:hover{color:var(--fg)}
+.step:focus-visible,.tb:focus-visible,input:focus-visible,.play:focus-visible,.free button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.play{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font:600 15px/1 'Vazirmatn',Tahoma,sans-serif;padding:12px 18px 12px 16px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 6px 18px rgba(15,42,74,.15)}
+.play:hover{border-color:var(--acc)}.play svg{width:18px;height:18px;max-height:none}
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--chip);border-radius:16px;padding:8px 14px;font-size:14px;line-height:1.7;margin-bottom:10px}
+.free[hidden]{display:none}
+.free button{min-height:40px;border:1px solid var(--acc);background:transparent;color:var(--acc-ink);border-radius:999px;padding:4px 14px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.caption{padding:18px 0 6px}
+.caption h2{margin:0 0 6px;font-size:28px;font-weight:800;line-height:1.4}
+.caption p{margin:0 0 12px;font-size:17px;line-height:1.95}
+.tip{display:flex;gap:10px;font-size:15px;line-height:1.8;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.tip strong{color:var(--warm-ink);white-space:nowrap}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:10px}
+.gauge{padding:14px 0 12px;border-top:1.5px solid var(--line);min-width:0}
+.gl{font-size:14.5px;font-weight:600;color:var(--muted)}
+.gv{font-size:44px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}
+.gv small{font-size:16px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 12px 3px 10px;font-size:13.5px;font-weight:600;min-height:28px;line-height:1.5}
+.chip i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.chip.ok{color:var(--good)}.chip.ok i{background:var(--good)}
+.chip.bad{background:var(--bad);color:var(--bad-ink)}.chip.bad i{background:var(--bad-ink)}
+.lab{margin-top:16px;padding-top:20px;border-top:1.5px solid var(--line)}
+.lab h3{margin:0 0 4px;font-size:26px;font-weight:800}
+.lab-p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.9}
+.stat{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;line-height:1.5;margin:4px 0 2px;color:var(--good)}
+.stat i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--good)}
+.stat.warn{color:var(--warm-ink)}.stat.warn i{background:#d99a1e}
+.stat.bad{color:var(--bad)}.stat.bad i{background:var(--bad)}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.tb{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 16px;font:600 14px/1.3 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+.tb:hover{border-color:var(--acc)}
+.ctl{padding:12px 0 14px;border-top:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ctl output{color:var(--acc-ink);font-variant-numeric:tabular-nums;text-align:left}
+.ctl .hint{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
+input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28px}
+.fx{display:flex;gap:9px;font-size:14.5px;line-height:1.85;margin:0}
+.fx i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--muted)}
+.fx.good i{background:var(--good)}.fx.warn i{background:#d99a1e}.fx.bad i{background:var(--bad)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line);display:grid;gap:8px}
+.facts h3{margin:0;font-size:20px}
+.facts p{margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+.facts p b{color:var(--fg)}
+.cmp{display:grid;gap:10px;margin:4px 0 2px}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.cm.me{border-color:var(--acc);border-width:1.5px}
+.cm b{display:block;font-size:16px}.cm small{display:inline;direction:ltr;font-weight:400;font-size:12px;color:var(--muted);margin-inline-start:6px}
+.cm .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cm p{margin:6px 0 0;font-size:14px;line-height:1.8}
+.parts{margin-top:40px;padding-top:22px;border-top:1.5px solid var(--line)}
+.parts h3{margin:0;font-size:20px}.parts .pi{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.pg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pg .pc:last-child:nth-child(odd){grid-column:1/-1}}
+.pc{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.pc .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center}
+.pc .ic svg{width:26px;height:26px;fill:none;stroke:var(--acc-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pc .tx{min-width:0}
+.pc b{display:block;font-size:16px}.pc small{display:block;direction:ltr;text-align:right;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.3px}
+.pc p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.85}
+.foot{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:70ch}
+.tag{opacity:0;transition:opacity .5s}.tag.on{opacity:1}
+.tag rect{fill:var(--pill);stroke:var(--acc);stroke-width:1.3}.tag text{fill:var(--fg);font:700 13px 'Vazirmatn',Tahoma,sans-serif}.tag line{stroke:var(--acc);stroke-width:1.5}
+/* svg animation */
+.fl{fill:none;stroke:#8a4fc7;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 8;animation:flow 1.1s linear infinite}
+.fl.thin{stroke-width:2}
+.fl.off{stroke:#8a98a6;animation:none}
+.fl.brk{stroke:#d9382c}
+@keyframes flow{to{stroke-dashoffset:-9}}
+.fg{transition:opacity .5s}.fg.dim{opacity:.16}
+.fan{transform-box:view-box;transform-origin:250px 84px}
+.fan.on{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.swl{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}
+.blink{animation:bl 1s steps(2,jump-none) infinite}
+@keyframes bl{50%{opacity:.25}}
+@media(max-width:480px){.gv{font-size:38px}.caption h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fl,.fan.on,.swl,.blink{animation:none!important}}
+
+/* call to action in lede */
+.cta-try{color:var(--acc-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap;cursor:pointer;transition:text-underline-offset .2s,text-decoration-thickness .2s}
+.cta-try:hover{text-underline-offset:7px;text-decoration-thickness:3px}
+.cta-try:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+#lab{scroll-margin-top:76px}
+#lab h3:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
+html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<div class="app">
+<div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
+<h1>میکروسکوپ</h1>
+<p class="lede">دستگاهی که چیزایی رو که با چشم دیده نمی‌شن، مثل سلول‌ها و میکروب‌ها، بزرگ نشون می‌ده. <a class="cta-try" href="#lab">خودت امتحانش کن ↓</a></p>
+<div class="wrap">
+<div class="stage">
+<svg class="main" id="svg" viewBox="0 0 420 470" direction="ltr" role="img" aria-label="میدان دید میکروسکوپ با سلول‌های زنده و مرده و نمای کنار میکروسکوپ"><rect x="14" y="14" width="392" height="442" rx="18" fill="var(--chip)"/>
+<defs><clipPath id="cp"><circle cx="210" cy="170" r="130"/></clipPath><filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="gb" stdDeviation="0"/></filter></defs>
+<circle cx="210" cy="170" r="136" fill="#14202e"/>
+<g clip-path="url(#cp)"><rect x="70" y="30" width="280" height="280" fill="#fdf6d8" id="fov"/><g id="cells" filter="url(#bl)"></g><rect x="70" y="30" width="280" height="280" fill="#000" id="dark" opacity="1"/></g>
+<circle cx="210" cy="170" r="130" fill="none" stroke="#8d99a6" stroke-width="5"/>
+<g id="ls" transform="translate(0,330)"><rect x="40" y="86" width="340" height="14" rx="4" fill="#8d99a6"/>
+<rect id="slide" x="140" y="70" width="140" height="10" rx="2" fill="#cfe9f5" stroke="#6f8fa6" stroke-width="2"/>
+<rect x="160" y="96" width="100" height="22" rx="4" fill="#5b6978"/>
+<path id="beam" d="M190 96L230 96L216 74L204 74z" fill="#ffd84a" opacity="0"/>
+<g id="obj"><rect x="198" y="40" width="24" height="28" rx="3" fill="#46607a"/><rect id="objl" x="203" y="66" width="14" height="8" fill="#14202e"/></g></g>
+<text id="otxt" x="210" y="335" text-anchor="middle" font-size="14" font-weight="800" fill="var(--fg)" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
+<button class="play" id="play" type="button" aria-pressed="false">
+<svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
+<svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
+<span id="playTxt">توقف</span>
+</button>
+</div>
+<div>
+<div class="steps" id="steps"></div>
+<div class="caption" id="cap" aria-live="polite"></div>
+<div class="gauges"><div class="gauge"><div class="gl">بزرگ‌نمایی کل</div><div class="gv"><span id="vO">۴۰</span> <small>×</small></div><span class="chip" id="cO"><i></i><span></span></span></div><div class="gauge"><div class="gl">میدان دید</div><div class="gv"><span id="vF">۴</span> <small>mm</small></div><span class="chip" id="cF"><i></i><span></span></span></div><div class="gauge"><div class="gl">وضوح</div><div class="gv"><span id="vC">-</span> <small></small></div><span class="chip" id="cC"><i></i><span></span></span></div><div class="gauge"><div class="gl">نور</div><div class="gv"><span id="vL">۰</span> <small>٪</small></div><span class="chip" id="cL"><i></i><span></span></span></div></div>
+<div class="lab" id="lab">
+<h3>خودت امتحان کن</h3>
+<p class="lab-p">عدسی، فوکوس و نور رو عوض کن و ببین تصویر کی تیز می‌شه. با ۱۰۰× فقط با روغن می‌شه دید.</p>
+<p class="stat" id="stat" aria-live="polite"><i></i><span></span></p>
+<div class="try"><button class="tb" data-p="ok" type="button">تصویر خوب</button><button class="tb" data-p="blur" type="button">بی‌فوکوس</button><button class="tb" data-p="dark" type="button">نور کم</button><button class="tb" data-p="bright" type="button">نور زیاد</button><button class="tb" data-p="noil" type="button">۱۰۰× بدون روغن</button></div>
+<div class="ctl"><label>عدسی شیئی</label><div class="try"><button class="tb ob" data-o="4" type="button">۴×</button><button class="tb ob" data-o="10" type="button">۱۰×</button><button class="tb ob" data-o="40" type="button">۴۰×</button><button class="tb ob" data-o="100" type="button">۱۰۰×</button></div></div>
+<div class="ctl"><label for="rF">پیچ ریز (فوکوس) <output id="oF">۰</output></label><input id="rF" type="range" min="-10" max="10" step="1" value="0"></div>
+<div class="ctl"><label for="rL">شدت نور <output id="oL">۷۰٪</output></label><input id="rL" type="range" min="0" max="100" step="1" value="70"></div>
+<div class="ctl" hidden><label class="sw"><input id="kO" type="checkbox">روغن ایمرسیون زده شده</label></div>
+<svg id="sv" viewBox="0 0 300 200" direction="ltr" role="img" aria-label="تصویر میکروسکوپ" style="width:100%;max-width:360px;display:block;margin:10px auto 0"></svg>
+</div>
+<div class="facts">
+<h3>چند تا نکتهٔ مهم</h3>
+<p><b>بزرگ‌نمایی کل:</b> بزرگ‌نمایی عدسی شیئی ضربدر چشمی. مثلاً شیئی ۴۰× با چشمی ۱۰× می‌شه ۴۰۰×.</p>
+<p><b>چرا باید از ۴× شروع کنی؟</b> میدان دید بزرگه و نمونه راحت پیدا می‌شه. هر چی بزرگ‌نمایی بالاتر، میدان دید کوچک‌تر و فوکوس حساس‌تر.</p>
+<p><b>روغن ایمرسیون برای چیه؟</b> بین لام و عدسی ۱۰۰× هوا هست و نور رو پراکنده می‌کنه. روغن ضریب شکستی نزدیک شیشه داره و تصویر رو تیزتر می‌کنه.</p>
+<p><b>رنگ تریپان بلو:</b> فقط تو غشای سلول‌های مرده نفوذ می‌کنه و آبیشون می‌کنه. سلول زنده شفاف می‌مونه.</p>
+<p><b>ایمنی و نگه‌داری:</b> عدسی رو فقط با کاغذ مخصوص تمیز کن. بعد از کار روی کوچک‌ترین عدسی بذار و چراغ رو خاموش کن. لام‌های آلوده رو طبق دستورالعمل دور بریز.</p>
+</div>
+</div>
+</div>
+<div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg" id="pg"></div></div>
+<p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
+</div>
+<a href="game.html#mi" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#8a4fc7;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<script>
+(function(){
+'use strict';
+
+var $=function(s){return document.querySelector(s)};
+var ni=new Intl.NumberFormat('fa-IR');var NS='http://www.w3.org/2000/svg';
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function sv(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function chip(id,cls,txt){var c=$(id);c.className='chip '+cls;c.querySelector('span').textContent=txt}
+function ease(t){t=clamp(t,0,1);return t*t*(3-2*t)}
+
+
+var STEPS=[
+ {t:'نمونه و لام',h:'اول، نمونه رو روی لام می‌ذارن',p:'یه قطره از نمونه رو روی لام شیشه‌ای می‌ریزن و یه لامل نازک روش می‌ذارن تا صاف بشه و حباب نداشته باشه. بعد لام رو زیر گیره‌های سکوی میکروسکوپ می‌ذارن.',tip:'نمونه باید نازک باشه، وگرنه نور از توش رد نمی‌شه.'},
+ {t:'نور و عدسی کوچک',h:'بعد، با کم‌ترین بزرگ‌نمایی شروع می‌کنن',p:'چراغ رو روشن می‌کنن و عدسی ۴× رو می‌ذارن. اینطوری میدان دید بزرگه و راحت‌تر نمونه پیدا می‌شه. اول با پیچ درشت فوکوس می‌کنن.',tip:'همیشه از کوچک‌ترین بزرگ‌نمایی شروع کن، نه از بزرگ.'},
+ {t:'بزرگ‌نمایی و فوکوس',h:'بعد، عدسی‌ها رو بزرگ‌تر می‌کنن',p:'با گردوندن عدسی‌ها به ۱۰× و ۴۰×، سلول‌ها بزرگ‌تر می‌شن ولی میدان دید کوچک می‌شه و فوکوس حساس‌تر. از اینجا به بعد فقط پیچ ریز (fine focus) رو می‌گردونن.',tip:'با عدسی ۴۰× هیچ‌وقت پیچ درشت رو نچرخون، لام می‌شکنه.'},
+ {t:'دیدن و شمارش',h:'آخر، سلول‌ها رو بررسی می‌کنن',p:'حالا شکل سلول‌ها، تعداد و رنگشون مشخصه. مثلاً با رنگ تریپان بلو، سلول‌های مرده آبی می‌شن و زنده‌ها شفاف می‌مونن. می‌شه با لام هموسیتومتر شمردشون.',tip:'قبل از شمارش، نمونه رو خوب مخلوط کن تا سلول‌ها یکنواخت پخش بشن.'}
+];
+var DUR=[6500,6500,9000,7500];
+var PARTS=[['چشمی','Eyepiece','جایی که از توش نگاه می‌کنی. معمولاً ۱۰× بزرگ‌نمایی داره.','<circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="3"/>'],
+['عدسی شیئی','Objective lens','عدسی‌های ۴×، ۱۰×، ۴۰× و ۱۰۰× که روی برج‌ک قرار دارن. بزرگ‌نمایی کل = شیئی × چشمی.','<rect x="11" y="4" width="10" height="16" rx="2"/><path d="M13 20v6M19 20v6"/>'],
+['برجک','Revolving nosepiece','عدسی‌ها رو نگه می‌داره و با چرخوندنش عوض می‌شن.','<circle cx="16" cy="16" r="10"/><circle cx="16" cy="9" r="2"/><circle cx="23" cy="19" r="2"/><circle cx="9" cy="19" r="2"/>'],
+['سکو','Stage','جایی که لام می‌شینه. گیره‌هاش لام رو نگه می‌دارن و می‌شه لام رو حرکت داد.','<rect x="4" y="14" width="24" height="6" rx="2"/><path d="M8 20v6M24 20v6"/>'],
+['پیچ درشت','Coarse focus','برای فوکوس اولیه با عدسی کوچک. حرکتش زیاده.','<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/>'],
+['پیچ ریز','Fine focus','برای فوکوس دقیق، به‌خصوص با ۴۰× و ۱۰۰×. حرکتش خیلی کمه.','<circle cx="16" cy="16" r="6"/><path d="M16 6v3M16 23v3M6 16h3M23 16h3"/>'],
+['چراغ','Light source','نور رو از زیر نمونه می‌فرسته. شدتش رو با دیمر کم و زیاد می‌کنن.','<circle cx="16" cy="14" r="6"/><path d="M16 4v2M6 14h2M24 14h2M11 24h10"/>'],
+['دیافراگم','Iris diaphragm','مقدار نور و کنتراست رو تنظیم می‌کنه. با بسته شدنش، کنتراست بیشتر و نور کمتر می‌شه.','<circle cx="16" cy="16" r="10"/><path d="M16 6l8 12M6 14l12 10M26 16L12 26"/>'],
+['کندانسور','Condenser','نور رو روی نمونه متمرکز می‌کنه و کیفیت تصویر رو بهتر می‌کنه.','<path d="M6 8h20L18 20h-4z"/><path d="M16 20v6"/>'],
+['روغن ایمرسیون','Immersion oil','فقط برای عدسی ۱۰۰×. یه قطره بین لام و عدسی می‌ذارن تا نور کمتر پراکنده بشه.','<path d="M16 5c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"/>'],
+['لام و لامل','Slide & coverslip','لام شیشه‌ایه که نمونه روش قرار می‌گیره و لامل نازک روی نمونه، تا صاف بشه و از عدسی دور بمونه.','<rect x="4" y="12" width="24" height="8" rx="1"/>']];
+var L={obj:10,foc:0,lig:70,oil:false};
+var FOVD={4:4.5,10:1.8,40:.45,100:.18};
+var cells=$('#cells'),C=[];
+for(var i=0;i<26;i++){var a=i*2.4,r=18+((i*37)%110);C.push({x:210+Math.cos(a)*r,y:170+Math.sin(a)*r,s:7+(i%4)*2,dead:i%5===0})}
+var CE=C.map(function(c){var g=sv('g',{},cells);sv('circle',{r:c.s,fill:c.dead?'#6f9ee0':'#e8a2b8',stroke:c.dead?'#2d4f9a':'#a8486a','stroke-width':2},g);sv('circle',{r:c.s/3,fill:c.dead?'#2d4f9a':'#8a2d4d'},g);return g});
+function view(obj,foc,lig,oil){
+ var z=obj===4?.55:obj===10?1:obj===40?1.9:2.8;var blur=Math.abs(foc)*(obj===4?2:obj===10?4:obj===40?7:10);
+ if(obj===100&&!oil)blur+=6;
+ var br=clamp(lig/100,0,1);return {z:z,blur:blur,br:br}
+}
+function paintCells(v){CE.forEach(function(g,i){var c=C[i];g.setAttribute('transform','translate('+(210+(c.x-210)*v.z)+','+(170+(c.y-170)*v.z)+') scale('+v.z+')')});$('#gb').setAttribute('stdDeviation',v.blur.toFixed(2));$('#dark').setAttribute('opacity',(1-v.br).toFixed(2))}
+function draw(step,p){
+ var ob=4,foc=0,lig=0,slide=0,txt='';
+ if(step===0){slide=1-ease(p);lig=0;foc=0;txt='لام داره روی سکو می‌شینه';ob=4}
+ else if(step===1){lig=ease(p)*80;foc=(1-ease(p))*1.6;ob=4;txt='عدسی ۴× و فوکوس'}
+ else if(step===2){lig=80;var k=p<.35?0:(p<.7?1:2);ob=[4,10,40][k];var q=p<.35?p/.35:(p<.7?(p-.35)/.35:(p-.7)/.3);foc=(1-ease(q))*(k===2?.9:.6);txt='عدسی '+ni.format(ob)+'× و پیچ ریز'}
+ else{lig=80;ob=40;foc=0;txt='سلول‌های زنده (صورتی) و مرده (آبی)'}
+ $('#slide').setAttribute('x',140+slide*-200);$('#slide').setAttribute('opacity',1);
+ var v=view(ob,foc,lig,false);paintCells(v);
+ $('#beam').setAttribute('opacity',lig/160);$('#otxt').textContent=txt;
+ $('#vO').textContent=ni.format(ob*10);$('#vF').textContent=ni.format(FOVD[ob]*10/10).replace('٫','٫');$('#vC').textContent=v.blur<1?'تیز':(v.blur<3?'کمی تار':'تار');$('#vL').textContent=ni.format(Math.round(lig));
+ chip('#cO',ob===4?'ok':'ok',ob===4?'کم':(ob===10?'متوسط':'زیاد'));chip('#cF',ob>10?'bad':'ok',ob>10?'کوچک':'بزرگ');chip('#cC',v.blur<1.2?'ok':'bad',v.blur<1.2?'فوکوس':'بی‌فوکوس');chip('#cL',lig<20?'bad':'ok',lig<20?'کم':'خوب');
+}
+function paintLab(){
+ $('#oF').textContent=(L.foc>0?'+':'')+ni.format(L.foc);$('#oL').textContent=ni.format(L.lig)+'٪';
+ var v=view(L.obj,L.foc/10,L.lig,L.oil);
+ var g=$('#sv');g.textContent='';sv('rect',{x:0,y:0,width:300,height:200,fill:'#14202e'},g);
+ sv('circle',{cx:150,cy:100,r:90,fill:'#fdf6d8'},g);
+ var f=sv('filter',{id:'lb',x:'-30%',y:'-30%',width:'160%',height:'160%'},g);var fb=sv('feGaussianBlur',{stdDeviation:v.blur.toFixed(2)},f);
+ var cg=sv('g',{filter:'url(#lb)'},g);
+ C.forEach(function(c){var x=150+(c.x-210)*v.z*.7,y=100+(c.y-170)*v.z*.7,r=c.s*v.z*.7;if(Math.hypot(x-150,y-100)<86)sv('circle',{cx:x,cy:y,r:r,fill:c.dead?'#6f9ee0':'#e8a2b8',stroke:c.dead?'#2d4f9a':'#a8486a','stroke-width':1.5},cg)});
+ sv('rect',{x:0,y:0,width:300,height:200,fill:'#000',opacity:1-v.br},g);
+ var st=$('#stat'),cls='bad',msg;
+ if(L.obj===100&&!L.oil)msg='با عدسی ۱۰۰× باید روغن ایمرسیون بزنی، وگرنه تصویر تار و کم‌نور می‌شه.';
+ else if(L.lig<25)msg='نور خیلی کمه. چراغ رو بیشتر کن.';
+ else if(L.lig>90)msg='نور زیادی تصویر رو سفید می‌کنه و جزئیات رو می‌بره.';
+ else if(Math.abs(L.foc)>1)msg='تصویر تاره. با پیچ ریز فوکوس رو تنظیم کن.';
+ else{cls='ok';msg='تصویر تیز و روشنه. بزرگ‌نمایی کل: '+ni.format(L.obj*10)+'×، میدان دید: '+ni.format(FOVD[L.obj])+' میلی‌متر.'}
+ st.className='stat '+cls;st.querySelector('span').textContent=msg;
+ Array.prototype.forEach.call(document.querySelectorAll('.ob'),function(b){b.setAttribute('aria-pressed',+b.dataset.o===L.obj?'true':'false');b.style.outline=+b.dataset.o===L.obj?'3px solid currentColor':''});
+ $('#kO').closest('.ctl').hidden=L.obj!==100;
+}
+$('#rF').addEventListener('input',function(){L.foc=+this.value;paintLab()});$('#rL').addEventListener('input',function(){L.lig=+this.value;paintLab()});$('#kO').addEventListener('change',function(){L.oil=this.checked;paintLab()});
+Array.prototype.forEach.call(document.querySelectorAll('.ob'),function(b){b.addEventListener('click',function(){L.obj=+b.dataset.o;if(L.obj!==100)L.oil=false;$('#kO').checked=L.oil;paintLab()})});
+var PS={ok:[10,0,70,0],blur:[40,5,70,0],dark:[10,0,10,0],bright:[10,0,98,0],noil:[100,0,70,0]};
+Array.prototype.forEach.call(document.querySelectorAll('.tb'),function(b){b.addEventListener('click',function(){var p=PS[b.dataset.p];L={obj:p[0],foc:p[1],lig:p[2],oil:!!p[3]};$('#rF').value=L.foc;$('#rL').value=L.lig;$('#kO').checked=L.oil;paintLab()})});
+
+
+var cur=0,ap={playing:!reduce,p:0};
+function setStep(i){cur=i;ap.p=0;var s=STEPS[i],c=$('#cap');c.innerHTML='<h2></h2><p></p><div class="tip"><strong>نکته:</strong><span></span></div>';c.querySelector('h2').textContent=s.h;c.querySelector('p').textContent=s.p;c.querySelector('.tip span').textContent=s.tip;
+ Array.prototype.forEach.call($('#steps').children,function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+STEPS.forEach(function(s,i){var b=el('button','step');b.type='button';b.innerHTML='<b>'+ni.format(i+1)+'</b>'+s.t;b.addEventListener('click',function(){setStep(i)});$('#steps').appendChild(b)});
+PARTS.forEach(function(p){var d=el('div','pc');d.innerHTML='<span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">'+p[3]+'</svg></span><div class="tx"><b></b><p></p></div>';d.querySelector('b').innerHTML=p[0]+' <small>'+p[1]+'</small>';d.querySelector('p').textContent=p[2];$('#pg').appendChild(d)});
+function syncPlay(){$('#play').setAttribute('aria-pressed',ap.playing?'true':'false');$('#icoPlay').hidden=ap.playing;$('#icoPause').hidden=!ap.playing;$('#playTxt').textContent=ap.playing?'توقف':'پخش'}
+$('#play').addEventListener('click',function(){ap.playing=!ap.playing;syncPlay()});
+var last=performance.now();
+function tick(now){var dt=Math.min(.1,(now-last)/1000);last=now;
+ if(ap.playing){ap.p+=dt*1000/DUR[cur];if(ap.p>=1)setStep((cur+1)%4)}
+ var p=clamp(ap.p,0,1);draw(cur,p);
+ var s=$('#steps').children[cur];if(s)s.style.setProperty('--p',(p*100).toFixed(1)+'%');
+ requestAnimationFrame(tick)}
+setStep(reduce?2:0);ap.p=reduce?.5:0;syncPlay();paintLab();requestAnimationFrame(tick);
+
+})();
+</script>
+<script>
+(function(){
+var a=document.querySelector('.cta-try'),t=document.getElementById('lab');
+if(!a||!t)return;
+a.addEventListener('click',function(e){
+ e.preventDefault();
+ var r=false;try{r=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+ t.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
+ var h=t.querySelector('h3');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(_){h.focus()}}
+});
+})();
+</script>
+</body>
+</html>

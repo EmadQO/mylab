@@ -11,5 +11,9 @@ window.DEVICES = [
   { id: "pcr",         fa: "ترموسایکلر (PCR)", en: "Thermocycler", tags: "پی‌سی‌آر PCR تکثیر DNA پرایمر Taq ژنتیک ژن واکنش زنجیره‌ای پلیمراز دما سیکل qPCR",   path: "pcr.html",  color: "#d6457a",
     icon: '<rect x="8" y="16" width="48" height="12" rx="4"/><rect x="12" y="28" width="40" height="22" rx="3"/><path d="M20 34v10M28 34v10M36 34v10M44 34v10"/><path d="M16 56h32"/>' },
   { id: "autoclave",   fa: "اتوکلاو", en: "Autoclave", tags: "استریل بخار فشار ضدعفونی ۱۲۱ درجه اسپور میکروب psi steam sterilization",   path: "autoclave.html",  color: "#d9981a",
-    icon: '<rect x="8" y="14" width="40" height="34" rx="10"/><circle cx="28" cy="31" r="9"/><path d="M52 24v20M40 8h12"/><path d="M14 54h28"/>' }
+    icon: '<rect x="8" y="14" width="40" height="34" rx="10"/><circle cx="28" cy="31" r="9"/><path d="M52 24v20M40 8h12"/><path d="M14 54h28"/>' },
+  { id: "gel",         fa: "الکتروفورز ژل", en: "Gel Electrophoresis", tags: "الکتروفورز ژل آگارز DNA باند نردبان ولتاژ جداسازی gel electrophoresis agarose ladder",   path: "gel.html",  color: "#4a6fd6",
+    icon: '<rect x="8" y="10" width="48" height="44" rx="6"/><path d="M16 18h8M28 18h8M40 18h8"/><path d="M18 30h6M30 36h6M42 44h6M18 44h6"/>' },
+  { id: "microscope",  fa: "میکروسکوپ", en: "Microscope", tags: "میکروسکوپ لام عدسی فوکوس سلول بزرگ‌نمایی شمارش microscope focus objective cell",   path: "microscope.html",  color: "#8a4fc7",
+    icon: '<rect x="24" y="6" width="12" height="22" rx="3" transform="rotate(25 30 17)"/><path d="M18 52h28M32 52V36"/><path d="M20 30a14 14 0 0 0 20 8"/><path d="M14 58h36"/>' }
 ];

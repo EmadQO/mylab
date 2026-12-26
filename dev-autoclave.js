@@ -43,7 +43,7 @@ function autoclave(b){
  function l2(){
   clear();S.mode='l2';
   mission.innerHTML='<b>چرخهٔ استریل:</b> اول با «شیر خروجی» هوا رو بیرون بده و ببند. بعد «گرما» رو نگه دار تا فشار به ۱۵ برسه. حدود ۱۵ ثانیه تو ناحیهٔ سبز نگهش دار. آخر هم صبر کن فشار صفر بشه و بعد در رو باز کن.';
-  art.innerHTML='<div class="gau"><div><small>فشار (psi)</small><span id="gP">۰</span></div><div><small>دما (°C)</small><span id="gT">۲۵</span></div></div><svg id="gb" viewBox="0 0 300 40" direction="ltr" shape-rendering="crispEdges" style="width:100%;display:block;background:#1d2b3a;border:3px solid #14202e"><rect x="164" y="0" width="22" height="40" fill="#3fbf6c" opacity=".6"/><rect id="gm" x="0" y="8" width="8" height="24" fill="#ffd84a"/></svg><div class="cab" id="ph"></div>';
+  art.innerHTML='<div class="gau"><div><small>فشار (psi)</small><span id="gP">۰</span></div><div><small>دما (°C)</small><span id="gT">۲۵</span></div></div><svg id="gb" viewBox="0 0 300 56" direction="ltr" shape-rendering="crispEdges" style="width:100%;display:block;background:#1d2b3a;border:3px solid #14202e"><rect x="208.4" y="0" width="29.2" height="40" fill="#3fbf6c" opacity=".6"/><rect x="222" y="0" width="2" height="40" fill="#fff"/><rect id="gm" x="0" y="8" width="8" height="24" fill="#ffd84a"/><g font-family="Silkscreen,Courier New,monospace" font-size="10" fill="#fff" text-anchor="middle"><text x="4" y="52">0</text><text x="77" y="52">5</text><text x="150" y="52">10</text><text x="223" y="52" fill="#9be3c8">15</text><text x="296" y="52">20</text></g></svg><div class="cab" id="ph"></div>';
   var bt=el('div','dbtn','');
   var vb=el('button','btn alt','شیر خروجی');vb.type='button';var hb=el('button','btn go','گرما');hb.type='button';hb.style.touchAction='none';
   bt.appendChild(vb);bt.appendChild(hb);body.appendChild(bt);
@@ -82,12 +82,17 @@ function autoclave(b){
  var LG=[['۱۲۱°C، ۲۰ دقیقه، هوا خارج شده',1,'استاندارد خوب.'],['۱۰۰°C، ۶۰ دقیقه (جوشاندن)',0,'جوشاندن اسپور باکتری‌ها رو نمی‌کشه. دمای بالای ۱۲۱ لازمه.'],['۱۲۱°C، فقط ۵ دقیقه',0,'زمان کمه. حداقل ۱۵ دقیقه لازمه.'],['۱۳۴°C، ۵ دقیقه',1,'دما بالاتره، پس زمان کوتاه‌تر هم کافیه.'],['۱۲۱°C، ۳۰ دقیقه ولی هوا خارج نشده',0,'هوای مونده جلوی رسیدن بخار رو می‌گیره.'],['۱۲۶°C، ۱۰ دقیقه',1,'دمای بالاتر یعنی زمان کمتر لازمه.']];
  function l3(){
   clear();S.mode='l3';mission.innerHTML='<b>گزارش چرخه‌ها:</b> هر کارت یه چرخهٔ اتوکلاو رو نشون می‌ده. کارت‌هایی که واقعاً استریل شدن رو انتخاب کن و «تأیید» بزن.';
-  var sel={};LG.slice().sort(function(){return Math.random()-.5}).forEach(function(g){var c=el('button','card2','');c.type='button';c.innerHTML='<span></span><small></small>';c.querySelector('span').textContent=g[0];c.addEventListener('click',function(){if(S.mode!=='l3')return;sel[g[0]]=!sel[g[0]];c.classList.toggle('sel',!!sel[g[0]])});c._g=g;body.appendChild(c)});
+  var sel={},judged=false;
+  function mark(c,on){c.querySelector('i').textContent=on?'☑':'☐'}
+  LG.slice().sort(function(){return Math.random()-.5}).forEach(function(g){var c=el('button','card2','');c.type='button';c.innerHTML='<i style="font-style:normal;font-size:20px;float:right;margin-left:8px;line-height:1">☐</i><span></span><small></small><em style="display:none;font-style:normal;font-weight:800;margin-top:4px"></em>';c.querySelector('span').textContent=g[0];c.addEventListener('click',function(){if(S.mode!=='l3')return;if(judged){clearJ()}sel[g[0]]=!sel[g[0]];c.classList.toggle('sel',!!sel[g[0]]);mark(c,!!sel[g[0]])});c._g=g;body.appendChild(c)});
+  function clearJ(){judged=false;Array.prototype.forEach.call(body.querySelectorAll('.card2'),function(c){c.classList.remove('bad','good');c.classList.toggle('sel',!!sel[c._g[0]]);c.querySelector('small').textContent='';var e=c.querySelector('em');e.style.display='none'})}
   var ok=el('button','btn go','تأیید');ok.type='button';ok.style.margin='12px 16px 0';ok.style.width='calc(100% - 32px)';body.appendChild(ok);
   ok.addEventListener('click',function(){
-   var wrong=0;Array.prototype.forEach.call(body.querySelectorAll('.card2'),function(c){var g=c._g,s=!!sel[g[0]];c.classList.remove('bad','good','sel');if(s===!!g[1]){if(g[1])c.classList.add('good')}else{wrong++;c.classList.add('bad');c.querySelector('small').textContent=g[2];}});
-   if(wrong){mist('انتخاب‌هات درست نیست. توضیح کارت‌های قرمز رو بخون.');Array.prototype.forEach.call(body.querySelectorAll('.card2'),function(c){if(!c.classList.contains('bad')&&sel[c._g[0]])c.classList.add('sel')})}
-   else{S.mode='none';finish()}});
+   if(S.mode!=='l3')return;var wrong=0;judged=true;
+   Array.prototype.forEach.call(body.querySelectorAll('.card2'),function(c){var g=c._g,s=!!sel[g[0]],good=(s===!!g[1]);c.classList.remove('bad','good','sel');c.classList.add(good?'good':'bad');if(!good)wrong++;
+    var e=c.querySelector('em');e.style.display='block';e.textContent=(good?'✓ درست':'✗ غلط')+' | '+(g[1]?'این چرخه استریل می‌کنه':'این چرخه استریل نمی‌کنه')+(s?' (انتخاب کرده بودی)':' (انتخاب نکرده بودی)');c.querySelector('small').textContent=g[2]});
+   if(wrong){mist('بعضی جواب‌ها غلطه. کارت‌های قرمز رو بخون و دوباره انتخاب کن.')}
+   else{S.mode='none';setTimeout(finish,900)}});
   hs.set('','چند تا از چرخه‌ها استریل می‌کنن؟');
  }
  function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ac=Math.max(save.ac,st);persist();updStars();
