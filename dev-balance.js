@@ -51,19 +51,33 @@ function balance(b){
    B.m=0;B.tared=true;prog(4,4);A.beep(800,.1,'triangle');S.mode='none';setTimeout(function(){showResult('<h2>ترازو صفره!</h2><p>ترازوی تراز، در بسته و Tare با قایق، شروع هر وزن‌کشی درسته. حالا فقط وزن ماده رو نشون می‌ده.</p>',[{t:'مرحلهٔ بعد',cls:'go',f:function(){intro(1)}}])},500)});
   showD();bub();prog(0,4);hs.set('','دو پیچ رو تا حباب وسط دایره بیاد حرکت بده.')}
  /* L2: weigh exactly */
- var TG=[[.5,.01,'۰٫۵۰ گرم'],[1.5,.02,'۱٫۵۰ گرم']];
+ var TG=[[.5,.01,'۰٫۵۰ گرم','۰٫۰۱'],[1.5,.02,'۱٫۵۰ گرم','۰٫۰۲']];
  function l2(){clear();S.mode='l2';B.r=0;w2()}
  function w2(){art.textContent='';body.textContent='';B.m=0;B.door=false;B.boat=true;B.tgt=TG[B.r][0];B.tol=TG[B.r][1];B.settle=0;B.pour=false;
-  mission.innerHTML='<b>وزن کردن ('+fa(B.r+1)+' از ۲):</b> ماده رو با در <b>باز</b> بریز تا نزدیک '+TG[B.r][2]+' (±'+fa(B.tol.toFixed(2).replace('.','٫'))+')، بعد در رو <b>ببند</b>، صبر کن عدد ثابت بشه و ثبت کن.';
+  mission.innerHTML='<b>وزن کردن ('+fa(B.r+1)+' از ۲):</b> ماده رو با در <b>باز</b> بریز تا نزدیک '+TG[B.r][2]+' (±'+TG[B.r][3]+')، بعد در رو <b>ببند</b>، صبر کن عدد ثابت بشه و ثبت کن.';
   var sv=mksv(300,200);bal(sv);art.appendChild(sv);showD();
-  var row=el('div','pbs','');var mk=function(id,t){var b=el('button','pbtn',t);b.id=id;b.type='button';row.appendChild(b);return b};
-  var A1=mk('baA','نگه دار: ریختن'),Bq=mk('baB','پاشیدن +۰٫۰۲'),Rr=mk('baR','برداشتن −۰٫۰۲'),Dd=mk('baD','بستن در'),Oo=mk('baOK','ثبت وزن');row.style.gridTemplateColumns='1fr 1fr';body.appendChild(row);
+  var CS='background:#fff8e8;border:2px solid #14202e;padding:8px 10px;margin:0 0 8px;box-shadow:3px 3px 0 #14202e';
+  var st=el('div','','');st.style.cssText=CS+';background:#14202e;color:#fff;font-size:13px;line-height:1.9';body.appendChild(st);
+  var G=function(t,sub){var d=el('div','','');d.style.cssText=CS;var h=el('div','','');h.style.cssText='font-weight:800;font-size:14px;margin-bottom:4px';h.textContent=t;d.appendChild(h);if(sub){var p=el('div','','');p.style.cssText='font-size:12px;opacity:.75;margin-bottom:6px;line-height:1.7';p.textContent=sub;d.appendChild(p)}var r=el('div','','');r.style.cssText='display:grid;gap:8px;grid-template-columns:1fr 1fr';d.appendChild(r);body.appendChild(d);return r};
+  var mk=function(id,t,par,wide){var b=el('button','pbtn',t);b.id=id;b.type='button';b.style.minHeight='46px';b.style.fontSize='14px';b.style.fontWeight='800';if(wide)b.style.gridColumn='1 / -1';par.appendChild(b);return b};
+  var g1=G('۱) ماده بریز روی قایق','در باید باز باشه. دکمهٔ بزرگ رو نگه دار تا ماده بریزه؛ وقتی نزدیک هدف شدی با دو دکمهٔ ریز، دقیق تنظیمش کن.');
+  var A1=mk('baA','🥄 نگه دار تا بریزه',g1,true),Bq=mk('baB','+ ۰٫۰۲ کمی اضافه کن',g1),Rr=mk('baR','− ۰٫۰۲ کمی بردار',g1);
+  var g2=G('۲) در رو ببند','بدون در بسته، هوا عدد رو می‌لرزونه و ثبت نمی‌شه.');
+  var Dd=mk('baD','🚪 بستن در',g2,true);
+  var g3=G('۳) وزن رو ثبت کن','وقتی در بسته‌ست و عدد ثابت شد، ثبتش کن.');
+  var Oo=mk('baOK','✅ ثبت وزن',g3,true);
+  B.upd=function(){if(S.mode!=='l2')return;var tg=TG[B.r],lo=B.m<tg[0]-tg[1],hi=B.m>tg[0]+tg[1],msg;
+   if(!B.door){msg=lo?'هنوز کمه؛ نگه دار تا ماده بریزه.':hi?'زیاده! «کمی بردار» رو بزن.':'داخل محدوده‌ای! حالا در رو ببند.'}
+   else if(B.settle>0)msg='صبر کن عدد ثابت بشه…';else msg=(lo||hi)?'عدد خارج از محدوده‌ست؛ در رو باز کن و اصلاحش کن.':'ثابته و درسته. ثبتش کن!';
+   var t='هدف: '+tg[2]+' (±'+tg[3]+')<br>در: <b>'+(B.door?'بسته':'باز')+'</b> · عدد: <b>'+(B.door?(B.settle>0?'در حال نوسان':'ثابت'):'نوسان‌دار')+'</b><br>👉 '+msg;
+   if(B.ut!==t){B.ut=t;st.innerHTML=t}
+   var op=function(b,on){b.style.opacity=on?'1':'.45'};op(A1,!B.door);op(Bq,!B.door);op(Rr,!B.door);op(Dd,true);op(Oo,B.door&&B.settle<=0)};B.ut='';
   function canAdd(){if(B.door){toast('اول در رو باز کن.');return false}return true}
   var on=function(){if(S.mode==='l2'&&canAdd())B.pour=true},off=function(){B.pour=false};
   A1.addEventListener('pointerdown',on);A1.addEventListener('pointerup',off);A1.addEventListener('pointerleave',off);A1.addEventListener('pointercancel',off);
   Bq.addEventListener('click',function(){if(S.mode==='l2'&&canAdd()){B.m+=.02;A.beep(600,.03,'triangle')}});
   Rr.addEventListener('click',function(){if(S.mode==='l2'&&canAdd()){B.m=Math.max(0,B.m-.02);A.beep(400,.03,'triangle')}});
-  Dd.addEventListener('click',function(){if(S.mode!=='l2')return;B.door=!B.door;B.settle=B.door?1.2:0;showD();Dd.textContent=B.door?'باز کردن در':'بستن در'});
+  Dd.addEventListener('click',function(){if(S.mode!=='l2')return;B.door=!B.door;B.settle=B.door?1.2:0;showD();Dd.textContent=B.door?'🚪 باز کردن در (برای اصلاح)':'🚪 بستن در'});
   Oo.addEventListener('click',function(){if(S.mode!=='l2')return;if(!B.door){mist('در باز بود و عدد ثابت نیست. اول در رو ببند.');return}if(B.settle>0){mist('هنوز عدد ثابت نشده، صبر کن.');return}
    if(Math.abs(B.m-B.tgt)>B.tol+1e-6){mist('وزن '+N3(B.m)+' گرمه، خارج از محدودهٔ '+TG[B.r][2]+'. باز کن و اصلاح کن.');return}
    A.beep(750,.1,'triangle');B.r++;prog(B.r,2);S.mode='wait';
@@ -89,7 +103,7 @@ function balance(b){
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> ترازوی تحلیلی خیلی حساسه. تراز کن، صفر کن، دقیق وزن کن و آداب درست کار باهاش رو یاد بگیر.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);
- return {tick:function(dt){if(!B.d)return;var wob=0;if(S.mode==='l2'){if(B.pour&&!B.door)B.m+=dt*.4;if(B.settle>0)B.settle=Math.max(0,B.settle-dt);if(!B.door)wob=(Math.random()-.5)*.03;else if(B.settle>0)wob=(Math.random()-.5)*.02}else if(S.mode==='l1'&&B.boat&&!B.door&&B.step>=2)wob=(Math.random()-.5)*.02;if(B.d&&B.d.parentNode)B.d.textContent=(Math.max(0,B.m+wob)).toFixed(3);}};
+ return {tick:function(dt){if(!B.d)return;if(B.upd)B.upd();var wob=0;if(S.mode==='l2'){if(B.pour&&!B.door)B.m+=dt*.4;if(B.settle>0)B.settle=Math.max(0,B.settle-dt);if(!B.door)wob=(Math.random()-.5)*.03;else if(B.settle>0)wob=(Math.random()-.5)*.02}else if(S.mode==='l1'&&B.boat&&!B.door&&B.step>=2)wob=(Math.random()-.5)*.02;if(B.d&&B.d.parentNode)B.d.textContent=(Math.max(0,B.m+wob)).toFixed(3);}};
 }
 LD.dev.ba=balance;
 

@@ -31,5 +31,13 @@ window.DEVICES = [
   { id: "freezer", fa: "فریزر ۸۰-", en: "-80 °C Freezer", tags: "فریزر منفی هشتاد فوق سرد نمونه انجماد یخ زدایی freezer ultra low minus 80 samples", path: "freezer.html", color: "#2d78b0",
     icon: '<rect x="14" y="6" width="36" height="52" rx="5"/><path d="M14 22h36M14 38h36"/><path d="M42 28v6M42 44v6"/>' },
   { id: "waterbath", fa: "بن‌ماری و شیکر", en: "Water Bath & Shaker", tags: "بن ماری شیکر انکوباتور آب گرم دما لوله water bath shaker incubator", path: "waterbath.html", color: "#b5700f",
-    icon: '<rect x="8" y="30" width="48" height="24" rx="5"/><path d="M14 40q6-6 12 0t12 0t12 0"/><path d="M22 10v18M32 10v18M42 10v18"/>' }
+    icon: '<rect x="8" y="30" width="48" height="24" rx="5"/><path d="M14 40q6-6 12 0t12 0t12 0"/><path d="M22 10v18M32 10v18M42 10v18"/>' },
+  { id: "laminar", fa: "هود لامینار", en: "Laminar Flow Hood", tags: "هود لامینار هپا فیلتر استریل کار تمیز laminar flow hood HEPA clean bench", path: "laminar.html", color: "#1f7a73",
+    icon: '<rect x="10" y="8" width="44" height="12" rx="3"/><path d="M18 26v18M28 26v18M38 26v18M48 26v18"/><rect x="10" y="48" width="44" height="8" rx="2"/>' },
+  { id: "lntank", fa: "تانک نیتروژن مایع", en: "Liquid Nitrogen Tank", tags: "تانک نیتروژن مایع کرایو انجماد ویال کین سرما liquid nitrogen dewar cryo vial", path: "lntank.html", color: "#4552b5",
+    icon: '<rect x="16" y="16" width="32" height="42" rx="10"/><rect x="24" y="8" width="16" height="10" rx="3"/><path d="M26 28v22M32 28v22M38 28v22"/>' },
+  { id: "nanodrop", fa: "نانودراپ", en: "NanoDrop", tags: "نانودراپ غلظت DNA RNA خلوص جذب ۲۶۰ ۲۸۰ پدستال بلنک nanodrop concentration purity absorbance", path: "nanodrop.html", color: "#0e8a7d",
+    icon: '<rect x="8" y="34" width="48" height="20" rx="4"/><path d="M14 20l30-8"/><circle cx="26" cy="30" r="3"/><path d="M20 44h14"/>' },
+  { id: "geldoc", fa: "ژل داک", en: "Gel Doc", tags: "ژل داک تصویربرداری ژل UV باند نردبان نوردهی ترانس ایلومیناتور gel doc imaging transilluminator band exposure", path: "geldoc.html", color: "#7a4bd1",
+    icon: '<rect x="10" y="10" width="44" height="44" rx="5"/><path d="M18 24h8M30 24h8M42 24h6M18 34h8M30 38h8M42 30h6M18 46h8"/>' }
 ];

@@ -428,15 +428,8 @@ function render(){
  var n=norm(q.value),shown=list.filter(function(d){return !n||norm(d.fa+' '+d.en+' '+(d.tags||'')).indexOf(n)>-1});
  hall.textContent='';
  if(!shown.length){var e=el('div','empty','دستگاهی با این اسم پیدا نشد. هنوز تو این آزمایشگاه نیست، ولی شاید به‌زودی اضافه بشه.');hall.appendChild(e)}
- if(list.length<16){var g0=el('div','hall');shown.forEach(function(d){g0.appendChild(door(d))});if(shown.length)hall.appendChild(g0)}
- else{
- var groups={},order=[];
- shown.forEach(function(d){var L=d.fa.charAt(0);if(!groups[L]){groups[L]=[];order.push(L)}groups[L].push(d)});
- order.forEach(function(L){
-  hall.appendChild(el('div','letter',L));
-  var g=el('div','hall');groups[L].forEach(function(d){g.appendChild(door(d))});hall.appendChild(g);
- });}
- if(!n&&shown.length){var tail=el('div','hall');if(list.length<16){hall.firstChild.appendChild(ghost())}else{tail.style.marginTop='40px';tail.appendChild(ghost());hall.appendChild(tail)}}
+ if(shown.length){var g0=el('div','hall');shown.forEach(function(d){g0.appendChild(door(d))});hall.appendChild(g0)}
+ if(!n&&shown.length){var tail=el('div','hall');if(hall.firstChild&&hall.firstChild.className==='hall')hall.firstChild.appendChild(ghost())}
  drawGame();
  count.textContent=n?nf.format(shown.length)+' نتیجه':nf.format(list.length)+' دستگاه تو آزمایشگاه';
 }
