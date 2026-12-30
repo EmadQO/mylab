@@ -20,6 +20,7 @@ function laminar(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.lh=Math.max(save.lh,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -68,15 +69,41 @@ function laminar(b){
   ['چه ضدعفونی‌کننده‌ای برای تمیز کردن سطح هود مناسبه؟',['اتانول ۷۰٪',1],['اتانول ۱۰۰٪',0],['آب ساده',0],['شوینده‌ی ظرف‌شویی',0]],
   ['حرف زدن و عطسه موقع کار تو هود چه خطری داره؟',['ذرات و میکروب دهان وارد کار می‌شن و آلوده می‌کنن',1],['هیچ خطری نداره',0],['فقط هود خراب می‌شه',0],['فقط صدا اذیت می‌کنه',0]]];
  var Z3={n:0};
- function l3(){clear();S.mode='l3';Z3.n=0;q3()}
- function q3(){art.textContent='';body.textContent='';
-  if(Z3.n>=QZ.length){S.mode='none';finish(['تو هود حرفه‌ای شدی!','هوا از پشت به جلو می‌ره؛ تمیز بالادست، آروم حرکت کن و خودت هم پاک باش.']);return}
-  var q=QZ[Z3.n];var sv=mksv(300,100);hood(sv);H.air=1;airArrows();art.appendChild(sv);
-  mission.innerHTML='<b>سؤال '+fa(Z3.n+1)+' از '+fa(QZ.length)+':</b> '+q[0];
-  shuf(q.slice(1)).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z3.n++;prog(Z3.n,QZ.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z3.n,QZ.length)}
- INTRO=[['۱. آماده‌سازی هود','UV خاموش، فن روشن و سطح تمیز.',l1],['۲. چیدن وسایل','وسایل رو از تمیز به کثیف بچین.',l2],['۳. قواعد کار','موقعیت‌های واقعی کار تو هود.',l3]];
+ var Y3={n:0,x:14,y:152,drag:false,lt:0,lx:0,ly:0,items:[],tx:0};
+ function l3(){clear();S.mode='l3';Y3.n=0;y3r()}
+ function y3r(){art.textContent='';body.textContent='';
+  var SL=[48,112,176,240],t=2+Math.floor(Math.random()*2),others=[];
+  var ty=['petri','tips','bottle'];SL.forEach(function(c,i){if(i!==t)others.push([i,c])});
+  var types={};others.forEach(function(o){types[o[0]]=pick(['petri','tips','bottle'])});
+  var left=others.filter(function(o){return o[0]<t});if(!left.some(function(o){return types[o[0]]!=='bottle'}))types[left[0][0]]='petri';
+  Y3.items=[];Y3.tx=SL[t];Y3.x=14;Y3.y=152;
+  mission.innerHTML='<b>مسیر استریل ('+fa(Y3.n+1)+' از ۳):</b> پیپتِ پر رو (دایرهٔ سبز) بکش تا دهانهٔ ارلن (🟦 هدف). هوا از بالا به پایین می‌آد، پس دست روی ظرف <b>باز</b> نباید بره (ستون قرمز)؛ ظرف دربسته مشکلی نداره. از جلوی ظرف‌ها رد شو، از لبهٔ هود بیرون نرو و تند حرکت نکن.';
+  var sv=mksv(300,200);sv.id='lhS3';sv.style.touchAction='none';sv.setAttribute('data-tx',Y3.tx);E(sv,'rect',{x:0,y:0,width:300,height:200,fill:'#1d2b3a'});
+  E(sv,'rect',{x:10,y:6,width:280,height:14,rx:3,fill:'#9aa7b3',stroke:'#14202e','stroke-width':2});TX(sv,150,17,'فیلتر HEPA',9,'#14202e');
+  for(var i=0;i<14;i++){var ax=22+i*20;E(sv,'path',{d:'M'+ax+' 26v14m-3-4l3 4 3-4',stroke:'#7fd4f5','stroke-width':1.5,fill:'none',opacity:.5})}
+  E(sv,'rect',{x:10,y:112,width:280,height:56,fill:'#3a4a5c'});E(sv,'rect',{x:10,y:168,width:280,height:10,fill:'#8d99a6'});E(sv,'path',{d:'M10 180H290',stroke:'#e2582f','stroke-width':2,'stroke-dasharray':'5 4'});TX(sv,150,194,'لبهٔ هود: بیرون نرو',9,'#e2582f');
+  SL.forEach(function(c,i){var g=E(sv,'g',{'data-item':i,'data-cx':c});
+   if(i===t){E(g,'rect',{x:c-12,y:130,width:24,height:36,rx:4,fill:'#6fc3ee',stroke:'#14202e','stroke-width':3});E(g,'rect',{x:c-8,y:118,width:16,height:14,fill:'#bfe6f5',stroke:'#14202e','stroke-width':3});g.setAttribute('data-open',1);g.setAttribute('data-target',1);E(g,'circle',{cx:c,cy:124,r:7,fill:'none',stroke:'#ffd84a','stroke-width':2,'stroke-dasharray':'3 2'});TX(g,c,182,'',1);return}
+   var ty=types[i];var op=ty!=='bottle';g.setAttribute('data-open',op?1:0);
+   if(ty==='petri'){E(g,'ellipse',{cx:c,cy:158,rx:22,ry:7,fill:'#e8f0f5',stroke:'#14202e','stroke-width':3});E(g,'ellipse',{cx:c,cy:154,rx:17,ry:4,fill:'#c8a050'})}
+   if(ty==='tips'){E(g,'rect',{x:c-22,y:142,width:44,height:24,rx:3,fill:'#e8b04a',stroke:'#14202e','stroke-width':3});for(var j=0;j<4;j++)E(g,'rect',{x:c-16+j*9,y:134,width:4,height:10,fill:'#c4ccd4'})}
+   if(ty==='bottle'){E(g,'rect',{x:c-12,y:134,width:24,height:32,rx:4,fill:'#bfe6f5',stroke:'#14202e','stroke-width':3});E(g,'rect',{x:c-10,y:126,width:20,height:10,rx:2,fill:'#14202e'});TX(g,c,181,'',1)}
+   if(op){E(g,'rect',{x:c-27,y:22,width:54,height:140,fill:'#e2582f',opacity:.14,'data-zone':i,stroke:'#e2582f','stroke-dasharray':'4 3'});Y3.items.push([c-27,c+27])}});
+  Y3.tok=E(sv,'g',{'data-tok':1,style:'cursor:grab'});E(Y3.tok,'circle',{cx:0,cy:0,r:13,fill:'#3fc46a',stroke:'#14202e','stroke-width':3,'data-tok':1});E(Y3.tok,'rect',{x:-2,y:-26,width:4,height:18,fill:'#14202e'});Y3.tok.setAttribute('transform','translate(14 152)');
+  art.appendChild(sv);Y3.sv=sv;
+  Y3.st=el('div','','');Y3.st.style.cssText='background:#14202e;color:#fff;padding:8px 10px;margin:0 0 8px;font-size:13px;line-height:1.9;border:2px solid #14202e';Y3.st.innerHTML='👉 دایرهٔ سبز رو بگیر و آروم از جلوی ظرف‌ها ببر.';body.appendChild(Y3.st);
+  var P=function(e){var pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+  var reset=function(m){Y3.drag=false;Y3.x=14;Y3.y=152;Y3.tok.setAttribute('transform','translate(14 152)');mist(m)};
+  sv.addEventListener('pointerdown',function(e){if(S.mode!=='l3'||e.target.getAttribute('data-tok')!=='1')return;Y3.drag=true;var p=P(e);Y3.lx=p.x;Y3.ly=p.y;Y3.lt=performance.now();try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  sv.addEventListener('pointermove',function(e){if(!Y3.drag||S.mode!=='l3')return;var p=P(e),now=performance.now(),d=Math.hypot(p.x-Y3.lx,p.y-Y3.ly),dt=Math.max(1,now-Y3.lt)/1000;
+   if(dt>.025&&d/dt>190){reset('خیلی تند حرکت کردی! جریان هوا به‌هم ریخت و آلودگی وارد شد. آروم‌تر.');return}
+   Y3.lx=p.x;Y3.ly=p.y;Y3.lt=now;var x=Math.max(8,Math.min(292,p.x)),y=Math.max(28,Math.min(196,p.y));Y3.x=x;Y3.y=y;Y3.tok.setAttribute('transform','translate('+x+' '+y+')');
+   if(y>178){reset('از لبهٔ هود بیرون رفتی! دست باید داخل هود بمونه.');return}
+   for(var i=0;i<Y3.items.length;i++){if(x>Y3.items[i][0]&&x<Y3.items[i][1]&&y<165){reset('دستت از روی ظرف بازِ استریل رد شد! ذره‌ها از بالا می‌افتن توش. از جلوی ظرف رد شو.');return}}
+   if(Math.hypot(x-Y3.tx,y-128)<14){Y3.drag=false;S.mode='wait';A.beep(720,.1,'triangle');Y3.n++;prog(Y3.n,3);Y3.st.innerHTML='✅ رسیدی بدون آلودگی!';if(Y3.n>=3)setTimeout(function(){S.mode='none';finish(['مسیر استریل رو درست رفتی!','اشیای باز رو از بالا رد نکن، آروم و از جلو حرکت کن و دست‌ها رو داخل هود نگه دار.'])},700);else setTimeout(function(){S.mode='l3';y3r()},900)}});
+  var up=function(){Y3.drag=false};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+  prog(Y3.n,3);hs.set('','ستون‌های قرمز یعنی «ممنوع».')}
+ INTRO=[['۱. آماده‌سازی هود','UV خاموش، فن روشن و سطح تمیز.',l1],['۲. چیدن وسایل','وسایل رو از تمیز به کثیف بچین.',l2],['۳. مسیر استریل','پیپت رو بدون رد شدن از روی ظرف‌های باز به ارلن برسون.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> هود لامینار هوای تمیز رو روی کار می‌وزه تا نمونه آلوده نشه. درست آماده‌اش کن، وسایل رو بچین و قواعد کار رو یاد بگیر.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');

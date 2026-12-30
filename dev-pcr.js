@@ -95,22 +95,42 @@ function pcr(b){
    else if(l[i]===2){h+='<rect x="'+x+'" y="26" width="50" height="86" fill="#9fd4f0" opacity=".22"/>';[34,52,70,88].forEach(function(y){h+='<rect x="'+x+'" y="'+y+'" width="50" height="3" fill="#9fd4f0" opacity=".6"/>'})}
    h+='<text x="'+(x+25)+'" y="124" text-anchor="middle" font-size="11" fill="#9db3c7" font-family="Vazirmatn,Tahoma,sans-serif">'+N[i]+'</text>'}
   return h+'</svg>'}
- function l3(){clear();S.mode='l3';R3.n=0;mission.innerHTML='<b>خوندن ژل:</b> هر ژل یه مشکل داره. لاین‌ها از چپ: نردبان اندازه، کنترل منفی، کنترل مثبت و نمونه. علت رو پیدا کن.';mtP.hidden=false;mtP.querySelector('span').textContent='پیشرفت';gelQ()}
- function gelQ(){
-  art.textContent='';body.textContent='';
-  if(R3.n>=GELS.length){S.mode='none';finish();return}
-  var g=GELS[R3.n];art.innerHTML=gelSvg(g.lanes);var q=el('div','mission','');q.style.margin='8px 0 0';q.textContent=g.q;art.appendChild(q);
-  g.o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){var bt=el('button','pop','');bt.type='button';bt.textContent=o;bt.addEventListener('click',function(){
-   if(o===g.a){bt.classList.add('ok');A.beep(660,.1,'triangle');R3.n++;mtP.querySelector('i').style.width=Math.round(R3.n/GELS.length*100)+'%';mtP.querySelector('b').textContent=fa(R3.n)+'/'+fa(GELS.length);setTimeout(gelQ,600)}
-   else{bt.classList.add('bad');bt.disabled=true;mist('نه، دوباره به لاین‌ها نگاه کن.')}});art.appendChild(bt)});
-  hs.set('','سؤال '+fa(R3.n+1)+' از '+fa(GELS.length));
- }
+ var PK=[['Ta','دمای اتصال پرایمر (°C)',[46,50,54,58,62,66]],['Cy','تعداد چرخه',[15,20,25,30,35,40]],['Mg','منیزیم (mM)',[0.5,1,1.5,2,3,4]],['Tm','DNA الگو (ng)',[0.01,0.1,1,10,100,1000]]];
+ var PRE=[[1,3,3,3],[3,3,4,5],[5,1,3,3]];
+ var T3={n:0,k:[0,0,0,0],runs:0,res:'',rn:0};
+ function pcRes(k){if(k[3]===0||k[0]===5)return 'none';if(k[1]<=1)return 'none';if(k[0]<3||k[2]>=4)return 'multi';if(k[1]===5||k[3]>=4)return 'smear';if(k[2]<=1||k[3]===1||k[1]===2)return 'faint';return 'good'}
+ var PH={none:'هیچ باندی نیست. یا پرایمر نمی‌چسبه (دما بالاست) یا چرخه/الگو کمه.',multi:'چند تا باند هست: پرایمر به جاهای اشتباه هم چسبیده؛ دمای اتصال کم یا منیزیم زیاده.',smear:'لکهٔ کشیده روی ژله: الگو یا چرخه زیاد شده.',faint:'باند هست ولی کم‌رنگه: منیزیم، الگو یا چرخه کمه.',good:'یه باند تمیز و پررنگ؛ عالی!'};
+ function gel3(r){var h='<svg id="pcS3" data-res="'+r+'" viewBox="0 0 300 130" shape-rendering="crispEdges" style="width:100%;display:block;border:4px solid #14202e;background:#1d2b3a"><rect x="40" y="10" width="50" height="8" fill="#0f1a26"/><rect x="170" y="10" width="50" height="8" fill="#0f1a26"/>';
+  [34,48,62,78,94].forEach(function(y,k){h+='<rect x="40" y="'+y+'" width="50" height="4" fill="#9fd4f0" opacity="'+(.9-k*.1)+'"/>'});
+  if(r==='good')h+='<rect x="170" y="62" width="50" height="6" fill="#9fd4f0"/>';
+  if(r==='faint')h+='<rect x="170" y="62" width="50" height="4" fill="#9fd4f0" opacity=".28"/>';
+  if(r==='multi')[40,52,62,84,100].forEach(function(y,i){h+='<rect x="170" y="'+y+'" width="50" height="4" fill="#9fd4f0" opacity="'+(i===2?.8:.5)+'"/>'});
+  if(r==='smear')h+='<rect x="170" y="26" width="50" height="86" fill="#9fd4f0" opacity=".3"/><rect x="170" y="62" width="50" height="5" fill="#9fd4f0" opacity=".8"/>';
+  if(r==='none')h+='<rect x="170" y="112" width="50" height="3" fill="#9fd4f0" opacity=".35"/>';
+  return h+'<text x="65" y="124" text-anchor="middle" font-size="11" fill="#9db3c7" font-family="Vazirmatn,Tahoma,sans-serif">نردبان</text><text x="195" y="124" text-anchor="middle" font-size="11" fill="#9db3c7" font-family="Vazirmatn,Tahoma,sans-serif">نمونه</text></svg>'}
+ function l3(){clear();S.mode='l3';T3.n=0;mtP.hidden=false;mtP.querySelector('span').textContent='پیشرفت';mtP.querySelector('i').style.width='0%';mtP.querySelector('b').textContent=fa(0)+'/'+fa(3);pcRound()}
+ function pcRound(){art.textContent='';body.textContent='';
+  if(T3.n>=3){S.mode='none';finish();return}
+  T3.k=PRE[T3.n].slice();T3.runs=0;T3.res='';
+  mission.innerHTML='<b>عیب‌یابی '+fa(T3.n+1)+' از ۳:</b> این واکنش PCR جواب نداده. تنظیم‌ها رو عوض کن و «اجرا» بزن تا یه باند تمیز و پررنگ بگیری. سه بار اجرای اول مجانیه، بعدش هر اجرا یه خطا حساب می‌شه.';
+  art.innerHTML=gel3('none');T3.rn=0;var out=el('div','mission','اول یه بار اجرا کن و ژل رو ببین.');out.id='pcOut';out.style.margin='8px 0 0';art.appendChild(out);
+  PK.forEach(function(p,i){var row=el('div','','');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;margin:5px 0';
+   var lb=el('span','',p[1]);lb.style.flex='1';var m=el('button','pbtn','−');m.id='pc'+p[0]+'M';m.type='button';m.style.cssText='min-width:44px;min-height:44px';var v=el('b','','');v.id='pc'+p[0];v.style.cssText='min-width:52px;text-align:center';var pl=el('button','pbtn','+');pl.id='pc'+p[0]+'P';pl.type='button';pl.style.cssText='min-width:44px;min-height:44px';
+   function upd(){v.textContent=fs3(p[2][T3.k[i]]);v.setAttribute('data-i',T3.k[i])}upd();
+   m.addEventListener('click',function(){if(S.mode!=='l3')return;T3.k[i]=Math.max(0,T3.k[i]-1);upd()});pl.addEventListener('click',function(){if(S.mode!=='l3')return;T3.k[i]=Math.min(5,T3.k[i]+1);upd()});
+   row.appendChild(lb);row.appendChild(m);row.appendChild(v);row.appendChild(pl);body.appendChild(row)});
+  var run=el('button','btn go bigb','اجرای PCR');run.id='pcRun';run.type='button';run.addEventListener('click',function(){if(S.mode!=='l3')return;T3.runs++;if(T3.runs>3)mist('اجرای اضافه! قبل از اجرا فکر کن کدوم تنظیم مشکل داره.');
+   var r=pcRes(T3.k);art.querySelector('svg').outerHTML=gel3(r);out.textContent=PH[r];
+   if(r==='good'){S.mode='wait';A.beep(700,.1,'triangle');T3.n++;mtP.querySelector('i').style.width=Math.round(T3.n/3*100)+'%';mtP.querySelector('b').textContent=fa(T3.n)+'/'+fa(3);setTimeout(function(){S.mode='l3';pcRound()},1300)}});
+  body.appendChild(run);hs.set('','عیب‌یابی '+fa(T3.n+1)+' از ۳')}
+ function fs3(x){return String(x).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}).replace('.','٫')}
  function finish(){
   var st=S.mist<=2?3:(S.mist<=5?2:1);save.pc=Math.max(save.pc,st);persist();updStars();
   showResult('<h2>PCR با موفقیت اجرا شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. پرایمر مکمل، دمای درست برای هر مرحله و کنترل‌ها که نتیجه رو قابل اعتماد می‌کنن، سه تا ستون PCR هستن.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}]);
  }
- var INTRO=[['۱. چسبوندن پرایمر','پرایمر درست رو برای هر DNA الگو انتخاب کن.',l1],['۲. کنترل دما','سه مرحلهٔ دمایی PCR رو با کنترل دستی انجام بده.',l2],['۳. خوندن ژل','از روی ژل بفهم کدوم قسمت واکنش مشکل داشته.',l3]];
+ var INTRO=[['۱. چسبوندن پرایمر','پرایمر درست رو برای هر DNA الگو انتخاب کن.',l1],['۲. کنترل دما','سه مرحلهٔ دمایی PCR رو با کنترل دستی انجام بده.',l2],['۳. عیب‌یابی واکنش','تنظیم‌های PCR رو طوری درست کن که یه باند تمیز بگیری.',l3]];
  function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> PCR یعنی ساختن میلیاردها کپی از یه تکه DNA. باید پرایمر، دما و نتیجه رو درست مدیریت کنی.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);

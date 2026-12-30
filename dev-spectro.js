@@ -87,36 +87,48 @@ function spectro(b){
   prog(P.r,2);hs.set('','اول سراسر طیف رو بگرد.');
  }
  /* ---------- L3: calibration ---------- */
- var K={n:0,list:[]};
- function l3(){clear();S.mode='l3';K.n=0;K.list=mkq();q3()}
- function mkq(){
-  var sl=.0072,a=[];
-  var c1=[30,45,60,75][Math.floor(Math.random()*4)],c2=[25,50,65,85][Math.floor(Math.random()*4)],c3=[10,16,24][Math.floor(Math.random()*3)];
-  a.push({t:'جذب نمونهٔ مجهول '+fa((c1*sl).toFixed(2))+' شد. غلظتش چقدره؟ (µg/mL)',A:c1*sl,ans:c1,opts:[c1,c1*2>100?c1+30:c1*2,Math.round(c1/2)],unit:' µg/mL'});
-  a.push({t:'جذب نمونهٔ مجهول '+fa((c2*sl).toFixed(2))+' شد. غلظتش چقدره؟ (µg/mL)',A:c2*sl,ans:c2,opts:[c2,c2+25,Math.max(5,c2-30)],unit:' µg/mL'});
-  a.push({t:'نمونه رو ۵ برابر رقیق کردی و جذبش '+fa((c3*sl).toFixed(2))+' شد. غلظت نمونهٔ اصلی چقدره؟',A:c3*sl,ans:c3*5,opts:[c3*5,c3,c3*10],unit:' µg/mL'});
-  a.push({t:'جذب نمونه ۲٫۱۰ شد، یعنی از ناحیهٔ خطی منحنی بیرونه. چه کار کنی؟',A:2.1,ans:'رقیق کن و دوباره بخون',opts:['رقیق کن و دوباره بخون','همین عدد رو با فرمول به غلظت تبدیل کن','طول موج رو عوض کن و دوباره بخون'],unit:''});
-  return a}
- function q3(){
-  art.textContent='';body.textContent='';
-  if(K.n>=K.list.length){S.mode='none';finish();return}
-  var q=K.list[K.n];mission.innerHTML='<b>منحنی کالیبراسیون:</b> جذب استانداردها با غلظت رابطهٔ خطی داره (A = ۰٫۰۰۷۲ × غلظت). از روی منحنی غلظت نمونه رو بخون.';
-  var sv=mksv(200);E(sv,'path',{d:'M36 16V170H284',fill:'none',stroke:'#fff','stroke-width':2});TX(sv,160,194,'غلظت (µg/mL)',10);TX(sv,14,92,'A',11);
-  [0,25,50,75,100].forEach(function(v){var x=36+v/100*240;E(sv,'path',{d:'M'+x+' 170v5',stroke:'#fff'});TX(sv,x,184,fa(v),8)});
-  [0,.2,.4,.6,.8].forEach(function(v){var y=170-v/.8*140;E(sv,'path',{d:'M31 '+y+'h5',stroke:'#fff'});TX(sv,24,y+3,fa(v.toFixed(1)),8,'#fff','end')});
-  E(sv,'line',{x1:36,y1:170,x2:276,y2:170-.72/.8*140,stroke:'#ffd84a','stroke-width':2});
-  [0,20,40,60,80,100].forEach(function(c){var y=170-Math.min(.8,c*.0072+(c%40?.01:-.008)*(c?1:0))/.8*140;E(sv,'circle',{cx:36+c/100*240,cy:y,r:3.5,fill:'#fff'})});
-  if(q.A<.8){var y=170-q.A/.8*140;E(sv,'line',{x1:36,y1:y,x2:284,y2:y,stroke:'#e8805a','stroke-dasharray':'4 3','stroke-width':1.5});TX(sv,282,y-4,'نمونه',9,'#e8805a','end')}
-  art.appendChild(sv);
-  var h=el('div','spq','');h.textContent=q.t;body.appendChild(h);
-  var os=q.opts.slice().sort(function(){return Math.random()-.5});
-  os.forEach(function(o){var txt=typeof o==='number'?fa(o)+q.unit:o;var bt=el('button','pop',txt);bt.type='button';bt.setAttribute('data-ok',o===q.ans?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o===q.ans){bt.classList.add('ok');A.beep(700,.1,'triangle');K.n++;prog(K.n,K.list.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist(typeof q.ans==='number'?'اشتباهه. غلظت = جذب ÷ شیب منحنی.':'اشتباهه. جذب بالای حدود ۱٫۵ دقیق نیست.')}});body.appendChild(bt)});
-  prog(K.n,K.list.length);hs.set('','سؤال '+fa(K.n+1)+' از '+fa(K.list.length));
- }
+ function fs(s){return String(s).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}).replace('.','٫')}
+ var K={n:0,pts:[],AL:.05,AR:.5,ph:1,mk:50,sl:.0072,cu:0,drag:null};
+ function l3(){clear();S.mode='l3';K.n=0;k3r()}
+ function k3r(){art.textContent='';body.textContent='';K.ph=1;K.sl=.006+Math.random()*.003;K.AL=.08;K.AR=.4;K.mk=50;K.cu=[30,40,55,65,80][Math.floor(Math.random()*5)];
+  var cs=[10,25,50,75,100],bad=K.n===1?2:(K.n===0?-1:3);K.pts=cs.map(function(c,i){var A=K.sl*c+(Math.random()-.5)*.03;if(i===bad)A+=(Math.random()<.5?1:-1)*.17;return {c:c,A:Math.max(.01,A),out:i===bad,ex:false}});
+  mission.innerHTML='<b>منحنی کالیبراسیون ('+fa(K.n+1)+' از ۳):</b> ۱) دو دستهٔ دایره‌ای (سر چپ و راست خط) رو بالا و پایین بکش تا خط از میان نقطه‌های استاندارد (نقطه‌های سفید) بگذره. اگه یه نقطه معلومه خراب بوده (مثلاً حباب تو کوت)، روش بزن تا حذفش کنی. ۲) وقتی R² از ۰٫۹۸ بیشتر شد، «خط خوبه» رو بزن و بعد غلظت نمونهٔ مجهول رو پیدا کن.';
+  var sv=mksv(200);sv.id='spS3';sv.style.touchAction='none';
+  var X=function(c){return 36+c/100*240},Y=function(a){return 170-a/.8*140};K.X=X;K.Y=Y;
+  E(sv,'path',{d:'M36 16V170H284',fill:'none',stroke:'#fff','stroke-width':2});TX(sv,160,194,'غلظت (µg/mL)',10);TX(sv,14,92,'A',11);
+  [0,25,50,75,100].forEach(function(v){var x=X(v);E(sv,'path',{d:'M'+x+' 170v5',stroke:'#fff'});TX(sv,x,184,fa(v),8)});[0,.2,.4,.6,.8].forEach(function(v){var y=Y(v);E(sv,'path',{d:'M31 '+y+'h5',stroke:'#fff'});TX(sv,24,y+3,fa(v.toFixed(1)),8,'#fff','end')});
+  K.ln=E(sv,'line',{x1:X(0),y1:Y(K.AL),x2:X(100),y2:Y(K.AR),stroke:'#ffd84a','stroke-width':3});
+  K.cs=K.pts.map(function(p,i){var c=E(sv,'circle',{cx:X(p.c),cy:Y(p.A),r:6,fill:'#fff',stroke:'#14202e','stroke-width':1,style:'cursor:pointer','data-i':i,'data-c':p.c,'data-a':p.A.toFixed(4),'data-out':p.out?1:0});c.addEventListener('click',function(){tapP(i)});return c});
+  K.hL=E(sv,'circle',{cx:X(0),cy:Y(K.AL),r:11,fill:'#ffd84a',stroke:'#14202e','stroke-width':3,'data-h':'L',style:'cursor:ns-resize'});K.hR=E(sv,'circle',{cx:X(100),cy:Y(K.AR),r:11,fill:'#ffd84a',stroke:'#14202e','stroke-width':3,'data-h':'R',style:'cursor:ns-resize'});
+  K.sl2=E(sv,'line',{x1:36,y1:0,x2:284,y2:0,stroke:'#e8805a','stroke-dasharray':'4 3','stroke-width':1.5,opacity:0});K.slT=TX(sv,282,0,'نمونه',9,'#e8805a','end');K.slT.setAttribute('opacity',0);
+  K.mkL=E(sv,'line',{x1:0,y1:16,x2:0,y2:170,stroke:'#6ce0a0','stroke-width':2,opacity:0});K.mkC=E(sv,'circle',{cx:0,cy:0,r:8,fill:'#6ce0a0',stroke:'#14202e','stroke-width':2,opacity:0});
+  sv.setAttribute('data-pts',JSON.stringify(K.pts.map(function(p){return [p.c,+p.A.toFixed(4),p.out?1:0]})));
+  var P=function(e){var pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+  var pdn=function(e){if(S.mode!=='l3')return;var t=e.target;if(K.ph===1&&t.getAttribute&&t.getAttribute('data-h')){K.drag=t.getAttribute('data-h');try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}else if(K.ph===2){K.mv=true;setMk(P(e).x);try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}};
+  var pmv=function(e){if(S.mode!=='l3')return;if(K.drag){var a=Math.max(-.05,Math.min(.8,(170-P(e).y)/140*.8));if(K.drag==='L')K.AL=a;else K.AR=a;upd()}else if(K.mv)setMk(P(e).x)};
+  var pup=function(){K.drag=null;K.mv=false};
+  sv.addEventListener('pointerdown',pdn);sv.addEventListener('pointermove',pmv);sv.addEventListener('pointerup',pup);sv.addEventListener('pointercancel',pup);
+  art.appendChild(sv);K.sv=sv;
+  K.st=el('div','','');K.st.style.cssText='background:#14202e;color:#fff;padding:8px 10px;margin:0 0 8px;font-size:13px;line-height:1.9;border:2px solid #14202e';body.appendChild(K.st);
+  K.ok=el('button','btn go bigb','✅ خط خوبه');K.ok.id='spFit';K.ok.type='button';K.ok.style.minHeight='52px';body.appendChild(K.ok);K.ok.addEventListener('click',fitOK);
+  K.rd=el('button','btn go bigb','📍 ثبت غلظت');K.rd.id='spOK';K.rd.type='button';K.rd.style.minHeight='52px';K.rd.hidden=true;body.appendChild(K.rd);K.rd.addEventListener('click',readOK);
+  prog(K.n,3);upd();hs.set('','دسته‌ها رو بکش تا خط به نقطه‌ها برسه.')}
+ function r2(){var P=K.pts.filter(function(p){return !p.ex});if(P.length<3)return 0;var m=P.reduce(function(s,p){return s+p.A},0)/P.length,sr=0,st=0;P.forEach(function(p){var y=K.AL+(K.AR-K.AL)*p.c/100;sr+=Math.pow(p.A-y,2);st+=Math.pow(p.A-m,2)});return Math.max(0,1-sr/st)}
+ function upd(){K.ln.setAttribute('y1',K.Y(K.AL));K.ln.setAttribute('y2',K.Y(K.AR));K.hL.setAttribute('cy',K.Y(K.AL));K.hR.setAttribute('cy',K.Y(K.AR));K.cs.forEach(function(c,i){c.setAttribute('fill',K.pts[i].ex?'#555':'#fff');c.setAttribute('opacity',K.pts[i].ex?.35:1)});
+  if(K.ph===1){var r=r2();K.rr=r;K.st.innerHTML='R² = <b>'+fs(r.toFixed(3))+'</b> '+(r>=.98?'✅ عالیه! «خط خوبه» رو بزن.':'(باید حداقل ۰٫۹۸ بشه)')+(K.pts.some(function(p){return p.out&&!p.ex})?'<br>⚠️ یه نقطه معلومه از بقیه دوره.':'')}}
+ function tapP(i){if(S.mode!=='l3'||K.ph!==1)return;var p=K.pts[i];if(p.ex){p.ex=false;upd();return}
+  if(!p.out){mist('این نقطه به بقیه می‌خونه و خراب نیست؛ حذفش نکن.');return}p.ex=true;A.beep(600,.08,'triangle');toast('حذف شد. نقطهٔ پرت معمولاً از حباب، کثیفی کوت یا خطای رقیق‌سازیه.');upd()}
+ function fitOK(){if(S.mode!=='l3'||K.ph!==1)return;if(K.rr<.98){mist('خط هنوز از نقطه‌ها دوره (R² کمه). دسته‌ها رو جابه‌جا کن یا نقطهٔ خراب رو حذف کن.');return}
+  K.ph=2;K.sv.setAttribute('data-cu',K.cu);K.ok.hidden=true;K.rd.hidden=false;K.hL.setAttribute('opacity',.3);K.hR.setAttribute('opacity',.3);var A=K.sl*K.cu;K.A=A;var y=K.Y(A);K.sl2.setAttribute('y1',y);K.sl2.setAttribute('y2',y);K.sl2.setAttribute('opacity',1);K.slT.setAttribute('y',y-4);K.slT.setAttribute('opacity',1);K.mkL.setAttribute('opacity',1);K.mkC.setAttribute('opacity',1);setMk(K.X(50));
+  mission.innerHTML='<b>غلظت نمونه:</b> خط نارنجی چین جذب نمونهٔ مجهوله ('+fs(A.toFixed(2))+'). روی محور غلظت بکش یا بزن تا نشانهٔ سبز جایی بیاد که خط زرد به جذب نمونه می‌رسه، بعد «ثبت غلظت».'}
+ function setMk(x){var c=Math.max(0,Math.min(100,(x-36)/240*100));K.mk=c;var xx=K.X(c),A=K.AL+(K.AR-K.AL)*c/100;K.mkL.setAttribute('x1',xx);K.mkL.setAttribute('x2',xx);K.mkC.setAttribute('cx',xx);K.mkC.setAttribute('cy',K.Y(A));K.mkC.setAttribute('data-c',c.toFixed(1));K.st.innerHTML='غلظت انتخابی: <b>'+fa(Math.round(c))+' µg/mL</b> · جذب خط: <b>'+fs(A.toFixed(2))+'</b> · جذب نمونه: <b>'+fs(K.A.toFixed(2))+'</b>'}
+ function readOK(){if(S.mode!=='l3'||K.ph!==2)return;var t=K.cu;if(Math.abs(K.mk-t)<=Math.max(4,t*.08)){A.beep(700,.1,'triangle');K.n++;prog(K.n,3);S.mode='wait';toast('درسته! غلظت نمونه حدود '+fa(t)+' µg/mL');
+   if(K.n>=3)setTimeout(function(){S.mode='none';finish()},900);else setTimeout(function(){S.mode='l3';k3r()},1100)}
+  else mist('هنوز دقیق نیست. جایی رو پیدا کن که خط زرد به جذب نمونه می‌رسه.')}
  function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.sp=Math.max(save.sp,st);persist();updStars();
   showResult('<h2>اسپکتروفتومتر رو رام کردی!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. کوت درست، طول موج قله و خوندن منحنی کالیبراسیون، سه مهارت اصلی کار با اسپکتروفتومترن.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
- var INTRO=[['۱. آماده‌سازی کوت','کوت رو پر کن، تمیز کن و جنسش رو درست انتخاب کن.',l1],['۲. پیدا کردن λmax','طول موجی رو پیدا کن که نمونه بیشترین جذب رو داره.',l2],['۳. منحنی کالیبراسیون','از روی جذب، غلظت نمونه رو بخون.',l3]];
+ var INTRO=[['۱. آماده‌سازی کوت','کوت رو پر کن، تمیز کن و جنسش رو درست انتخاب کن.',l1],['۲. پیدا کردن λmax','طول موجی رو پیدا کن که نمونه بیشترین جذب رو داره.',l2],['۳. منحنی کالیبراسیون','خط کالیبراسیون رو از میان نقطه‌ها بگذرون و غلظت مجهول رو پیدا کن.',l3]];
+ window.__intro=function(k){intro(k)};
  function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> اسپکتروفتومتر مقدار نوری رو که نمونه جذب می‌کنه می‌خونه. کوت رو آماده کن، طول موج مناسب رو پیدا کن و غلظت رو حساب کن.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');

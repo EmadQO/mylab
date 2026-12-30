@@ -20,6 +20,7 @@ function elisa(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.el=Math.max(save.el,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -78,29 +79,36 @@ function elisa(b){
  /* ---------- L3: read results ---------- */
  var STD=[0,25,50,100,200],SA=[0,.13,.30,.65,1.30];
  function conc(a){for(var i=1;i<STD.length;i++){if(a<=SA[i]){return STD[i-1]+(a-SA[i-1])/(SA[i]-SA[i-1])*(STD[i]-STD[i-1])}}return 999}
- var Z={n:0,list:[]};
- function l3(){clear();S.mode='l3';Z.n=0;
-  var net=pick([.17,.22,.35,.47,.52,.58]);var blank=.06;
-  var c1=Math.round(conc(net));
-  Z.list=[
-   {t:'curve',blank:blank,net:net,q:'میانگین جذب نمونه '+fa((net+blank).toFixed(2))+' و جذب بلانک '+fa(blank.toFixed(2))+' بود. با کم کردن بلانک و منحنی استاندارد، غلظت نمونه چنده؟',o:[c1,Math.round(conc(net+blank)),Math.round(c1*2),Math.round(c1/2)].filter(function(v,i,a){return a.indexOf(v)===i}).map(function(v){return [fa(v)+' pg/mL',v===c1]})},
-   {t:'hi',q:'جذب نمونه ۲٫۹۰ شد، ولی بالاترین استاندارد فقط ۱٫۳۰ جذب داره. چی کار کنیم؟',o:[['نمونه رو رقیق می‌کنم و دوباره می‌خونم',1],['منحنی رو ادامه می‌دم و عدد می‌نویسم',0],['جواب رو ۲۰۰ pg/mL می‌نویسم',0],['بلانک رو بیشتر می‌کنم',0]]},
-   {t:'dup',q:'دو تکرار یک نمونه جذب ۰٫۳۱ و ۰٫۶۲ دادن. این یعنی چی؟',o:[['تکرارپذیری ضعیفه؛ باید دوباره انجام بدم',1],['میانگین می‌گیرم و ادامه می‌دم',0],['عدد کوچک‌تر رو انتخاب می‌کنم',0],['نتیجه عالیه',0]]},
-   {t:'dil',q:'نمونه رو قبل از الایزا ۱ به ۱۰ رقیق کردی و از منحنی ۸۵ pg/mL به دست اومد. غلظت واقعی نمونهٔ اصلی چنده؟',o:[['۸۵۰ pg/mL',1],['۸۵ pg/mL',0],['۸٫۵ pg/mL',0],['۹۵ pg/mL',0]]}];
-  q3()}
+ function fs(s){return String(s).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}).replace('.','٫')}
+ var Z={n:0,list:[],c:50,dil:false};
+ function od(c){for(var i=1;i<STD.length;i++){if(c<=STD[i]){return SA[i-1]+(c-STD[i-1])/(STD[i]-STD[i-1])*(SA[i]-SA[i-1])}}return SA[SA.length-1]}
+ function l3(){clear();S.mode='l3';Z.n=0;var ns=shuf([.17,.22,.35,.47,.52,.58]).slice(0,2);var L=[{net:ns[0]},{net:ns[1]},{hi:true,raw:2.9,net2:pick([.45,.5,.55,.6])}];Z.list=shuf(L);q3()}
  function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=Z.list.length){S.mode='none';finish(['منحنی رو درست خوندی!','همیشه بلانک رو کم کن، اگه خارج از منحنی بود رقیق کن و ضریب رقت رو ضرب کن.']);return}
-  var q=Z.list[Z.n];var sv=mksv(300,150);E(sv,'rect',{x:0,y:0,width:300,height:150,fill:'#14202e'});
-  if(q.t==='curve'||q.t==='hi'||q.t==='dil'){var mx=q.t==='hi'?2.9:1.4;var X=function(c){return 40+c/200*230},Y=function(a){return 125-a/mx*100};
-   E(sv,'path',{d:'M40 125H270M40 125V20',stroke:'#fff','stroke-width':2,fill:'none'});
-   var d='';STD.forEach(function(c,i){d+=(i?'L':'M')+X(c)+' '+Y(SA[i]);E(sv,'circle',{cx:X(c),cy:Y(SA[i]),r:4,fill:'#ffd84a'})});E(sv,'path',{d:d,stroke:'#ee7a52','stroke-width':3,fill:'none'});
-   var a=q.t==='curve'?q.net:(q.t==='hi'?2.9:.65);E(sv,'path',{d:'M40 '+Y(a)+'H270',stroke:'#6ce0a0','stroke-width':2,'stroke-dasharray':'5 4'});TX(sv,150,142,'غلظت (pg/mL)',10,'#9fb2c2');TX(sv,18,70,'A',11,'#9fb2c2')}
-  else{for(var i=0;i<8;i++){var v=q.t==='dup'?(i%2?.62:.31):(i*.14);E(sv,'circle',{cx:40+(i%4)*68,cy:45+Math.floor(i/4)*60,r:20,fill:'rgb(255,'+Math.round(255-v*160)+','+Math.round(200-v*200)+')',stroke:'#fff','stroke-width':2})}}
-  art.appendChild(sv);mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از '+fa(Z.list.length)+':</b> '+q.q;
-  shuf(q.o).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,Z.list.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z.n,Z.list.length);hs.set('','منحنی استاندارد رو با نمونه مقایسه کن.')}
- INTRO=[['۱. چیدن پلیت','بلانک، استانداردها و نمونه‌ها رو دوتایی تو چاهک‌ها بچین.',l1],['۲. مراحل الایزا','مواد رو به ترتیب بریز و بعد از هر کدوم پلیت رو بشور.',l2],['۳. خوندن نتیجه','جذب‌ها رو با منحنی استاندارد تفسیر کن.',l3]];
+  if(Z.n>=Z.list.length){S.mode='none';finish(['منحنی استاندارد رو مثل حرفه‌ای‌ها خوندی!','بلانک رو کم کن، جذب نمونه رو روی منحنی پیدا کن و اگه بالاتر از استاندارد بود رقیق کن و ضریب رقت رو ضرب کن.']);return}
+  var q=Z.list[Z.n];Z.dil=false;Z.c=50;var blank=.06;
+  mission.innerHTML='<b>نمونهٔ '+fa(Z.n+1)+' از ۳:</b> خط سبز چین جذب نمونه‌ست (بعد از کم کردن بلانک ۰٫۰۶). اسلایدر رو بکش تا نقطه روی منحنی دقیقاً به خط سبز برسه، بعد «ثبت غلظت» رو بزن. اگه نمونه بالاتر از بالاترین استاندارد بود باید رقیق کنی.';
+  var mx=3.2;var X=function(c){return 36+c/200*236},Y=function(a){return 128-a/mx*108};
+  var sv=mksv(300,150);sv.id='elS3';E(sv,'rect',{x:0,y:0,width:300,height:150,fill:'#14202e'});E(sv,'path',{d:'M36 128H272M36 128V16',stroke:'#fff','stroke-width':2,fill:'none'});
+  var d='';STD.forEach(function(c,i){d+=(i?'L':'M')+X(c)+' '+Y(SA[i]);E(sv,'circle',{cx:X(c),cy:Y(SA[i]),r:4,fill:'#ffd84a'})});E(sv,'path',{d:d,stroke:'#ee7a52','stroke-width':3,fill:'none'});
+  TX(sv,154,144,'غلظت (pg/mL)',10,'#9fb2c2');TX(sv,16,70,'A',11,'#9fb2c2');
+  Z.line=E(sv,'path',{d:'',stroke:'#6ce0a0','stroke-width':2,'stroke-dasharray':'5 4'});Z.mk=E(sv,'circle',{cx:X(50),cy:Y(od(50)),r:7,fill:'#fff',stroke:'#e2582f','stroke-width':3});Z.vl=E(sv,'path',{d:'',stroke:'#fff','stroke-width':1,'stroke-dasharray':'3 3',opacity:.5});
+  Z.lt=TX(sv,200,30,'',11,'#6ce0a0');art.appendChild(sv);
+  function tgt(){return q.hi&&!Z.dil?q.raw-blank:(q.hi?q.net2:q.net)}
+  function tc(){return q.hi?(Z.dil?conc(q.net2):1000):conc(q.net)}
+  function paint(){var a=tgt();Z.line.setAttribute('d','M36 '+Y(a)+'H272');var ya=Math.min(Y(od(Z.c)),128);Z.mk.setAttribute('cx',X(Z.c));Z.mk.setAttribute('cy',ya);Z.vl.setAttribute('d','M'+X(Z.c)+' '+ya+'V128');
+   Z.lt.textContent='جذب نمونه: '+fs(a.toFixed(2));sv.setAttribute('data-true',tc().toFixed(1));sv.setAttribute('data-hi',q.hi&&!Z.dil?'1':'0');
+   var cur=od(Z.c),diff=cur-a,msg=(q.hi&&!Z.dil)?'👉 جذب نمونه از بالاترین استاندارد هم بیشتره! باید رقیق کنی.':Math.abs(diff)<.02?'✅ نقطه روی خطه! ثبت کن.':diff<0?'⬆️ جذب منحنی کمه؛ غلظت رو بیشتر کن.':'⬇️ جذب منحنی زیاده؛ غلظت رو کمتر کن.';
+   st.innerHTML='غلظت روی منحنی: <b>'+fa(Math.round(Z.c))+' pg/mL</b> · جذب منحنی: <b>'+fs(cur.toFixed(2))+'</b><br>'+msg}
+  var st=el('div','','');st.style.cssText='background:#14202e;color:#fff;padding:8px 10px;margin:0 0 8px;font-size:13px;line-height:1.9;border:2px solid #14202e';body.appendChild(st);
+  var c=el('div','ctl2','<span>غلظت</span><input type="range" id="elC" min="0" max="200" step="1" value="50"><b>۵۰</b>');body.appendChild(c);var ip=c.querySelector('input');ip.addEventListener('input',function(){if(S.mode!=='l3')return;Z.c=+ip.value;c.querySelector('b').textContent=fa(Z.c);paint()});
+  var g=el('div','pbs','');g.style.gridTemplateColumns='1fr 1fr';var b1=el('button','pbtn','🧪 رقیق‌سازی ۱ به ۱۰');b1.id='elDil';b1.type='button';var b2=el('button','pbtn','✅ ثبت غلظت');b2.id='elOK';b2.type='button';b1.style.minHeight=b2.style.minHeight='48px';g.appendChild(b1);g.appendChild(b2);body.appendChild(g);
+  b1.addEventListener('click',function(){if(S.mode!=='l3')return;if(!q.hi){mist('نمونه داخل محدودهٔ منحنیه؛ رقیق‌سازی لازم نیست و غلظت رو غلط می‌کنه.');return}if(Z.dil)return;Z.dil=true;b1.disabled=true;toast('رقیق شد ۱ به ۱۰ و دوباره خونده شد. حالا روی منحنی پیداش کن و ضریب رقت ×۱۰ رو در نظر بگیر.');paint()});
+  b2.addEventListener('click',function(){if(S.mode!=='l3')return;
+   if(q.hi&&!Z.dil){mist('جذب نمونه خارج از منحنیه؛ نمی‌شه ثبتش کرد. اول رقیق کن.');return}
+   var t=q.hi?conc(q.net2):conc(q.net);if(Math.abs(Z.c-t)<=Math.max(3,t*.08)){A.beep(700,.1,'triangle');Z.n++;prog(Z.n,3);S.mode='wait';toast(q.hi?'غلظت اصلی = '+fa(Math.round(t))+' × ۱۰ = '+fa(Math.round(t*10))+' pg/mL':'درسته! غلظت حدود '+fa(Math.round(t))+' pg/mL');setTimeout(function(){S.mode='l3';q3()},1100)}
+   else mist('نقطه هنوز روی خط سبز نیست. جذب منحنی رو با خط یکی کن.')});
+  prog(Z.n,3);paint();hs.set('','اسلایدر رو تکون بده تا نقطه به خط سبز برسه.')}
+ INTRO=[['۱. چیدن پلیت','بلانک، استانداردها و نمونه‌ها رو دوتایی تو چاهک‌ها بچین.',l1],['۲. مراحل الایزا','مواد رو به ترتیب بریز و بعد از هر کدوم پلیت رو بشور.',l2],['۳. پیدا کردن غلظت','نقطه رو روی منحنی استاندارد ببر تا به جذب نمونه برسه.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> الایزا نشون می‌ده چقدر از یه پروتئین توی نمونه هست. پلیت رو بچین، مراحل رو به ترتیب انجام بده و نتیجه رو بخون.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');

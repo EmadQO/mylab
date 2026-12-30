@@ -32,19 +32,25 @@ function pipette(b){
  function fmt(v){return fa(String(v).replace('.','٫'))+' µL'}
  function q1(){
   art.textContent='';body.textContent='';
-  if(D.n>=D.list.length){S.mode='none';setTimeout(function(){showResult('<h2>عددها رو درست خوندی!</h2><p>P1000: عدد سه‌رقمی ضربدر ۱۰ میکرولیتره. P200: همون عدد میکرولیتره. P20: رقم آخر (قرمز) اعشاره. قبل از کشیدن، همیشه عدد رو یه بار دیگه چک کن.</p>',[{t:'مرحلهٔ بعد',cls:'go',f:function(){intro(1)}}])},300);return}
-  var q=D.list[D.n];
-  mission.innerHTML='<b>خواندن عدد ('+fa(D.n+1)+' از '+fa(D.list.length)+'):</b> عددهای پنجرهٔ پیپت رو بخون و حجم رو پیدا کن. <br>P1000: عدد سه‌رقمی × ۱۰ µL | P200: همون عدد µL | P20: رقم آخر (قرمز) اعشار.';
+  if(D.n>=D.list.length){S.mode='none';setTimeout(function(){showResult('<h2>عددها رو درست تنظیم کردی!</h2><p>P1000: عدد سه‌رقمی ضربدر ۱۰ میکرولیتره. P200: همون عدد میکرولیتره. P20: رقم آخر (قرمز) اعشاره. قبل از کشیدن، همیشه عدد رو یه بار دیگه چک کن.</p>',[{t:'مرحلهٔ بعد',cls:'go',f:function(){intro(1)}}])},200);return}
+  var q=D.list[D.n],cur=[0,0,0];
+  mission.innerHTML='<b>تنظیم پیپت ('+fa(D.n+1)+' از '+fa(D.list.length)+'):</b> پیپت <b>'+q.t+'</b> رو روی <b>'+fmt(q.ans)+'</b> تنظیم کن. با فلش‌ها عدد پنجره رو بچرخون و «تأیید» رو بزن.<br>P1000: عدد سه‌رقمی × ۱۰ µL | P200: همون عدد µL | P20: رقم آخر (قرمز) اعشار.';
+  art.setAttribute('data-target',q.ans);art.setAttribute('data-digits',q.d.join(''));
   var sv=mksv(170);E(sv,'rect',{x:100,y:6,width:100,height:158,rx:12,fill:'#c5d44e',stroke:'#14202e','stroke-width':4});
   TX(sv,150,28,q.t,16,'#14202e').setAttribute('font-weight',800);
-  E(sv,'rect',{x:118,y:44,width:64,height:84,rx:6,fill:'#14202e'});
-  [0,1,2].forEach(function(i){E(sv,'rect',{x:122,y:48+i*26,width:56,height:24,rx:3,fill:'#f6f6f0'});var red=q.t==='P20'&&i===2;TX(sv,150,67+i*26,String(q.d[i]),20,red?'#d6453a':'#14202e').setAttribute('font-weight',800)});
+  E(sv,'rect',{x:118,y:44,width:64,height:84,rx:6,fill:'#14202e'});var tx=[];
+  [0,1,2].forEach(function(i){E(sv,'rect',{x:122,y:48+i*26,width:56,height:24,rx:3,fill:'#f6f6f0'});var red=q.t==='P20'&&i===2;tx.push(TX(sv,150,67+i*26,'0',20,red?'#d6453a':'#14202e'));tx[i].setAttribute('font-weight',800)});
   E(sv,'rect',{x:140,y:134,width:20,height:24,fill:'#e8e8f0',stroke:'#14202e','stroke-width':2});
   art.appendChild(sv);
-  var os=q.opts.slice().sort(function(){return Math.random()-.5});
-  os.forEach(function(o){var bt=el('button','pop',fmt(o));bt.type='button';bt.setAttribute('data-ok',o===q.ans?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l1')return;if(o===q.ans){bt.classList.add('ok');A.beep(700,.1,'triangle');D.n++;prog(D.n,D.list.length);setTimeout(q1,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. نوع پیپت ('+q.t+') قاعدهٔ خوندن رو مشخص می‌کنه.')}});body.appendChild(bt)});
-  prog(D.n,D.list.length);hs.set('','سؤال '+fa(D.n+1)+' از '+fa(D.list.length));
+  var row=el('div','pbs','');row.style.gridTemplateColumns='1fr 1fr 1fr';
+  function bt(txt,id,fn){var b=el('button','pbtn',txt);b.id=id;b.type='button';b.style.minHeight='46px';b.addEventListener('click',function(){if(S.mode!=='l1')return;fn();tx.forEach(function(t,i){t.textContent=String(cur[i])})});return b}
+  [0,1,2].forEach(function(i){row.appendChild(bt('▲','mpU'+i,function(){cur[i]=(cur[i]+1)%10}))});
+  [0,1,2].forEach(function(i){row.appendChild(bt('▼','mpD'+i,function(){cur[i]=(cur[i]+9)%10}))});
+  body.appendChild(row);
+  var ok=el('button','btn go bigb','تأیید');ok.id='mpOK';ok.type='button';ok.addEventListener('click',function(){if(S.mode!=='l1')return;
+   if(cur.join('')===q.d.join('')){A.beep(700,.1,'triangle');D.n++;prog(D.n,D.list.length);S.mode='wait';setTimeout(function(){S.mode='l1';q1()},500)}
+   else mist('عدد پنجره درست نیست. نوع پیپت ('+q.t+') قاعدهٔ خوندن رو مشخص می‌کنه.')});body.appendChild(ok);
+  prog(D.n,D.list.length);hs.set('','مرحله '+fa(D.n+1)+' از '+fa(D.list.length))
  }
  /* ---------- L2: draw and dispense ---------- */
  var R={tdy:0,drop:false,fin:false,r:0,ph:0,x:210,y:175,tx:210,ty:175,d:0,lh:0,sH:34,dH:0,ok:false};
@@ -124,7 +130,7 @@ function pipette(b){
  }
  function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.mp=Math.max(save.mp,st);persist();updStars();
   showResult('<h2>دستت تو پیپت‌زدن حرفه‌ای شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. خوندن درست عدد، آروم رها کردن پلانجر و انتخاب پیپت با محدودهٔ مناسب، پایهٔ دقت هر آزمایشه.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
- var INTRO=[['۱. خواندن عدد پیپت','عددهای پنجرهٔ پیپت رو بخون و حجم رو پیدا کن.',l1],['۲. کشیدن و ریختن','مایع رو با دو توقف پلانجر درست جابه‌جا کن.',l2],['۳. پیپت مناسب','برای هر حجم پیپت درست رو انتخاب کن و پلیت رو پر کن.',l3]];
+ var INTRO=[['۱. تنظیم عدد پیپت','عدد پنجرهٔ پیپت رو روی حجم خواسته‌شده تنظیم کن.',l1],['۲. کشیدن و ریختن','مایع رو با دو توقف پلانجر درست جابه‌جا کن.',l2],['۳. پیپت مناسب','برای هر حجم پیپت درست رو انتخاب کن و پلیت رو پر کن.',l3]];
  function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> میکروپیپت حجم‌های خیلی کم مایع رو دقیق جابه‌جا می‌کنه. عدد رو بخون، دو توقف رو بشناس و پیپت مناسب رو انتخاب کن.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');

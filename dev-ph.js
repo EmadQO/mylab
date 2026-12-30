@@ -20,6 +20,7 @@ function phmeter(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ph=Math.max(save.ph,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -69,15 +70,32 @@ function phmeter(b){
   ['pH نمونه با دما تغییر می‌کنه. برای اندازه‌گیری دقیق باید…',['دمای نمونه رو ثبت یا جبران کنم (ATC)',1],['فقط عدد رو بنویسم',0],['نمونه رو یخ کنم و گرم بخونم',0],['بافر قدیمی بردارم',0]],
   ['وقتی نمونه عوض می‌شه، با الکترود چی کار کنیم؟',['با آب مقطر بشورم و با دستمال نرم فقط خشک‌گیری کنم، نه مالش',1],['با دستمال محکم بمالم',0],['همون‌طور تو نمونه بعدی بذارم',0],['با الکل بشورم',0]]];
  var Z={n:0};
- function l3(){clear();S.mode='l3';Z.n=0;q3()}
- function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=QZ.length){S.mode='none';finish(['pH‌متر رو رام کردی!','الکترود تمیز، بافر تازه، صبر تا پایداری و ثبت دما، چهار پایهٔ pH دقیقه.']);return}
-  var q=QZ[Z.n];var sv=mksv(300,150);scene(sv,'#cfe6ff','',true);art.appendChild(sv);
-  mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از '+fa(QZ.length)+':</b> '+q[0];
-  shuf(q.slice(1)).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,QZ.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z.n,QZ.length)}
- INTRO=[['۱. کالیبراسیون','با سه بافر ۷، ۴ و ۱۰ الکترود رو کالیبره کن.',l1],['۲. تنظیم pH','با قطره‌های اسید و قلیا pH رو به هدف برسون.',l2],['۳. مراقبت از الکترود','چند موقعیت واقعی رو درست مدیریت کن.',l3]];
+ var E3={n:0,seq:[],i:0,steps:0,drag:false,sv:null};
+ var SIT=[{t:'الکترود تازه از یه نمونهٔ اسیدی بیرون اومد و باید بره تو نمونهٔ بعدی. چه کار کنی؟',seq:['rinse','blot','sample'],why:{rinse:'اول باید با آب مقطر شسته بشه.',blot:'بعد از شستن باید آروم خشک بشه (با دستمال فقط بزن، نمالش)',sample:'بعد از شستن و خشک کردن می‌ره تو نمونه.',kcl:'الان وقت ذخیره‌سازی نیست.',water:'الکترود تو آب مقطر نگهداری نمی‌شه.'}},
+  {t:'پایان روزه و الکترود رو برای نگهداری می‌ذاری. کجا؟',seq:['kcl'],why:{rinse:'الان وقت شستن نیست؛ جای نگهداریش رو پیدا کن.',blot:'دستمال جای نگهداری نیست.',sample:'تو نمونه نمی‌مونه.',water:'تو آب مقطر یون‌های لایهٔ شیشه شسته می‌شه و الکترود خراب می‌شه. محلول KCl لازمه.'}},
+  {t:'الکترود چند روزه خشک مونده و جواب‌هاش کنده. قبل از استفاده چه کار کنی؟',seq:['kcl'],why:{rinse:'شستن کافی نیست؛ لایهٔ شیشه باید دوباره آبدار بشه.',blot:'خشک‌ترش نکن.',sample:'اینجوری ریسک اندازهٔ غلط داری.',water:'آب مقطر یون‌ها رو می‌شوره. باید تو KCl خیس بخوره.'}},
+  {t:'الکترود از بافر ۷ بیرون اومده و باید بره تو بافر ۴ (کالیبراسیون). چه مسیری؟',seq:['rinse','blot','sample'],why:{rinse:'اول بشورش تا بافر ۷ با بافر ۴ قاطی نشه.',blot:'بعد از شستن آروم خشکش کن.',sample:'بعد از شستن و خشک کردن می‌ره تو بافر ۴.',kcl:'الان که نمی‌خوای ذخیره کنی.',water:'آب مقطر جای نگهداری نیست.'}}];
+ var ST3=[['rinse','شستن','آب مقطر','#7fd4f5'],['blot','خشک کردن','دستمال','#f5f0e0'],['sample','نمونه / بافر','بیکر','#c8a0e0'],['kcl','نگهداری','KCl ۳ مولار','#7fe3a0'],['water','آب مقطر','ظرف آب','#bfe6f5']];
+ function l3(){clear();S.mode='l3';E3.n=0;E3.steps=0;p3r()}
+ function p3r(){art.textContent='';body.textContent='';
+  if(E3.n>=SIT.length){S.mode='none';finish(['از الکترود مثل یه حرفه‌ای مراقبت کردی!','شستن، خشک کردن آروم، ذخیره تو KCl و هیچ‌وقت آب مقطر؛ چهار قاعدهٔ الکترود شیشه‌ای‌ان.']);return}
+  var q=SIT[E3.n];E3.seq=q.seq.slice();E3.i=0;
+  mission.innerHTML='<b>موقعیت '+fa(E3.n+1)+' از ۴:</b> '+q.t+'<br>الکترود (دایرهٔ سبز بالا) رو بکش و بنداز روی ایستگاه درست. اگه چند مرحله لازمه، یکی‌یکی انجام بده.';
+  var sv=mksv(300,180);sv.id='phS3';sv.style.touchAction='none';E(sv,'rect',{x:0,y:0,width:300,height:180,fill:'#1d2b3a'});E3.sv=sv;
+  ST3.forEach(function(st,i){var cx=30+i*60;var g=E(sv,'g',{'data-station':st[0]});E(g,'rect',{x:cx-26,y:90,width:52,height:74,rx:6,fill:st[3],opacity:.85,stroke:'#14202e','stroke-width':3});TX(g,cx,112,st[1],10,'#14202e');TX(g,cx,128,st[2],9,'#14202e');
+   if(st[0]==='water'||st[0]==='kcl'||st[0]==='sample'||st[0]==='rinse')E(g,'rect',{x:cx-20,y:140,width:40,height:20,fill:st[3],stroke:'#14202e','stroke-width':1,opacity:.6})});
+  E3.tok=E(sv,'g',{'data-tok':1,style:'cursor:grab'});E(E3.tok,'rect',{x:-3,y:-14,width:6,height:34,fill:'#c4ccd4','data-tok':1});E(E3.tok,'circle',{cx:0,cy:24,r:11,fill:'#3fc46a',stroke:'#14202e','stroke-width':3,'data-tok':1});E3.tok.setAttribute('transform','translate(150 20)');
+  E3.lb=TX(sv,150,82,'',10,'#ffd84a');art.appendChild(sv);sv.setAttribute('data-next',E3.seq[0]);
+  var P=function(e){var pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+  sv.addEventListener('pointerdown',function(e){if(S.mode!=='l3'||e.target.getAttribute('data-tok')!=='1')return;E3.drag=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  sv.addEventListener('pointermove',function(e){if(!E3.drag)return;var p=P(e);E3.tok.setAttribute('transform','translate('+Math.max(10,Math.min(290,p.x))+' '+Math.max(14,Math.min(130,p.y-24))+')')});
+  var drop=function(e){if(!E3.drag)return;E3.drag=false;var p=P(e),st=null;for(var i=0;i<ST3.length;i++){var cx=30+i*60;if(p.x>=cx-28&&p.x<=cx+28&&p.y>=84&&p.y<=170)st=ST3[i][0]}
+   E3.tok.setAttribute('transform','translate(150 20)');if(!st)return;
+   if(st===E3.seq[E3.i]){A.beep(680,.08,'triangle');E3.steps++;E3.i++;prog(E3.steps,8);if(E3.i>=E3.seq.length){E3.n++;S.mode='wait';toast('درسته!');setTimeout(function(){S.mode='l3';p3r()},900)}else{sv.setAttribute('data-next',E3.seq[E3.i]);E3.lb.textContent='✓ ادامه بده'}}
+   else mist(q.why[st]||'این ایستگاه برای این موقعیت درست نیست.')};
+  sv.addEventListener('pointerup',drop);sv.addEventListener('pointercancel',function(){E3.drag=false});
+  prog(E3.steps,8);hs.set('','الکترود رو بکش روی ایستگاه.')}
+ INTRO=[['۱. کالیبراسیون','با سه بافر ۷، ۴ و ۱۰ الکترود رو کالیبره کن.',l1],['۲. تنظیم pH','با قطره‌های اسید و قلیا pH رو به هدف برسون.',l2],['۳. جای الکترود','الکترود رو تو هر موقعیت ببر سر ایستگاه درست.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> pH متر اسیدی یا قلیایی بودن محلول رو اندازه می‌گیره. کالیبره کن، pH رو تنظیم کن و مراقبت از الکترود رو یاد بگیر.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');

@@ -20,6 +20,7 @@ function lntank(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ln=Math.max(save.ln,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -60,20 +61,57 @@ function lntank(b){
   ['چرا ویال‌های فاز مایع ممکنه موقع بیرون آوردن بترکن؟',['نیتروژن توی ویال نفوذ می‌کنه و موقع گرم شدن منبسط می‌شه',1],['ویال خیلی سبکه',0],['در ویال آب‌بندی نیست',0],['چون نور خورده',0]],
   ['سطح نیتروژن تانک رو چطور چک می‌کنی؟',['با چوب سنج یا سنسور و مرتب ثبت می‌کنم',1],['هر چند ماه یه بار حدس می‌زنم',0],['در رو باز می‌کنم و نگاه می‌کنم',0],['نیازی نیست',0]]];
  var Z={n:0};
- function l3(){clear();S.mode='l3';Z.n=0;q3()}
- function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=QZ.length){S.mode='none';finish(['تانک نیتروژن رو درست مدیریت کردی!','محافظ، تهویه، موجودی دقیق و ذوب سریع، چهار اصل کار با سرماست.']);return}
-  var q=QZ[Z.n];var sv=mksv(300,80);E(sv,'rect',{x:0,y:0,width:300,height:80,fill:'#1d2b3a'});E(sv,'rect',{x:110,y:12,width:80,height:60,rx:8,fill:'#c4cbf5',stroke:'#14202e','stroke-width':3});TX(sv,150,48,'−۱۹۶°C',15,'#14202e');art.appendChild(sv);
-  mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از '+fa(QZ.length)+':</b> '+q[0];
-  shuf(q.slice(1)).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,QZ.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z.n,QZ.length)}
- INTRO=[['۱. ایمنی','محافظ‌های درست رو بپوش.',l1],['۲. بازیابی ویال','کین و جعبهٔ درست رو پیدا کن و سریع برگردون.',l2],['۳. موقعیت‌های واقعی','تهویه، ذوب و ایمنی رو درست مدیریت کن.',l3]];
+ function fs(s){return String(s).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}).replace('.','٫')}
+ var TK=[{s:40,r:8},{s:15,r:6},{s:25,r:7}];
+ var D3={r:0,lv:0,o2:20.9,pour:false,ppe:false,fan:false,alarm:false,on:false,t:0};
+ function l3(){clear();S.mode='l3';D3.r=0;d3r()}
+ function d3r(){art.textContent='';body.textContent='';var T=TK[D3.r];D3.lv=T.s;D3.o2=20.9;D3.pour=false;D3.ppe=false;D3.fan=false;D3.alarm=false;D3.on=true;D3.t=0;
+  mission.innerHTML='<b>پر کردن تانک ('+fa(D3.r+1)+' از ۳):</b> اول محافظ صورت و دستکش رو بپوش. دکمهٔ بزرگ رو نگه دار تا نیتروژن بریزه و وقتی سطح تو <b>نوار سبز (۸۰ تا ۹۰٪)</b> بود رها کن و «تموم شد» رو بزن. نیتروژن که تبخیر می‌شه اکسیژن اتاق کم می‌شه؛ اگه اکسیژن زیر ۱۹٫۵٪ رفت، رها کن و فن رو روشن کن.';
+  var sv=mksv(300,190);sv.id='lnS3';sv.setAttribute('data-start',T.s);sv.setAttribute('data-rate',T.r);E(sv,'rect',{x:0,y:0,width:300,height:190,fill:'#1d2b3a'});
+  E(sv,'rect',{x:100,y:30,width:100,height:140,rx:10,fill:'#e4ebf0',stroke:'#14202e','stroke-width':4});D3.liq=E(sv,'rect',{x:106,y:164,width:88,height:0,fill:'#7fd4f5'});
+  E(sv,'rect',{x:100,y:30+140*.1,width:100,height:140*.1,fill:'#3fc46a',opacity:.28});TX(sv,150,45,'۸۰–۹۰٪',9,'#14202e');
+  D3.lt=TX(sv,150,22,'',12,'#fff');D3.fog=[];for(var i=0;i<5;i++)D3.fog.push(E(sv,'circle',{cx:112+i*19,cy:26,r:10,fill:'#fff',opacity:0}));
+  E(sv,'rect',{x:16,y:30,width:26,height:130,rx:6,fill:'#14202e',stroke:'#c4ccd4','stroke-width':2});D3.o2b=E(sv,'rect',{x:18,y:100,width:22,height:58,rx:4,fill:'#3fc46a'});TX(sv,29,22,'O₂',11,'#9fb2c2');D3.o2t=TX(sv,29,178,'۲۰٫۹',10,'#fff');
+  E(sv,'path',{d:'M18 '+(30+130*.07)+'H40',stroke:'#ff5a3a','stroke-width':2});
+  D3.fanI=E(sv,'circle',{cx:260,cy:60,r:16,fill:'none',stroke:'#c4ccd4','stroke-width':4});D3.fanB=E(sv,'path',{d:'M260 44v32M244 60h32',stroke:'#c4ccd4','stroke-width':4});
+  D3.pp=TX(sv,255,120,'',12,'#ffd84a');art.appendChild(sv);
+  D3.st=el('div','','');D3.st.style.cssText='background:#14202e;color:#fff;padding:8px 10px;margin:0 0 8px;font-size:13px;line-height:1.9;border:2px solid #14202e';body.appendChild(D3.st);
+  var g=el('div','pbs','');g.style.gridTemplateColumns='1fr 1fr';
+  var p1=el('button','pbtn','🛡 محافظ صورت + دستکش: خاموش');p1.id='lnPPE';p1.type='button';p1.style.minHeight='46px';var p2=el('button','pbtn','🌀 فن تهویه: خاموش');p2.id='lnFan';p2.type='button';p2.style.minHeight='46px';g.appendChild(p1);g.appendChild(p2);body.appendChild(g);
+  p1.addEventListener('click',function(){if(S.mode!=='l3')return;D3.ppe=!D3.ppe;p1.textContent='🛡 محافظ صورت + دستکش: '+(D3.ppe?'پوشیده':'خاموش');p1.classList.toggle('sel',D3.ppe)});
+  p2.addEventListener('click',function(){if(S.mode!=='l3')return;D3.fan=!D3.fan;p2.textContent='🌀 فن تهویه: '+(D3.fan?'روشن':'خاموش');p2.classList.toggle('sel',D3.fan)});
+  var pr=el('button','btn go bigb','❄️ نگه دار تا نیتروژن بریزه');pr.id='lnPour';pr.type='button';pr.style.touchAction='none';pr.style.minHeight='64px';body.appendChild(pr);
+  var dn=function(e){e.preventDefault();if(S.mode!=='l3'||!D3.on)return;
+   if(!D3.ppe){mist('بدون محافظ صورت و دستکش نباید نیتروژن بریزی! پاشیدنش سوختگی سرمایی می‌سازه.');return}
+   if(D3.o2<19.5){mist('اکسیژن کمه! رها کن و فن رو روشن کن تا بالا بیاد.');return}
+   D3.pour=true};
+  var up=function(){D3.pour=false};
+  pr.addEventListener('pointerdown',dn);pr.addEventListener('pointerup',up);pr.addEventListener('pointercancel',up);pr.addEventListener('pointerleave',up);
+  var dd=el('button','btn bigb','✅ تموم شد');dd.id='lnDone';dd.type='button';dd.style.marginTop='8px';body.appendChild(dd);
+  dd.addEventListener('click',function(){if(S.mode!=='l3'||!D3.on)return;
+   if(D3.lv<80){mist('هنوز کمه ('+fa(Math.round(D3.lv))+'٪). سطح باید ۸۰ تا ۹۰ باشه.');return}
+   if(D3.lv>90){mist('بیش از ۹۰٪ پر کردی؛ جا برای تبخیر نمی‌مونه.');return}
+   D3.on=false;D3.pour=false;D3.r++;prog(D3.r,3);A.beep(720,.1,'triangle');
+   if(D3.r>=3){setTimeout(function(){finish(['پر کردن تانک رو درست یاد گرفتی!','محافظ، تهویه، پیگیری اکسیژن و سطح ۸۰ تا ۹۰٪، چهار قاعدهٔ پر کردن نیتروژن مایع‌ان.'])},500)}else{hs.set('good','تانک درست پر شد!');setTimeout(function(){if(S.mode==='l3')d3r()},900)}});
+  prog(D3.r,3);hs.set('','اول محافظ رو بپوش.')}
+ function tk3(dt){if(!D3.on||!D3.liq||!D3.liq.parentNode)return;var T=TK[D3.r];D3.t+=dt;
+  if(D3.pour){D3.lv+=T.r*dt;D3.o2-=(D3.fan?.06:.24)*dt;if(D3.lv>=97){D3.pour=false;D3.lv=T.s;mist('سرریز شد! نیتروژن ریخت بیرون؛ تانک رو دوباره پر کن.')}}
+  else{D3.o2+=(D3.fan?.5:.12)*dt}
+  D3.o2=Math.min(20.9,D3.o2);
+  if(D3.o2<19.5&&D3.pour){D3.pour=false;if(!D3.alarm){mist('آلارم اکسیژن! ریختن رو متوقف کن و فن رو روشن کن.')}}
+  D3.alarm=D3.o2<19.5;
+  var h=D3.lv/100*134;D3.liq.setAttribute('y',164-h);D3.liq.setAttribute('height',Math.max(0,h));
+  for(var i=0;i<D3.fog.length;i++)D3.fog[i].setAttribute('opacity',D3.pour?.5+Math.sin(D3.t*5+i)*.25:.08);
+  var o=(D3.o2-17)/3.9;D3.o2b.setAttribute('y',30+130-130*o);D3.o2b.setAttribute('height',Math.max(2,130*o-4));D3.o2b.setAttribute('fill',D3.o2<19.5?'#ff5a3a':'#3fc46a');D3.o2t.textContent=fs(D3.o2.toFixed(1));
+  D3.lt.textContent=fa(Math.round(D3.lv))+'٪';D3.fanB.setAttribute('transform',D3.fan?'rotate('+(D3.t*400%360)+' 260 60)':'');
+  var t='سطح: <b>'+fa(Math.round(D3.lv))+'٪</b> · اکسیژن اتاق: <b>'+fs(D3.o2.toFixed(1))+'٪</b><br>'+(D3.alarm?'⚠️ اکسیژن کمه! رها کن و فن رو روشن کن.':!D3.ppe?'👉 اول محافظ صورت و دستکش رو بپوش.':D3.lv<80?'👉 نگه دار تا بریزه.':D3.lv<=90?'✅ تو محدودهٔ سبزی! رها کن و «تموم شد» رو بزن.':'⚠️ زیادیه؛ سطح باید ۸۰ تا ۹۰٪ باشه.');
+  if(D3.last!==t){D3.last=t;D3.st.innerHTML=t}}
+ INTRO=[['۱. ایمنی','محافظ‌های درست رو بپوش.',l1],['۲. بازیابی ویال','کین و جعبهٔ درست رو پیدا کن و سریع برگردون.',l2],['۳. پر کردن تانک','نیتروژن بریز، سطح و اکسیژن اتاق رو همزمان زیر نظر داشته باش.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> تانک نیتروژن مایع نمونه‌ها رو تو ۱۹۶ درجهٔ زیر صفر سال‌ها نگه می‌داره. ایمنی رو رعایت کن، ویال رو سریع پیدا کن و درست برگردون.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);
- return {tick:function(dt){if(S.mode==='l2'&&N.up&&N.bar&&N.bar.parentNode){N.tm+=dt;N.bar.setAttribute('width',Math.min(260,N.tm/9*260));if(N.tm>=9){lower(true)}}else if(N.bar&&N.bar.parentNode&&!N.up){N.bar.setAttribute('width',0)}}};
+ return {tick:function(dt){if(S.mode==='l3'){tk3(dt)}if(S.mode==='l2'&&N.up&&N.bar&&N.bar.parentNode){N.tm+=dt;N.bar.setAttribute('width',Math.min(260,N.tm/9*260));if(N.tm>=9){lower(true)}}else if(N.bar&&N.bar.parentNode&&!N.up){N.bar.setAttribute('width',0)}}};
 }
 LD.dev.ln=lntank;
 

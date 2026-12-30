@@ -20,6 +20,7 @@ function freezer(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.fz=Math.max(save.fz,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -74,20 +75,32 @@ function freezer(b){
   ['برای برداشتن نمونه از فریزر ۸۰− چه محافظی لازمه؟',['دستکش عایق سرما و عینک',1],['دستکش لاتکس معمولی',0],['فقط روپوش',0],['هیچی، چون سریعه',0]],
   ['آلارم دمای فریزر شروع به بوق زدن می‌کنه و دما داره بالا می‌ره. اولین کار؟',['در رو ببند، دما رو چک کن و آماده شو نمونه‌ها رو به فریزر پشتیبان ببری',1],['در رو باز می‌کنم تا هوا بیاد',0],['آلارم رو خاموش می‌کنم و ادامه می‌دم',0],['منتظر می‌مونم تا خودش درست بشه',0]]];
  var Z={n:0};
- function l3(){clear();S.mode='l3';Z.n=0;q3()}
- function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=QZ.length){S.mode='none';finish(['فریزر ۸۰− رو درست مدیریت کردی!','سرعت، دسته‌بندی، آلیکوت و آماده‌باش برای آلارم، نمونه‌ها رو سالم نگه می‌داره.']);return}
-  var q=QZ[Z.n];var sv=mksv(300,90);E(sv,'rect',{x:0,y:0,width:300,height:90,fill:'#1d2b3a'});T.fill=null;E(sv,'rect',{x:110,y:10,width:80,height:70,rx:6,fill:'#cfe6f7',stroke:'#14202e','stroke-width':3});TX(sv,150,52,'−۸۰°C',16,'#14202e');art.appendChild(sv);
-  mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از '+fa(QZ.length)+':</b> '+q[0];
-  shuf(q.slice(1)).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,QZ.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z.n,QZ.length)}
- INTRO=[['۱. بارگذاری سریع','نمونه‌ها رو قبل از گرم شدن فریزر تو رک درست بذار.',l1],['۲. یخ‌زدایی','فریزر رو با ترتیب درست یخ‌زدایی کن.',l2],['۳. موقعیت‌های واقعی','آلارم، دستکش و آلیکوت رو درست مدیریت کن.',l3]];
+ var FC=[['رده سلولی بیماری','سلول‌های اولیهٔ بیمار؛ دوباره‌گرفتنشون ممکن نیست.'],['آنتی‌بادی مونوکلونال','پروتئین‌ها با ذوب شدن آسیب می‌بینن.'],['آنزیم تخلیص‌شده','فعالیت آنزیم با گرم شدن می‌افته.'],['RNA نمونهٔ بیمار','RNA خیلی ناپایداره و غیرقابل تکراره.'],['سلول‌های بنیادی iPSC','ماه‌ها زمان برای تولیدشون رفته.'],['ناقل ویروسی','تیتر ویروس با ذوب شدن می‌افته.']];
+ var FN=[['پلاسمید','DNA پلاسمید حتی تو ۲۰- هم سال‌ها پایداره؛ جاش رو با چیز حساس‌تر پر کن.'],['DNA ژنومی','DNA ژنومی خالص پایداره و اولویتش کمه.'],['محیط کشت منقضی','منقضیه و ارزش نجات نداره.'],['باکس خالی','باکس خالی نمونه‌ای نداره.'],['بافر قدیمی','بافر رو دوباره می‌شه ساخت.'],['لولهٔ دورریختنی','زبالهست.'],['کپی تکراری DNA','نسخهٔ تکراری، نسخهٔ اصلی جای دیگه‌ست.'],['آب مقطر یخ‌زده','آب‌ـه!']];
+ var F3={r:0,left:0,cool:0,need:0,t:0,on:false,cap:4,tot:28};
+ function l3(){clear();S.mode='l3';F3.r=0;f3r()}
+ function f3r(){art.textContent='';body.textContent='';var R=F3.r,nc=R?5:4,nn=R?7:6;F3.cap=nc;F3.need=nc;F3.cool=0;F3.t=0;F3.tot=R?32:28;F3.on=true;
+  mission.innerHTML='<b>نجات نمونه‌ها ('+fa(R+1)+' از ۲):</b> کمپرسور فریزر خراب شد و دما داره بالا می‌ره! کولر حمل فقط <b>'+fa(nc)+'</b> جا داره. قبل از اینکه دما بالا بره، فقط <b>نمونه‌های حساس و غیرقابل جایگزین</b> رو بردار و باقی رو ول کن.';
+  var sv=mksv(300,100);sv.id='fzS3';E(sv,'rect',{x:0,y:0,width:300,height:100,fill:'#1d2b3a'});E(sv,'rect',{x:12,y:20,width:200,height:14,rx:6,fill:'#14202e',stroke:'#c4ccd4','stroke-width':2});F3.bar=E(sv,'rect',{x:14,y:22,width:2,height:10,rx:4,fill:'#6fc3ee'});F3.tt=TX(sv,112,12,'−80 °C',12,'#fff');
+  E(sv,'rect',{x:226,y:16,width:64,height:70,rx:6,fill:'#e9f3f8',stroke:'#14202e','stroke-width':3});TX(sv,258,12,'کولر',10,'#9fb2c2');F3.slots=[];for(var i=0;i<nc;i++){F3.slots.push(E(sv,'rect',{x:232+(i%3)*19,y:24+Math.floor(i/3)*28,width:15,height:22,rx:3,fill:'#c4ccd4',opacity:.5}))}
+  F3.msg=TX(sv,112,62,'',11,'#ffd84a');art.appendChild(sv);
+  var items=shuf(shuf(FC).slice(0,nc).map(function(x){return [x[0],x[1],1]}).concat(shuf(FN).slice(0,nn).map(function(x){return [x[0],x[1],0]})));
+  var g=el('div','pbs','');g.style.gridTemplateColumns='1fr 1fr 1fr';
+  items.forEach(function(it,i){var b=el('button','pbtn',it[0]);b.type='button';b.setAttribute('data-c',it[2]);b.style.minHeight='54px';b.style.fontSize='12px';b.style.lineHeight='1.5';
+   b.addEventListener('click',function(){if(S.mode!=='l3'||!F3.on||b.disabled)return;
+    if(it[2]){b.disabled=true;b.style.opacity=.4;F3.slots[F3.cool].setAttribute('opacity',1);F3.slots[F3.cool].setAttribute('fill','#2d78b0');F3.cool++;A.beep(700,.08,'triangle');toast(it[1]);
+     if(F3.cool>=F3.need){F3.on=false;f3ok()}}
+    else{b.disabled=true;b.style.opacity=.35;mist(it[1])}});g.appendChild(b)});body.appendChild(g);
+  prog(R,2);hs.set('','وقت داری؛ ولی عجله کن!')}
+ function f3ok(){F3.r++;prog(F3.r,2);if(F3.r>=2){setTimeout(function(){finish(['نمونه‌های مهم رو نجات دادی!','تو بحران، اول چیزایی که جایگزین ندارن و ناپایدارن رو ببر؛ پلاسمید و DNA پایدار می‌تونن صبر کنن.'])},600)}else{hs.set('good','همه‌ٔ حساس‌ها تو کولرن!');setTimeout(function(){if(S.mode==='l3')f3r()},900)}}
+ function tk3(dt){if(!F3.on||!F3.bar||!F3.bar.parentNode)return;F3.t+=dt;var f=Math.min(1,F3.t/F3.tot),T=-80+f*50;F3.bar.setAttribute('width',Math.max(2,196*f));F3.bar.setAttribute('fill',f>.7?'#e2582f':f>.4?'#ffd84a':'#6fc3ee');F3.tt.textContent=fa(Math.round(T))+' °C';
+  if(f>=1){F3.on=false;mist('دما بالا رفت و نمونه‌ها آسیب دیدن! از اول.');setTimeout(function(){if(S.mode==='l3')f3r()},700)}}
+ INTRO=[['۱. بارگذاری سریع','نمونه‌ها رو قبل از گرم شدن فریزر تو رک درست بذار.',l1],['۲. یخ‌زدایی','فریزر رو با ترتیب درست یخ‌زدایی کن.',l2],['۳. نجات نمونه‌ها','فریزر خراب شده! فقط نمونه‌های حساس رو سریع نجات بده.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> فریزر ۸۰ درجهٔ زیر صفر نمونه‌های حساس رو ماه‌ها سالم نگه می‌داره. باید سریع و مرتب باهاش کار کنی.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);
- return {tick:function(dt){if(S.mode==='l1'||S.mode==='l2'||S.mode==='wait'){if(T.warm){T.t=Math.min(-45,T.t+dt*(S.mode==='l1'?1.0:1.6));}else if(T.t>-80){T.t=Math.max(-80,T.t-dt*(D&&D.cool?9:6))}if(T.fill&&T.fill.parentNode)setT();if(S.mode==='l1'&&T.t>-62){T.t=-75;mist('درِ باز موند و دما بالا رفت! سریع‌تر.')}}}};
+ return {tick:function(dt){if(S.mode==='l3'){tk3(dt)}if(S.mode==='l1'||S.mode==='l2'||S.mode==='wait'){if(T.warm){T.t=Math.min(-45,T.t+dt*(S.mode==='l1'?1.0:1.6));}else if(T.t>-80){T.t=Math.max(-80,T.t-dt*(D&&D.cool?9:6))}if(T.fill&&T.fill.parentNode)setT();if(S.mode==='l1'&&T.t>-62){T.t=-75;mist('درِ باز موند و دما بالا رفت! سریع‌تر.')}}}};
 }
 LD.dev.fz=freezer;
 

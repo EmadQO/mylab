@@ -20,6 +20,7 @@ function geldoc(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.gd=Math.max(save.gd,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -77,31 +78,41 @@ function geldoc(b){
   if(G.r>=3){setTimeout(function(){showResult('<h2>عکس‌ها شفاف شدن!</h2><p>نوردهی کم، باند ضعیف رو نشون نمی‌ده و نوردهی زیاد باند رو سیر می‌کنه؛ هیچ‌کدوم برای تخمین مقدار یا اندازه خوب نیست. مقدار DNA روی زمان لازم اثر داره.</p>',[{t:'مرحلهٔ آخر',cls:'go',f:function(){intro(2)}}])},400)}else{hs.set('good','عالی!');setTimeout(function(){S.mode='l2';e2()},800)}}
  /* L3: read gel */
  var LAD=[100,200,300,500,750,1000,1500,2000,3000];
- var Z={n:0};
+ var Z={n:0,cy:100,cur:false,task:null};
+ function bpAt(y){var f=(y-24)/(190-24-10);return Math.exp(Math.log(3000)-f*(Math.log(3000)-Math.log(100)))}
  function l3(){clear();S.mode='l3';Z.n=0;q3()}
  function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=4){S.mode='none';finish(['ژل رو حرفه‌ای خوندی!','نردبان اندازه رو نشون می‌ده، باندهای پایین‌تر کوچیک‌ترن و اسمیر نشونهٔ DNA تخریب‌شده‌ست.']);return}
-  var kinds=['size','neg','large','smear'],k=kinds[Z.n],bp=[400,650,1200,850][Math.floor(Math.random()*4)];
-  var ladder=LAD.map(function(b){return [ypos(b),.9]});var lanes=[ladder],labels=[];
-  var lane=function(b){return b?[[ypos(b),.9]]:[]};var sizes=[];
-  if(k==='size'){lanes.push(lane(bp),lane(bp+0),lane(bp));lanes=[ladder,lane(bp)]}
-  if(k==='neg'){var pos=1+Math.floor(Math.random()*3);G.ans=pos;lanes=[ladder];for(var i=1;i<=3;i++)lanes.push(i===pos?[]:lane(700))}
-  if(k==='large'){var sz=[300,700,1500].sort(function(){return Math.random()-.5});G.ans=sz.indexOf(1500)+1;lanes=[ladder].concat(sz.map(function(b){return lane(b)}))}
-  if(k==='smear'){lanes=[ladder,[[ypos(200),.5],[ypos(400),.5],[ypos(800),.5],[ypos(1600),.5],[ypos(2500),.4]],lane(800)]}
-  var sv=gelSV(300,200,lanes,{sat:2,ml:30});
-  var lw=(300-20-30)/lanes.length;LAD.forEach(function(b){TX(sv,34,ypos(b)+3,fa(b),9,'#c9d6e2','end')});
-  for(var i=0;i<lanes.length;i++){TX(sv,10+30+i*lw+lw/2,10,i?fa(i):'L',9,'#ffd84a')}
-  art.appendChild(sv);
-  var q,opts;
-  if(k==='size'){var tr=bp,mk2=function(x){return x+' bp'};var wr=[tr/2,tr*1.9,tr*3.2].map(function(x){return Math.round(x/50)*50});q='باند خط ۱ تقریباً چند جفت‌باز (bp) اندازه داره؟ (ستون L نردبانه)';opts=[[fa(tr)+' bp',1]].concat(wr.map(function(x){return [fa(x)+' bp',0]}))}
-  if(k==='neg'){q='کنترل منفی (بدون DNA) کدوم خطه؟ (L نردبانه)';opts=[1,2,3].map(function(i){return ['خط '+fa(i),i===G.ans?1:0]})}
-  if(k==='large'){q='کدوم خط بزرگ‌ترین قطعه رو داره؟';opts=[1,2,3].map(function(i){return ['خط '+fa(i),i===G.ans?1:0]})}
-  if(k==='smear'){q='خط ۱ به‌جای باند تمیز، یه اسمیر (رگهٔ پیوسته) داره. معنیش چیه؟';opts=[['DNA تخریب‌شده یا برش‌خورده',1],['PCR عالی شده',0],['ژل خیلی تازه بوده',0],['ولتاژ خیلی کم بوده',0]]}
-  mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از ۴:</b> '+q;
-  shuf(opts).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,4);S.mode='wait';setTimeout(function(){S.mode='l3';q3()},600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره به ژل نگاه کن.')}});body.appendChild(bt)});
+  if(Z.n>=4){S.mode='none';finish(['ژل رو حرفه‌ای خوندی!','نردبان اندازه رو نشون می‌ده، باند پایین‌تر کوچیک‌تره، لاین بدون باند کنترل منفیه و اسمیر نشونهٔ DNA تخریب‌شده‌ست.']);return}
+  var k=['size','find','neg','smear'][Z.n],lane=function(b){return b?[[ypos(b),.9]]:[]},ladder=LAD.map(function(b){return [ypos(b),.9]});
+  var lanes,ans=0,bp=0,T={k:k};
+  if(k==='size'){bp=pick([350,450,650,850,1200]);lanes=[ladder,lane(bp),lane(pick([250,1800])),lane(pick([600,1000]))];ans=1;T.bp=bp}
+  if(k==='find'){var bs=shuf([400,800,1600]);lanes=[ladder].concat(bs.map(lane));T.bp=800;ans=bs.indexOf(800)+1}
+  if(k==='neg'){ans=1+Math.floor(Math.random()*3);lanes=[ladder];for(var i=1;i<=3;i++)lanes.push(i===ans?[]:lane(700))}
+  if(k==='smear'){ans=1+Math.floor(Math.random()*3);lanes=[ladder];for(var i=1;i<=3;i++)lanes.push(i===ans?[[ypos(150),.35],[ypos(300),.35],[ypos(600),.4],[ypos(1200),.4],[ypos(2500),.3]]:lane(pick([500,900])))}
+  T.ans=ans;Z.task=T;Z.cur=k==='size';Z.cy=100;
+  var ml=30,lw=(300-20-ml)/lanes.length;var sv=gelSV(300,200,lanes,{sat:2,ml:ml});sv.id='gdS3';sv.setAttribute('data-ans',ans);sv.style.touchAction='none';
+  LAD.forEach(function(b){TX(sv,34,ypos(b)+3,fa(b),9,'#c9d6e2','end')});
+  for(var i=0;i<lanes.length;i++){TX(sv,10+ml+i*lw+lw/2,10,i?fa(i):'L',9,'#ffd84a');var hr=E(sv,'rect',{x:10+ml+i*lw,y:14,width:lw,height:180,fill:'#fff',opacity:.01,'data-lane':i,style:'cursor:pointer'});(function(i){hr.addEventListener('click',function(){tapL(i)})})(i);
+   if(i===ans&&k==='size')sv.setAttribute('data-by',ypos(bp).toFixed(1))}
+  Z.cl=E(sv,'path',{d:'M12 100H292',stroke:'#6ce0a0','stroke-width':2,'stroke-dasharray':'5 3',opacity:Z.cur?1:0});Z.ct=TX(sv,288,96,'',10,'#6ce0a0','end');
+  art.appendChild(sv);Z.sv=sv;
+  var q={size:'نشانگر سبز رو بکش (یا با دکمه‌ها جابه‌جا کن) تا روی باند <b>خط ۱</b> بیفته. بعد «ثبت اندازه» رو بزن؛ عددی که نشانگر نشون می‌ده اندازهٔ باند رو به bp می‌گه.',find:'کدوم خط باند <b>۸۰۰ جفت‌باز</b> داره؟ روی همون خط بزن. (با نردبان مقایسه کن)',neg:'کدوم خط <b>کنترل منفی</b> (بدون DNA) ـه؟ روی همون خط بزن.',smear:'یکی از خط‌ها به‌جای باند تمیز <b>اسمیر</b> (رگهٔ پیوسته) داره، یعنی DNAش تخریب شده. روی اون خط بزن.'}[k];
+  mission.innerHTML='<b>کار '+fa(Z.n+1)+' از ۴:</b> '+q;
+  Z.st=el('div','','');Z.st.style.cssText='background:#14202e;color:#fff;padding:8px 10px;margin:0 0 8px;font-size:13px;line-height:1.9;border:2px solid #14202e';body.appendChild(Z.st);
+  if(Z.cur){
+   var g=el('div','pbs','');g.style.gridTemplateColumns='1fr 1fr 1fr';
+   [['⬆️ بالاتر',-3,'gdUp'],['⬇️ پایین‌تر',3,'gdDn']].forEach(function(x){var bt=el('button','pbtn',x[0]);bt.id=x[2];bt.type='button';bt.style.minHeight='46px';bt.addEventListener('click',function(){setC(Z.cy+x[1])});g.appendChild(bt)});
+   var ok=el('button','pbtn','✅ ثبت اندازه');ok.id='gdOK';ok.type='button';ok.style.minHeight='46px';ok.addEventListener('click',regS);g.appendChild(ok);body.appendChild(g);
+   var P=function(e){var pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+   var dr=false;sv.addEventListener('pointerdown',function(e){if(S.mode!=='l3')return;dr=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}setC(P(e).y)});sv.addEventListener('pointermove',function(e){if(dr)setC(P(e).y)});sv.addEventListener('pointerup',function(){dr=false});sv.addEventListener('pointercancel',function(){dr=false});
+   setC(100)}
+  else{Z.st.innerHTML='👉 روی خطی که فکر می‌کنی درسته بزن.';}
   prog(Z.n,4);hs.set('','')}
- INTRO=[['۱. رنگ و نور','نور مناسب هر رنگ ژل رو پیدا کن.',l1],['۲. زمان نوردهی','عکس رو نه کم‌نور بگیر نه سیر.',l2],['۳. خوندن ژل','اندازهٔ باند و وضعیت نمونه‌ها رو تشخیص بده.',l3]];
+ function setC(y){y=Math.max(24,Math.min(185,y));Z.cy=y;Z.cl.setAttribute('d','M12 '+y+'H292');Z.ct.setAttribute('y',y-4);Z.ct.textContent='≈ '+fa(Math.round(bpAt(y)/10)*10)+' bp';Z.st.innerHTML='نشانگر روی <b>'+fa(Math.round(bpAt(y)/10)*10)+' جفت‌باز</b> قرار داره.<br>باند خط ۱ رو پیدا کن و نشانگر رو روش بذار.';Z.sv.setAttribute('data-cy',y.toFixed(1))}
+ function nextT(){Z.n++;prog(Z.n,4);S.mode='wait';setTimeout(function(){S.mode='l3';q3()},800)}
+ function regS(){if(S.mode!=='l3'||Z.task.k!=='size')return;var by=ypos(Z.task.bp);if(Math.abs(Z.cy-by)<=7){A.beep(700,.1,'triangle');toast('درسته! اندازهٔ باند حدود '+fa(Z.task.bp)+' bp');nextT()}else mist('نشانگر هنوز روی باند نیست. باند خط ۱ رو پیدا کن و نشانگر رو دقیقاً روش بذار.')}
+ function tapL(i){if(S.mode!=='l3'||Z.task.k==='size'||i===0)return;if(i===Z.task.ans){A.beep(700,.1,'triangle');var m={find:'درسته! باند ۸۰۰ تقریباً بین ۷۵۰ و ۱۰۰۰ نردبانه.',neg:'درسته! کنترل منفی نباید باند بده.',smear:'درسته! اسمیر یعنی DNA تکه‌تکه شده.'}[Z.task.k];toast(m);nextT()}else mist(Z.task.k==='find'?'اندازهٔ باندش با ۸۰۰ نمی‌خونه. با نردبان مقایسه کن.':Z.task.k==='neg'?'این خط باند داره؛ کنترل منفی باید خالی باشه.':'این خط باند تمیز داره، اسمیر نیست.')}
+ INTRO=[['۱. رنگ و نور','نور مناسب هر رنگ ژل رو پیدا کن.',l1],['۲. زمان نوردهی','عکس رو نه کم‌نور بگیر نه سیر.',l2],['۳. خط‌کش روی ژل','اندازهٔ باند رو با نشانگر بخون و لاین‌های خاص رو پیدا کن.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> ژل داک از ژل الکتروفورز عکس می‌گیره. نور درست رو انتخاب کن، نوردهی رو تنظیم کن و باندها رو بخون.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');

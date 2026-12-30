@@ -39,5 +39,17 @@ window.DEVICES = [
   { id: "nanodrop", fa: "نانودراپ", en: "NanoDrop", tags: "نانودراپ غلظت DNA RNA خلوص جذب ۲۶۰ ۲۸۰ پدستال بلنک nanodrop concentration purity absorbance", path: "nanodrop.html", color: "#0e8a7d",
     icon: '<rect x="8" y="34" width="48" height="20" rx="4"/><path d="M14 20l30-8"/><circle cx="26" cy="30" r="3"/><path d="M20 44h14"/>' },
   { id: "geldoc", fa: "ژل داک", en: "Gel Doc", tags: "ژل داک تصویربرداری ژل UV باند نردبان نوردهی ترانس ایلومیناتور gel doc imaging transilluminator band exposure", path: "geldoc.html", color: "#7a4bd1",
-    icon: '<rect x="10" y="10" width="44" height="44" rx="5"/><path d="M18 24h8M30 24h8M42 24h6M18 34h8M30 38h8M42 30h6M18 46h8"/>' }
+    icon: '<rect x="10" y="10" width="44" height="44" rx="5"/><path d="M18 24h8M30 24h8M42 24h6M18 34h8M30 38h8M42 30h6M18 46h8"/>' },
+  { id: "qpcr", fa: "ریل‌تایم PCR", en: "qPCR", tags: "ریل‌تایم PCR کیوپی‌سی‌آر qPCR real-time منحنی تقویت Ct آستانه منحنی استاندارد منحنی ذوب SYBR NTC", path: "qpcr.html", color: "#c9602b",
+    icon: '<rect x="8" y="30" width="48" height="24" rx="4"/><path d="M14 24q10 0 14-12l6-2M38 10h14"/><circle cx="20" cy="42" r="3"/><circle cx="32" cy="42" r="3"/><circle cx="44" cy="42" r="3"/>' },
+  { id: "inverted", fa: "میکروسکوپ وارونه", en: "Inverted Microscope", tags: "میکروسکوپ وارونه اینورت کشت سلول فاز کنتراست فلاسک تراکم آلودگی inverted microscope phase contrast confluence", path: "inverted.html", color: "#3d7a8a",
+    icon: '<path d="M16 8v46M16 8h30"/><circle cx="42" cy="16" r="4"/><path d="M26 34h26M30 24h18v8H30zM30 44h10v8H30z"/>' },
+  { id: "cellcounter", fa: "شمارشگر سلول (نئوبار)", en: "Cell Counter", tags: "شمارش سلول لام نئوبار هموسایتومتر تریپان بلو غلظت سلول درصد زنده رقت hemocytometer neubauer trypan blue viability", path: "cellcounter.html", color: "#b8444e",
+    icon: '<rect x="10" y="22" width="44" height="26" rx="4"/><path d="M10 35h44M32 22v26M21 22v26M43 22v26"/><circle cx="26" cy="29" r="2"/><circle cx="38" cy="42" r="2"/>' },
+  { id: "lyophilizer", fa: "فریزدرایر", en: "Lyophilizer", tags: "فریزدرایر لیوفیلایزر خشک‌کن انجمادی تصعید خلأ کندانسور فروپاشی freeze dryer lyophilizer sublimation vacuum", path: "lyophilizer.html", color: "#6a9fb5",
+    icon: '<rect x="10" y="10" width="30" height="44" rx="5"/><path d="M14 26h22M14 40h22"/><rect x="44" y="18" width="12" height="28" rx="3"/><path d="M22 18v4M30 18v4"/>' },
+  { id: "sonicator", fa: "سونیکاتور", en: "Sonicator", tags: "سونیکاتور سونیکیشن لیز سلول برش DNA کاویتاسیون پروب پالس یخ sonicator sonication lysis cavitation shearing", path: "sonicator.html", color: "#8a5ac8",
+    icon: '<rect x="14" y="8" width="8" height="36"/><path d="M18 44v10M30 30q6-8 12 0t12 0M30 42q6-8 12 0t12 0"/><rect x="10" y="48" width="16" height="10" rx="2"/>' },
+  { id: "westernblot", fa: "وسترن بلات", en: "Western Blot", tags: "وسترن بلات SDS-PAGE پروتئین غشا آنتی‌بادی ECL بلاکینگ کنترل بارگذاری اکتین western blot immunoblot antibody membrane", path: "westernblot.html", color: "#6a5acd",
+    icon: '<rect x="10" y="10" width="44" height="44" rx="4"/><path d="M18 20h8M30 20h8M42 20h6M18 32h8M30 36h8M42 32h6M18 46h8M30 46h8M42 46h6"/>' }
 ];

@@ -20,6 +20,7 @@ function waterbath(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.wb=Math.max(save.wb,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -68,20 +69,42 @@ function waterbath(b){
   ['لوله‌هایی که تو بن‌ماری می‌ذاری باید چطور باشن؟',['سطح مایع داخل لوله زیر سطح آب بن‌ماری باشه',1],['کامل بالای آب باشن',0],['درشون باز باشه',0],['تو آب غوطه‌ور کامل با دهانهٔ باز',0]],
   ['فلاسک‌های شیکر انکوباتور رو چطور می‌بندی؟',['متقارن و هم‌وزن تا ارتعاش نکنه',1],['فقط یه طرف',0],['هرچه سنگین‌تر بهتر',0],['بدون گیره',0]]];
  var Z={n:0};
- function l3(){clear();S.mode='l3';Z.n=0;q3()}
- function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=QZ.length){S.mode='none';finish(['بن‌ماری و شیکر رو رام کردی!','آب تمیز، دمای ثابت، سطح مناسب و بار متقارن، چهار قاعدهٔ اصلی‌ان.']);return}
-  var q=QZ[Z.n];var sv=mksv(300,100);bath(sv);W.wa.setAttribute('y',46);W.wa.setAttribute('height',120);art.appendChild(sv);
-  mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از '+fa(QZ.length)+':</b> '+q[0];
-  shuf(q.slice(1)).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,QZ.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z.n,QZ.length)}
- INTRO=[['۱. راه‌اندازی بن‌ماری','آب بریز، دما رو تنظیم کن و صبر کن تا ثابت بشه.',l1],['۲. شیکر انکوباتور','دما و rpm مناسب هر کشت رو انتخاب کن.',l2],['۳. موقعیت‌های واقعی','قواعد درست کار با بن‌ماری و شیکر رو بشناس.',l3]];
+ var P3=[{n:'شوک حرارتی باکتری',T:42,sec:45,f:5,ice:true,d:'لولهٔ باکتری رو دقیقاً ۴۵ ثانیه تو بن‌ماری ۴۲ درجه نگه دار، بعد سریع بذارش روی یخ.'},{n:'ذوب سرم',T:37,sec:180,f:20,ice:false,d:'سرم یخ‌زده باید ۳ دقیقه تو ۳۷ درجه بمونه. بیشتر بمونه پروتئین‌هاش آسیب می‌بینن.'},{n:'هضم آنزیمی',T:37,sec:3600,f:480,ice:false,d:'واکنش برش آنزیمی ۱ ساعت تو ۳۷ درجه لازمه. زمان رو فشرده کردیم.'}];
+ var Q3={r:0,hold:false,t:0,ready:0,bt:25,st:'idle',used:false};
+ function l3(){clear();S.mode='l3';Q3.r=0;r3()}
+ function r3(){art.textContent='';body.textContent='';var P=P3[Q3.r];Q3.hold=false;Q3.t=0;Q3.ready=0;Q3.bt=25;Q3.st='wait';Q3.used=false;Q3.iceNeed=false;
+  mission.innerHTML='<b>زمان‌سنج پروتکل ('+fa(Q3.r+1)+' از ۳) — '+P.n+':</b> '+P.d+' <br>دکمهٔ بزرگ رو نگه دار تا لوله تو آب بره و وقتی ساعت پروتکل به هدف رسید رهاش کن. اول صبر کن بن‌ماری گرم شه!';
+  var sv=mksv(300,190);sv.id='wbS3';E(sv,'rect',{x:0,y:0,width:300,height:190,fill:'#1d2b3a'});
+  E(sv,'rect',{x:60,y:96,width:150,height:74,rx:6,fill:'#c4ccd4',stroke:'#14202e','stroke-width':4});Q3.w=E(sv,'rect',{x:66,y:108,width:138,height:56,fill:'#6fc3ee',opacity:.85});
+  Q3.tube=E(sv,'g',{});E(Q3.tube,'rect',{x:128,y:20,width:20,height:64,rx:7,fill:'#eef6fa',stroke:'#14202e','stroke-width':3});Q3.liq=E(Q3.tube,'rect',{x:131,y:52,width:14,height:28,rx:4,fill:'#7fd4f5'});
+  E(sv,'rect',{x:228,y:40,width:12,height:96,rx:6,fill:'#fff',stroke:'#14202e','stroke-width':3});Q3.th=E(sv,'rect',{x:231,y:130,width:6,height:4,fill:'#e2582f'});Q3.thT=TX(sv,234,34,'25°',12,'#fff');
+  Q3.clk=TX(sv,100,64,'0 s',14,'#ffd84a');TX(sv,36,150,'',1);Q3.ic=E(sv,'rect',{x:12,y:140,width:40,height:28,rx:4,fill:'#bfe6f5',stroke:'#14202e','stroke-width':3,opacity:.3});TX(sv,32,158,'یخ',11,'#14202e');
+  art.appendChild(sv);
+  Q3.box=el('div','','');Q3.box.style.cssText='background:#14202e;color:#fff;border:2px solid #14202e;padding:8px 10px;margin:0 0 8px;font-size:13px;line-height:1.9';body.appendChild(Q3.box);
+  var bt=el('button','btn go bigb','⬇️ نگه دار تا غوطه‌ور شه');bt.id='wbHold';bt.type='button';bt.style.touchAction='none';bt.style.minHeight='64px';body.appendChild(bt);Q3.bt2=bt;
+  var dn=function(e){e.preventDefault();if(S.mode!=='l3'||Q3.hold||Q3.st==='done')return;
+   if(Q3.st==='wait'&&Q3.bt<P.T-.5){mist('بن‌ماری هنوز به '+fa(P.T)+' درجه نرسیده! لوله رو تو آب سرد می‌ذاری و زمان پروتکل غلطه.');Q3.used=true;return}
+   Q3.hold=true;Q3.t=0;Q3.st='run'};
+  var up=function(){if(!Q3.hold)return;Q3.hold=false;var pt=Q3.t*P.f,lo=P.sec*.88,hi=P.sec*1.12;
+   if(pt<lo){mist('زود بیرون آوردی ('+fa(Math.round(pt))+' از '+fa(P.sec)+' ثانیه). دوباره امتحان کن.');Q3.st='wait';Q3.t=0}
+   else if(pt>hi){mist('دیر بیرون آوردی ('+fa(Math.round(pt))+' از '+fa(P.sec)+' ثانیه). بیش از حد گرما دیده.');Q3.st='wait';Q3.t=0}
+   else{A.beep(720,.1,'triangle');if(P.ice){Q3.st='lock';hs.set('good','عالی! حالا سریع روی یخ بذارش.');Q3.bt2.textContent='🧊 بذار روی یخ';Q3.bt2.id='wbIce';setTimeout(function(){if(Q3.st==='lock')Q3.st='ice'},400)}else okR()}};
+  bt.addEventListener('pointerdown',function(e){if(Q3.st==='ice'){e.preventDefault();return}dn(e)});bt.addEventListener('pointerup',up);bt.addEventListener('pointercancel',up);bt.addEventListener('pointerleave',up);
+  bt.addEventListener('click',function(){if(Q3.st==='ice'){Q3.ic.setAttribute('opacity',1);okR()}});
+  prog(Q3.r,3);hs.set('','بن‌ماری در حال گرم شدنه…')}
+ function okR(){Q3.st='done';Q3.r++;prog(Q3.r,3);if(Q3.r>=3){setTimeout(function(){finish(['بن‌ماری رو با ساعت پروتکل هماهنگ کردی!','دمای رسیده، زمان دقیق و بعد از شوک حرارتی سرد کردن سریع، قواعد اصلی کار با بن‌مارین.'])},500)}else{hs.set('good','پروتکل درست انجام شد!');setTimeout(function(){if(S.mode==='l3')r3()},900)}}
+ function tk3(dt){var P=P3[Q3.r];if(!P||!Q3.th)return;var tg=P.T;Q3.bt+=Math.min(tg-Q3.bt,dt*6);if(Q3.bt<tg-.05&&Q3.bt>=0)Q3.bt=Math.min(tg,Q3.bt);
+  Q3.th.setAttribute('y',134-(Q3.bt-20)/30*90);Q3.th.setAttribute('height',4+(Q3.bt-20)/30*90);Q3.thT.textContent=fa(Math.round(Q3.bt))+'°';
+  if(Q3.hold){Q3.t+=dt;var pt=Q3.t*P.f;Q3.clk.textContent=fa(Math.round(pt))+' ث';Q3.tube.setAttribute('transform','translate(0 40)');Q3.liq.setAttribute('fill',pt>P.sec*1.12?'#e2582f':'#7fd4f5')}
+  else{Q3.tube.setAttribute('transform','translate(0 0)');if(Q3.st==='wait')Q3.clk.textContent='0 ث'}
+  var m=Q3.bt<P.T-.5?'⏳ بن‌ماری داره گرم می‌شه: '+fa(Math.round(Q3.bt))+' از '+fa(P.T)+' °C':'✅ آماده‌ست';
+  var t='هدف: <b>'+fa(P.sec)+' ثانیه</b> (±۱۲٪) · دمای بن‌ماری: '+fa(P.T)+' °C<br>'+m+(Q3.hold?'<br>⏱ الان: <b>'+fa(Math.round(Q3.t*P.f))+' ثانیه</b>':'');if(Q3.last!==t){Q3.last=t;Q3.box.innerHTML=t}}
+ INTRO=[['۱. راه‌اندازی بن‌ماری','آب بریز، دما رو تنظیم کن و صبر کن تا ثابت بشه.',l1],['۲. شیکر انکوباتور','دما و rpm مناسب هر کشت رو انتخاب کن.',l2],['۳. زمان‌سنج پروتکل','با ساعت پروتکل کار کن و لوله رو سر وقت بیرون بیار.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> بن‌ماری دما رو ثابت نگه می‌داره و شیکر انکوباتور کشت رو تکون می‌ده تا اکسیژن بگیره. دما و تکان درست رو تنظیم کن.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);
- return {tick:function(dt){if(S.mode==='l1'&&W.sv&&W.wa&&W.wa.parentNode){if(W.fill)W.lvl=Math.min(1,W.lvl+dt*.5);var tgt=W.heat?W.set:25;var d=tgt-W.tw;W.tw+=Math.sign(d)*Math.min(Math.abs(d),dt*(W.heat?6:2));if(W.heat&&Math.abs(W.tw-W.set)<.3)W.stable+=dt;else W.stable=0;paintW()}else if(S.mode==='l2'&&W.te&&W.te.parentNode){W.tc+=(W.set-W.tc)*Math.min(1,dt*2);W.te.textContent=fa(Math.round(W.tc))+' °C';W.re.textContent=fa(W.rpm)+' rpm';W.run+=dt*W.rpm/60*6.28;var a=Math.sin(W.run)*Math.min(8,W.rpm/30);W.pl.setAttribute('transform','translate('+a.toFixed(1)+' 0)')}}};
+ return {tick:function(dt){if(S.mode==='l3'){tk3(dt)}if(S.mode==='l1'&&W.sv&&W.wa&&W.wa.parentNode){if(W.fill)W.lvl=Math.min(1,W.lvl+dt*.5);var tgt=W.heat?W.set:25;var d=tgt-W.tw;W.tw+=Math.sign(d)*Math.min(Math.abs(d),dt*(W.heat?6:2));if(W.heat&&Math.abs(W.tw-W.set)<.3)W.stable+=dt;else W.stable=0;paintW()}else if(S.mode==='l2'&&W.te&&W.te.parentNode){W.tc+=(W.set-W.tc)*Math.min(1,dt*2);W.te.textContent=fa(Math.round(W.tc))+' °C';W.re.textContent=fa(W.rpm)+' rpm';W.run+=dt*W.rpm/60*6.28;var a=Math.sin(W.run)*Math.min(8,W.rpm/30);W.pl.setAttribute('transform','translate('+a.toFixed(1)+' 0)')}}};
 }
 LD.dev.wb=waterbath;
 

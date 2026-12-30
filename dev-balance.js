@@ -20,6 +20,7 @@ function balance(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ba=Math.max(save.ba,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -33,7 +34,7 @@ function balance(b){
   E(sv,'rect',{x:20,y:170,width:260,height:12,rx:4,fill:'#8d99a6',stroke:'#14202e','stroke-width':2})}
  function showD(){B.dr.setAttribute('opacity',B.door?.18:.75);B.dr.setAttribute('fill',B.door?'#fff':'#bfe6f5');B.boatE.setAttribute('opacity',B.boat?1:0)}
  /* L1: level + tare */
- function l1(){clear();S.mode='l1';B.x=20;B.y=78;B.door=false;B.boat=false;B.tared=false;B.step=0;B.m=0;
+ function l1(){H.on=false;clear();S.mode='l1';B.x=20;B.y=78;B.door=false;B.boat=false;B.tared=false;B.step=0;B.m=0;
   mission.innerHTML='<b>آماده‌سازی ترازو:</b> ۱) با دو پیچ پایه حباب تراز رو بیار وسط. ۲) قایق وزن‌کشی رو بذار. ۳) در شیشه‌ای رو ببند. ۴) دکمهٔ Tare رو بزن تا صفر بشه.';
   var sv=mksv(300,200);bal(sv);art.appendChild(sv);
   var lv=mksv(300,120);E(lv,'rect',{x:0,y:0,width:300,height:120,fill:'#1d2b3a'});E(lv,'circle',{cx:150,cy:60,r:44,fill:'#cfe8dd',stroke:'#14202e','stroke-width':4});E(lv,'circle',{cx:150,cy:60,r:12,fill:'none',stroke:'#14202e','stroke-width':2});
@@ -52,7 +53,7 @@ function balance(b){
   showD();bub();prog(0,4);hs.set('','دو پیچ رو تا حباب وسط دایره بیاد حرکت بده.')}
  /* L2: weigh exactly */
  var TG=[[.5,.01,'۰٫۵۰ گرم','۰٫۰۱'],[1.5,.02,'۱٫۵۰ گرم','۰٫۰۲']];
- function l2(){clear();S.mode='l2';B.r=0;w2()}
+ function l2(){H.on=false;clear();S.mode='l2';B.r=0;w2()}
  function w2(){art.textContent='';body.textContent='';B.m=0;B.door=false;B.boat=true;B.tgt=TG[B.r][0];B.tol=TG[B.r][1];B.settle=0;B.pour=false;
   mission.innerHTML='<b>وزن کردن ('+fa(B.r+1)+' از ۲):</b> ماده رو با در <b>باز</b> بریز تا نزدیک '+TG[B.r][2]+' (±'+TG[B.r][3]+')، بعد در رو <b>ببند</b>، صبر کن عدد ثابت بشه و ثبت کن.';
   var sv=mksv(300,200);bal(sv);art.appendChild(sv);showD();
@@ -90,20 +91,39 @@ function balance(b){
   ['وزنه‌های کالیبراسیون رو چطور برمی‌داری؟',['با پنس یا دستکش، نه دست لخت',1],['با دست لخت',0],['با اسپاتول فلزی',0],['با انگشت دستکش‌دار مرطوب',0]],
   ['محل مناسب ترازوی تحلیلی کجاست؟',['میز ثابت، دور از لرزش، باد و آفتاب',1],['کنار هود و تهویه',0],['روی میز کنار سانتریفیوژ',0],['کنار پنجره آفتابی',0]]];
  var Z={n:0};
- function l3(){clear();S.mode='l3';Z.n=0;q3()}
- function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=QZ.length){S.mode='none';finish(['ترازو رو حرفه‌ای شناختی!','دما، جریان هوا، لرزش و تمیزی چهار دشمن دقت ترازوی تحلیلی‌ان.']);return}
-  var q=QZ[Z.n];var sv=mksv(300,110);bal(sv);art.appendChild(sv);B.m=0;B.door=Z.n===0;B.boat=false;showD();
-  mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از '+fa(QZ.length)+':</b> '+q[0];
-  shuf(q.slice(1)).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,QZ.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z.n,QZ.length);hs.set('','')}
- INTRO=[['۱. آماده‌سازی ترازو','ترازو رو تراز کن، قایق بذار، در رو ببند و صفر کن.',l1],['۲. وزن کردن دقیق','ماده رو تا وزن هدف بریز و با در بسته ثبت کن.',l2],['۳. آداب ترازو','چند موقعیت واقعی رو درست مدیریت کن.',l3]];
+ var H={on:false,t:0,fx:0,ok:0,hold:0};
+ var HZ=[['vent','کولر/دریچهٔ هوا',1,'جریان هوا کفه رو تکون می‌داد. دریچه رو دور کن.'],['sun','پنجرهٔ آفتابی',1,'گرما و جریان هوای گرم عدد رو جابه‌جا می‌کنه. پرده رو بکش.'],['vib','دستگاه لرزان',1,'لرزش میز عدد رو می‌پرونه. دستگاه رو از میز ترازو دور کن.'],['hot','بوتهٔ داغ',1,'جسم داغ جریان هوای بالارونده می‌سازه و سبک‌تر وزن می‌شه. بذار تو دسیکاتور خنک شه.'],['dirt','گردوغبار و اثر انگشت',1,'آلودگی روی کفه وزن اضافه می‌کنه. با برس تمیز کن.'],['door','در نیمه‌باز',1,'در شیشه‌ای باید کامل بسته باشه.'],['lev','حباب تراز',1,'ترازو کج بود. پایه‌ها رو تنظیم کن.'],['note','دفتر یادداشت',0,'دفتر کنار ترازو اثری روی عدد نداره.'],['plant','گلدون',0,'گلدون دور از ترازوئه و تأثیری نداره.'],['pen','خودکار',0,'خودکار روی میزه و وزنش به ترازو نمی‌رسه.']];
+ function l3(){clear();S.mode='l3';H.on=true;H.t=0;H.fx={};H.ok=0;H.hold=0;
+  mission.innerHTML='<b>شکار خطا:</b> عدد ترازو می‌لرزه! دور و بر ترازو رو نگاه کن و فقط چیزایی رو که واقعاً روی دقت اثر دارن درست کن. هر چیز بی‌ربط که لمس کنی خطاست.';
+  var sv=mksv(300,200);sv.setAttribute('id','baScene');bal(sv);B.door=false;showD();B.m=0;art.appendChild(sv);H.sv=sv;
+  var G=function(id,fn){var g=E(sv,'g',{'data-h':id,'data-real':HZ.filter(function(h){return h[0]===id})[0][2],style:'cursor:pointer'});fn(g);return g};
+  var hit=function(g,x,y,w,h){E(g,'rect',{x:x,y:y,width:w,height:h,fill:'#fff',opacity:.01})};
+  H.g={};
+  H.g.vent=G('vent',function(g){E(g,'rect',{x:4,y:4,width:62,height:16,rx:3,fill:'#8d99a6',stroke:'#14202e','stroke-width':2});H.ventA=E(g,'path',{d:'M16 22l12 22M34 22l12 24M52 22l8 20',stroke:'#7fd4f5','stroke-width':3,'stroke-linecap':'round'});TX(g,35,15,'تهویه',8,'#14202e');hit(g,0,0,70,48)});
+  H.g.sun=G('sun',function(g){H.win=E(g,'rect',{x:236,y:4,width:60,height:46,rx:3,fill:'#ffe27a',stroke:'#14202e','stroke-width':3});E(g,'path',{d:'M266 4v46M236 27h60',stroke:'#14202e','stroke-width':2});H.blind=E(g,'rect',{x:238,y:6,width:56,height:42,fill:'#8d99a6',opacity:0});hit(g,232,0,68,54)});
+  H.g.plant=G('plant',function(g){E(g,'rect',{x:6,y:44,width:18,height:16,rx:2,fill:'#b8742f',stroke:'#14202e','stroke-width':2});E(g,'path',{d:'M15 44q-8-14 -3-22M15 44q6-12 4-24M15 44q10-8 12-16',stroke:'#2f9d57','stroke-width':4,fill:'none','stroke-linecap':'round'});hit(g,2,18,30,44)});
+  H.g.vib=G('vib',function(g){H.vb=E(g,'g',{});E(H.vb,'rect',{x:2,y:104,width:24,height:50,rx:3,fill:'#c4ccd4',stroke:'#14202e','stroke-width':2});E(H.vb,'circle',{cx:14,cy:124,r:7,fill:'#14202e'});TX(H.vb,14,148,'~',12,'#14202e');hit(g,0,100,30,58)});
+  H.g.hot=G('hot',function(g){H.hc=E(g,'g',{});E(H.hc,'path',{d:'M128 148h44l-4-20h-36z',fill:'#e2582f',stroke:'#14202e','stroke-width':2});E(H.hc,'path',{d:'M140 120q-3-6 0-10M150 120q-3-6 0-12M160 120q-3-6 0-10',stroke:'#ff9a3a','stroke-width':2,fill:'none'});hit(g,122,108,56,44)});
+  H.g.dirt=G('dirt',function(g){H.dc=E(g,'g',{});[[108,152],[116,148],[104,148],[184,152],[192,148]].forEach(function(p){E(H.dc,'circle',{cx:p[0],cy:p[1],r:3,fill:'#8a6a3a',opacity:.8})});hit(g,98,142,100,18)});
+  H.g.door=G('door',function(g){H.dd=E(g,'rect',{x:262,y:96,width:8,height:68,fill:'#e2582f',opacity:.8});hit(g,258,92,16,76)});
+  H.g.lev=G('lev',function(g){E(g,'rect',{x:30,y:172,width:60,height:10,rx:3,fill:'#dfe6ec',stroke:'#14202e','stroke-width':2});H.lb=E(g,'circle',{cx:50,cy:177,r:3,fill:'#7fe3a0',stroke:'#14202e','stroke-width':1});hit(g,26,168,70,18)});
+  H.g.note=G('note',function(g){E(g,'rect',{x:238,y:116,width:52,height:34,rx:3,fill:'#fff8e8',stroke:'#14202e','stroke-width':2});E(g,'path',{d:'M244 126h38M244 134h38M244 142h24',stroke:'#c4ccd4','stroke-width':2});hit(g,234,112,60,42)});
+  H.g.pen=G('pen',function(g){E(g,'rect',{x:238,y:158,width:44,height:5,rx:2,fill:'#3a6fd9',stroke:'#14202e','stroke-width':1});hit(g,234,154,52,14)});
+  Object.keys(H.g).forEach(function(k){H.g[k].addEventListener('click',function(){tapH(k)})});
+  prog(0,7);hs.set('','هر چی ممکنه عدد رو بلرزونه رو پیدا کن.')}
+ function tapH(k){if(S.mode!=='l3'||H.fx[k])return;var h=HZ.filter(function(x){return x[0]===k})[0];
+  if(!h[2]){mist(h[3]);return}
+  H.fx[k]=1;H.ok++;prog(H.ok,7);A.beep(680,.08,'triangle');toast(h[3]);
+  if(k==='vent')H.ventA.setAttribute('opacity',0);if(k==='sun')H.blind.setAttribute('opacity',.95);if(k==='vib')H.vb.setAttribute('opacity',.15);if(k==='hot')H.hc.setAttribute('opacity',0);if(k==='dirt')H.dc.setAttribute('opacity',0);if(k==='door')H.dd.setAttribute('opacity',0);if(k==='lev')H.lb.setAttribute('cx',60)}
+ H.tk=function(dt){H.t+=dt;var amp=(7-H.ok)*.012;if(H.ok<7){H.hold=0;B.d.textContent=(Math.sin(H.t*37)*amp+Math.random()*amp*.6).toFixed(3);hs.set('',H.ok?'عدد هنوز می‌لرزه؛ '+fa(7-H.ok)+' عامل خطا مونده.':'')}
+  else{B.d.textContent='0.000';H.hold+=dt;hs.set('good','عدد ثابت شد…');if(H.hold>1.5&&S.mode==='l3'){S.mode='none';finish(['ترازو رو حرفه‌ای شناختی!','دما، جریان هوا، لرزش، آلودگی، در باز و تراز نبودن، دشمنان دقت ترازوی تحلیلی‌ان.'])}}
+  if(H.ok<7&&H.ventA&&!H.fx.vent)H.ventA.setAttribute('opacity',.5+Math.sin(H.t*8)*.4);if(!H.fx.vib&&H.vb)H.vb.setAttribute('transform','translate('+(Math.sin(H.t*60)*1.2)+' 0)')};
+ INTRO=[['۱. آماده‌سازی ترازو','ترازو رو تراز کن، قایق بذار، در رو ببند و صفر کن.',l1],['۲. وزن کردن دقیق','ماده رو تا وزن هدف بریز و با در بسته ثبت کن.',l2],['۳. شکار خطا','هر چیزی که عدد ترازو رو می‌لرزونه پیدا و درست کن.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> ترازوی تحلیلی خیلی حساسه. تراز کن، صفر کن، دقیق وزن کن و آداب درست کار باهاش رو یاد بگیر.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);
- return {tick:function(dt){if(!B.d)return;if(B.upd)B.upd();var wob=0;if(S.mode==='l2'){if(B.pour&&!B.door)B.m+=dt*.4;if(B.settle>0)B.settle=Math.max(0,B.settle-dt);if(!B.door)wob=(Math.random()-.5)*.03;else if(B.settle>0)wob=(Math.random()-.5)*.02}else if(S.mode==='l1'&&B.boat&&!B.door&&B.step>=2)wob=(Math.random()-.5)*.02;if(B.d&&B.d.parentNode)B.d.textContent=(Math.max(0,B.m+wob)).toFixed(3);}};
+ return {tick:function(dt){if(!B.d)return;if(H.on){H.tk(dt);return}if(B.upd)B.upd();var wob=0;if(S.mode==='l2'){if(B.pour&&!B.door)B.m+=dt*.4;if(B.settle>0)B.settle=Math.max(0,B.settle-dt);if(!B.door)wob=(Math.random()-.5)*.03;else if(B.settle>0)wob=(Math.random()-.5)*.02}else if(S.mode==='l1'&&B.boat&&!B.door&&B.step>=2)wob=(Math.random()-.5)*.02;if(B.d&&B.d.parentNode)B.d.textContent=(Math.max(0,B.m+wob)).toFixed(3);}};
 }
 LD.dev.ba=balance;
 

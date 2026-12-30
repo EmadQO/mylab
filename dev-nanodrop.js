@@ -20,6 +20,7 @@ function nanodrop(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
+ window.__intro=function(k){intro(k)};
  function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.nd=Math.max(save.nd,st);persist();updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
@@ -84,35 +85,47 @@ function nanodrop(b){
   E(sv,'path',{d:'M'+pts.join('L'),fill:'none',stroke:'#e2582f','stroke-width':3});
   [[230,'۲۳۰'],[260,'۲۶۰'],[280,'۲۸۰'],[300,'۳۰۰']].forEach(function(a){var x=30+(a[0]-220)*2.55;E(sv,'path',{d:'M'+x+' 150V155',stroke:'#14202e'});TX(sv,x,166,a[1],9,'#14202e')});
   E(sv,'path',{d:'M30 150H285',stroke:'#14202e','stroke-width':2});TX(sv,150,14,'طیف جذب (nm)',10,'#14202e')}
- function l2(){clear();S.mode='l2';Q.n=0;q2()}
+ var D2={n:0,d:0,raw:0,f:50,tr:0,ty:'DNA',sel:0,ans:0,st:'dil'};
+ function l2(){clear();S.mode='l2';D2.n=0;q2()}
  function q2(){art.textContent='';body.textContent='';
-  if(Q.n>=4){S.mode='none';showResult('<h2>طیف‌ها رو درست خوندی!</h2><p>DNA خالص A260/A280 نزدیک ۱٫۸ و A260/A230 بین ۲ تا ۲٫۲ داره. نسبت ۲۸۰ پایین یعنی پروتئین، نسبت ۲۳۰ پایین یعنی نمک، فنل یا گوانیدین.</p>',[{t:'مرحلهٔ آخر',cls:'go',f:function(){intro(2)}}]);return}
-  var ty=TY[Math.floor(Math.random()*3)],r=function(x,s){return (x+(Math.random()-.5)*s)};var a=r(ty[2],.08),c=r(ty[3],.1);
-  var sv=mksv(300,170);sv.setAttribute('data-t',ty[0]);art.appendChild(sv);spec(sv,ty[0]);
-  mission.innerHTML='<b>نمونه '+fa(Q.n+1)+' از ۴:</b> A260/A280 = <b>'+fs(a.toFixed(2))+'</b> و A260/A230 = <b>'+fs(c.toFixed(2))+'</b>. این نمونهٔ DNA چه وضعی داره؟';
-  var g=el('div','','');TY.forEach(function(t){var bt=el('button','pop',t[1]);bt.type='button';bt.setAttribute('data-ok',t[0]===ty[0]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l2')return;if(t[0]===ty[0]){bt.classList.add('ok');A.beep(700,.1,'triangle');Q.n++;prog(Q.n,4);S.mode='wait';setTimeout(function(){S.mode='l2';q2()},600)}else{bt.classList.add('bad');bt.disabled=true;mist('نه. به نسبت ۲۸۰ و ۲۳۰ نگاه کن و برگرد به طیف.')}});g.appendChild(bt)});body.appendChild(g);prog(Q.n,4);hs.set('','عدد ۲۸۰ پایین یعنی پروتئین؛ ۲۳۰ پایین یعنی نمک یا فنل.')}
- /* L3 quiz */
- var QZ=[
-  ['چرا قبل از اولین نمونه با همون بافر بلنک می‌گیریم؟',['خط پایهٔ جذب رو با بافر خالی تنظیم می‌کنه',1],['برای ضدعفونی پدستال',0],['برای گرم کردن دستگاه',0],['برای نشون دادن غلظت',0]],
-  ['A260 یه نمونهٔ DNA دو رشته‌ای رقیق‌نشده ۰٫۸ شده. غلظت تقریبی؟',['۴۰ ng/µL',1],['۱۶ ng/µL',0],['۸۰ ng/µL',0],['۸ ng/µL',0]],
-  ['A260/A280 نزدیک ۲٫۰ معمولاً نشونهٔ چه نمونهٔ خالصیه؟',['RNA',1],['DNA دو رشته‌ای',0],['پروتئین',0],['نمک',0]],
-  ['بعد از هر اندازه‌گیری با پدستال چی کار می‌کنی؟',['با دستمال بدون پرز پاک می‌کنم',1],['با ناخن می‌خارونم',0],['با اتانول می‌ریزم و می‌ذارم خشک شه',0],['بازو رو می‌بندم و می‌رم',0]]];
- var Z={n:0};
- function l3(){clear();S.mode='l3';Z.n=0;q3()}
- function q3(){art.textContent='';body.textContent='';
-  if(Z.n>=QZ.length){S.mode='none';finish(['نانودراپ رو درست یاد گرفتی!','بلنک، تمیز بودن پدستال، نسبت‌های ۲۶۰/۲۸۰ و ۲۶۰/۲۳۰ تعیین‌کنندهٔ کیفیت اندازه‌گیری‌ان.']);return}
-  var q=QZ[Z.n];N.down=false;N.drop='none';var sv=mksv(300,200);unit(sv);N.scr='A260: 0.8';paint();art.appendChild(sv);
-  mission.innerHTML='<b>سؤال '+fa(Z.n+1)+' از '+fa(QZ.length)+':</b> '+q[0];
-  shuf(q.slice(1)).forEach(function(o){var bt=el('button','pop',o[0]);bt.type='button';bt.setAttribute('data-ok',o[1]?'1':'0');
-   bt.addEventListener('click',function(){if(S.mode!=='l3')return;if(o[1]){bt.classList.add('ok');A.beep(700,.1,'triangle');Z.n++;prog(Z.n,QZ.length);setTimeout(q3,600)}else{bt.classList.add('bad');bt.disabled=true;mist('اشتباهه. دوباره فکر کن.')}});body.appendChild(bt)});
-  prog(Z.n,QZ.length);hs.set('','')}
- INTRO=[['۱. روش کار','بلنک، نمونه و تمیز کردن رو به ترتیب درست انجام بده.',l1],['۲. خوندن طیف','کیفیت نمونه رو از روی طیف و نسبت‌ها تشخیص بده.',l2],['۳. نکته‌های کاربردی','غلظت و آداب کار رو درست جواب بده.',l3]];
+  if(D2.n>=3){S.mode='none';showResult('<h2>رقیق‌سازی رو حرفه‌ای انجام دادی!</h2><p>جذب باید بین ۰٫۱ و ۱ باشه. بعدش غلظت = A260 × ضریب (۵۰ برای DNA و ۴۰ برای RNA) × ضریب رقیق‌سازی.</p>',[{t:'مرحلهٔ آخر',cls:'go',f:function(){intro(2)}}]);return}
+  D2.ty=Math.random()<.5?'DNA':'RNA';D2.f=D2.ty==='DNA'?50:40;D2.tr=Math.round((150+Math.random()*450)/5)*5;D2.raw=D2.tr/D2.f;D2.d=0;D2.st='dil';
+  var sv=mksv(300,200);unit(sv);N.scr='A260: '+D2.raw.toFixed(1);paint();art.appendChild(sv);
+  mission.innerHTML='<b>نمونه '+fa(D2.n+1)+' از ۳ ('+D2.ty+'):</b> نانودراپ بدون رقیق‌سازی A260 = <b>'+fs(D2.raw.toFixed(1))+'</b> نشون می‌ده؛ خیلی بالاست! اول رقیق‌ش کن تا جذب بیفته بین ۰٫۱ و ۱، بعد غلظت اصلی رو حساب کن.';
+  var m=el('div','','');m.id='ndM2';m.setAttribute('data-raw',D2.raw);m.setAttribute('data-f',D2.f);m.setAttribute('data-true',D2.tr);m.style.textAlign='center';m.style.margin='6px 0';body.appendChild(m);
+  var r=el('div','pbs','');r.style.gridTemplateColumns='1fr 1fr 1fr 1fr';[2,5,10,20].forEach(function(k){var b=el('button','pbtn','×'+fa(k));b.id='ndD'+k;b.type='button';b.style.minHeight='46px';
+   b.addEventListener('click',function(){if(S.mode!=='l2'||D2.st!=='dil')return;var A=D2.raw/k;
+    if(A>1){mist('هنوز جذب ('+fs(A.toFixed(2))+') بالاتر از ۱ـه؛ رقیق‌تر کن.');return}
+    if(A<0.1){mist('زیادی رقیق شد ('+fs(A.toFixed(2))+'). جذب زیر ۰٫۱ دقیق نیست.');return}
+    D2.d=k;D2.st='calc';N.scr='A260: '+A.toFixed(2);paint();A.beep&&0;m.innerHTML='رقیق‌سازی ×'+fa(k)+' → جذب = <b>'+fs(A.toFixed(2))+'</b>. حالا غلظت نمونهٔ اصلی چنده؟ ضریب '+D2.ty+' = '+fa(D2.f);sl.disabled=false;ok.disabled=false;ar.textContent=''});r.appendChild(b)});body.appendChild(r);
+  var ar=el('div','','');ar.style.textAlign='center';var sl=el('input','','');sl.type='range';sl.id='ndAns';sl.min=0;sl.max=800;sl.step=5;sl.value=0;sl.disabled=true;sl.style.width='80%';
+  sl.addEventListener('input',function(){ar.textContent=fs(sl.value)+' ng/µL'});body.appendChild(sl);body.appendChild(ar);
+  var ok=el('button','btn go bigb','ثبت');ok.id='ndOK';ok.type='button';ok.disabled=true;ok.addEventListener('click',function(){if(S.mode!=='l2'||D2.st!=='calc')return;var v=+sl.value;
+   if(Math.abs(v-D2.tr)<=D2.tr*.06){A.beep(700,.1,'triangle');D2.n++;prog(D2.n,3);S.mode='wait';setTimeout(function(){S.mode='l2';q2()},700)}else mist('غلظت درست حدود '+(v>D2.tr?'کمتر':'بیشتر')+' از اینه. جذب × ضریب × رقیق‌سازی رو دوباره حساب کن.')});body.appendChild(ok);
+  prog(D2.n,3);hs.set('','')}
+ var CT=[['pure','DNA خالص',1.8,2.1],['prot','آلودگی پروتئین',1.45,1.4],['salt','آلودگی نمک/فنل',1.85,0.9]];
+ var C3={t:[],n:0,sv:null,lastId:0};
+ function l3(){clear();S.mode='l3';C3.n=0;C3.t=[];C3.lastId=0;art.textContent='';body.textContent='';
+  var sv=mksv(300,170);sv.id='ndS3';C3.sv=sv;E(sv,'rect',{x:0,y:0,width:300,height:170,fill:'#1d2b3a'});E(sv,'rect',{x:0,y:100,width:300,height:16,fill:'#3a4a5a'});
+  E(sv,'rect',{x:90,y:20,width:120,height:110,fill:'none',stroke:'#ffd84a','stroke-width':2,'stroke-dasharray':'5 4'});TX(sv,150,14,'منطقهٔ تشخیص',10,'#ffd84a');art.appendChild(sv);
+  for(var i=0;i<6;i++){var ty=CT[Math.floor(Math.random()*3)];if(i<3)ty=CT[i];C3.t.push({ty:ty,x:-60-i*95,g:null,id:i})}
+  C3.t=shuf(C3.t).map(function(t,i){t.x=-60-i*95;return t});
+  C3.t.forEach(function(t){var g=E(sv,'g',{'data-tube':t.ty[0]});E(g,'rect',{x:-9,y:58,width:18,height:42,rx:5,fill:'#e8f0f5',stroke:'#14202e','stroke-width':3});E(g,'rect',{x:-6,y:76,width:12,height:21,fill:t.ty[0]==='pure'?'#7fd4f5':t.ty[0]==='prot'?'#f3a6c8':'#f5d27f'});
+   var a=t.ty[2]+(Math.random()-.5)*.08,c=t.ty[3]+(Math.random()-.5)*.1;TX(g,0,36,'۲۸۰: '+fs(a.toFixed(2)),9,'#fff');TX(g,0,48,'۲۳۰: '+fs(c.toFixed(2)),9,'#fff');t.g=g;g.setAttribute('transform','translate('+t.x+' 0)');g.setAttribute('data-x',t.x)});
+  var r=el('div','pbs','');r.style.gridTemplateColumns='1fr 1fr 1fr';CT.forEach(function(k,i){var b=el('button','pbtn',k[1]);b.id='ndB'+i;b.type='button';b.style.minHeight='52px';b.addEventListener('click',function(){bin(k[0])});r.appendChild(b)});body.appendChild(r);
+  mission.innerHTML='<b>خط نمونه‌ها:</b> هر لوله وقتی وارد منطقهٔ زرد شد، از روی دو نسبتش (۲۶۰/۲۸۰ و ۲۶۰/۲۳۰ که روش نوشته) نوعش رو بزن. خالص: ۲۸۰ حدود ۱٫۸ و ۲۳۰ حدود ۲. پروتئین: ۲۸۰ پایین (۱٫۵). نمک/فنل: ۲۳۰ پایین (زیر ۱٫۵).';
+  prog(0,6);hs.set('','')}
+ function bin(k){if(S.mode!=='l3')return;var best=null;C3.t.forEach(function(t){if(t.done)return;if(t.x>=90&&t.x<=210&&(!best||Math.abs(t.x-150)<Math.abs(best.x-150)))best=t});
+  if(!best){mist('هنوز لوله‌ای تو منطقهٔ تشخیص نیست.');return}
+  if(best.ty[0]===k){best.done=true;best.g.setAttribute('opacity',.25);A.beep(700,.08,'triangle');C3.n++;prog(C3.n,6);if(C3.n>=6){S.mode='none';finish(['خط کنترل کیفیت رو بدون خطا بستی!','نسبت ۲۶۰/۲۸۰ پایین یعنی پروتئین، ۲۶۰/۲۳۰ پایین یعنی نمک یا فنل.'])}}
+  else mist('این لوله از نوع «'+best.ty[1]+'»ه. دوباره نسبت‌ها رو نگاه کن.')}
+ function tk3(dt){C3.t.forEach(function(t){if(t.done&&t.x>330)return;t.x+=26*dt;if(t.x>240&&!t.done&&!t.miss){t.miss=1;mist('لولهٔ «'+t.ty[1]+'» بدون تشخیص رد شد!');t.x=-60;t.miss=0}if(t.x>330&&t.done){t.x=900}t.g.setAttribute('transform','translate('+t.x+' 0)');t.g.setAttribute('data-x',t.x)})}
+ INTRO=[['۱. روش کار','بلنک، نمونه و تمیز کردن رو به ترتیب درست انجام بده.',l1],['۲. رقیق‌سازی و حساب','نمونهٔ غلیظ رو رقیق کن و غلظت واقعی رو حساب کن.',l2],['۳. خط کنترل کیفیت','لوله‌ها رو از روی نسبت‌ها دسته‌بندی کن.',l3]];
 
  mtP.hidden=true;setHud();mission.innerHTML='<b>ماموریت:</b> نانودراپ با دو میکرولیتر نمونه غلظت و خلوص DNA و RNA رو می‌خونه. با ترتیب درست کار کن و طیف‌ها رو بخون.';
  hs.set('','برای شروع، دکمهٔ شروع رو بزن.');
  setTimeout(function(){intro(0)},50);
- return {tick:function(dt){if(ARM&&ARM.parentNode){var t=N.down?1:0;N.a+=(t-N.a)*Math.min(1,dt*8);ARM.setAttribute('transform','rotate('+((1-N.a)*55)+' 222 101)')}}};
+ return {tick:function(dt){if(S.mode==='l3'){tk3(dt)}if(ARM&&ARM.parentNode){var t=N.down?1:0;N.a+=(t-N.a)*Math.min(1,dt*8);ARM.setAttribute('transform','rotate('+((1-N.a)*55)+' 222 101)')}}};
 }
 LD.dev.nd=nanodrop;
 
