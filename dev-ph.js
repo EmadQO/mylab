@@ -21,7 +21,7 @@ function phmeter(b){
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
  window.__intro=function(k){intro(k)};
- function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ph=Math.max(save.ph,st);persist();updStars();
+ function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ph=Math.max(save.ph,st);persist(S.mist);updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
  var H={show:7,val:7,clean:true,where:'air',settle:0,seq:['b7','b4','b10'],done:0,tgt:0,r:0,tol:.06,stable:0};

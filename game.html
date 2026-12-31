@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Game Lab | LabDoor</title>
 <meta name="claude:search" content="بازی آموزشی فارسی با سبک پیکسلی شبیه ماینکرفت و روبلاکس: یک لابی با چند در برای رشته‌های داروسازی، که فقط در آزمایشگاه بیوتکنولوژی روشن است. داخلش روی سانتریفیوژ، بیوراکتور یا انکوباتور بزن و با دکمه‌ها و اسلایدرها یک مأموریت کوچک انجام بده.">
@@ -295,7 +295,7 @@ var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').match
 /* ---------- stars ---------- */
 var save={cf:0,br:0,ic:0,bs:0,pc:0,ac:0,ge:0,mi:0,sp:0,mp:0,el:0,fc:0,ba:0,ph:0,fz:0,wb:0,lh:0,ln:0,nd:0,gd:0,qp:0,iv:0,cc:0,ly:0,sn:0,wt:0};function tot(){return save.cf+save.br+save.ic+save.bs+save.pc+save.ac+save.ge+save.mi+save.sp+save.mp+save.el+save.fc+save.ba+save.ph+save.fz+save.wb+save.lh+save.ln+save.nd+save.gd+save.qp+save.iv+save.cc+save.ly+save.sn+save.wt}
 try{var s=JSON.parse(localStorage.getItem('labdoor-game-v1')||'null');if(s&&typeof s==='object'){save.cf=+s.cf||0;save.br=+s.br||0;save.ic=+s.ic||0;save.pc=+s.pc||0;save.ac=+s.ac||0;save.ge=+s.ge||0;save.mi=+s.mi||0;save.sp=+s.sp||0;save.mp=+s.mp||0;save.el=+s.el||0;save.fc=+s.fc||0;save.ba=+s.ba||0;save.ph=+s.ph||0;save.fz=+s.fz||0;save.wb=+s.wb||0;save.lh=+s.lh||0;save.ln=+s.ln||0;save.nd=+s.nd||0;save.gd=+s.gd||0;save.qp=+s.qp||0;save.iv=+s.iv||0;save.cc=+s.cc||0;save.ly=+s.ly||0;save.sn=+s.sn||0;save.wt=+s.wt||0;save.bs=+s.bs||0;save.pc=+s.pc||0}}catch(e){}
-function persist(){try{localStorage.setItem('labdoor-game-v1',JSON.stringify(save))}catch(e){}}
+function persist(m){try{localStorage.setItem('labdoor-game-v1',JSON.stringify(save))}catch(e){}try{if(typeof m==='number'){var L=JSON.parse(localStorage.getItem('labdoor-log-v1')||'[]');L.push({t:Date.now(),d:window.__dev||(location.hash||'').replace('#',''),m:m});if(L.length>400)L=L.slice(-400);localStorage.setItem('labdoor-log-v1',JSON.stringify(L))}}catch(e){}}
 var RANKS=[[0,'کارآموز'],[1,'کمک‌آزمایشگاه'],[24,'تکنسین'],[48,'مسئول بخش'],[72,'مدیر آزمایشگاه']];
 function rank(){var r=RANKS[0][1],t=tot();RANKS.forEach(function(x){if(t>=x[0])r=x[1]});return r}
 function updStars(){$('#starN').textContent=fa(tot());try{$('#avBtn').title=rank()}catch(e){}}
@@ -536,7 +536,7 @@ function wireRoom(){
  var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
  var x=$('#hotX');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
 }
-var VER='36',loading={};
+var VER='37',loading={};
 function loadJS(src,cb){
  if(loading[src]){loading[src].push(cb);return}loading[src]=[cb];
  var s=document.createElement('script');s.src=src+'?v='+VER;
@@ -578,7 +578,7 @@ function openBench(id){
  if(LD.dev[id]){run();return}
  showLdg('در حال بارگذاری دستگاه…');loadJS(d.f,function(ok){hideLdg();if(ok&&LD.dev[id])run();else toast('بارگذاری نشد. اینترنتت رو چک کن')});
 }
-function openBenchOld(id){
+function openBenchOld(id){window.__dev=id;
  var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;
  curApp=null;
  lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
@@ -646,4 +646,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 })();
 </script>
-</body></html>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>

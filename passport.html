@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کارنامه و گواهی | LabDoor</title>
+<meta name="claude:search" content="کارنامهٔ پیشرفت LabDoor با رتبه، ستاره‌های هر دستگاه و کد گواهی قابل بررسی. می‌شه چاپ یا ذخیره PDF کرد.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf2f6;--surface:#fff;--fg:#0f2a4a;--muted:#46607a;--teal:#0f8f8a;--teal-ink:#0b6a66;--coral:#e8805a;--line:#c9d6e2;--chip:#e4ebf2;--good:#1c8a5c;--bad:#c0392b;--shadow:0 14px 40px rgba(15,42,74,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--teal:#3fc4bd;--teal-ink:#7fe0da;--coral:#f29a76;--line:#25415a;--chip:#18304a;--shadow:0 14px 40px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:860px;margin:0 auto}a{color:var(--teal-ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.top a.back{font-weight:700;text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 14px}
+h1{font-size:clamp(24px,5vw,34px);font-weight:800;margin:6px 0 4px}.lede{color:var(--muted);margin:0 0 18px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}.btn.alt{background:var(--chip);color:var(--fg);border:1.5px solid var(--line)}
+input,textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;width:100%;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{min-width:0}
+.pill{display:inline-block;background:var(--chip);border-radius:999px;padding:0 10px;font-size:13px;font-weight:600}
+.st{letter-spacing:2px;color:#e0a526;white-space:nowrap}.st i{font-style:normal;color:var(--line)}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14.5px}th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}.sm{font-size:12.5px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.code{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;background:var(--chip);border-radius:10px;padding:8px 12px}
+@media print{body{background:#fff;color:#000}.noprint{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class="w"><div class="top"><a class="back" href="index.html">← خانهٔ LabDoor</a><span class="sm noprint">LabDoor</span></div>
+<h1>کارنامه و گواهی</h1><p class="lede">هر چی تو Game Lab یاد گرفتی و نمره‌هات، همین‌جا جمع می‌شه.</p>
+<div class="card"><div class="row"><label for="nm" style="font-weight:700">اسمت</label><input id="nm" style="max-width:280px" placeholder="مثلاً سارا احمدی"></div>
+<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><b id="rank"></b><span id="tot" class="sm"></span></div><div class="bar" style="margin-top:6px"><i id="bar" style="width:0"></i></div><div class="sm" id="nxt" style="margin-top:4px"></div></div></div>
+<div class="card"><div class="tw"><table id="tb"></table></div></div>
+<div class="card"><b>کد گواهی</b><div class="code" id="code" style="margin:8px 0"></div><div class="sm">این کد نتیجه‌ها رو تو خودش داره. هر کسی می‌تونه پایین وارد کنه و ببینه درسته یا نه. فعلاً بررسی فقط روی همین مرورگره و رسمی نیست؛ بعدها که سرور اضافه بشه بررسی واقعی می‌شه.</div>
+<div class="row noprint" style="margin-top:10px"><button class="btn" id="pr">چاپ یا ذخیره PDF</button><button class="btn alt" id="cp">کپی کد</button></div></div>
+<div class="card noprint"><b>بررسی کد</b><div class="row" style="margin-top:8px"><input id="vc" dir="ltr" placeholder="LD-..." style="flex:1"><button class="btn alt" id="vb">بررسی</button></div><div id="vr" style="margin-top:8px"></div></div></div><script>
+var KEYS=["cf", "br", "ic", "bs", "pc", "ac", "ge", "mi", "sp", "mp", "el", "fc", "ba", "ph", "fz", "wb", "lh", "ln", "nd", "gd", "qp", "iv", "cc", "ly", "sn", "wt"],DEV={"cf": {"f": "centrifuge.html", "fa": "سانتریفیوژ", "en": "Centrifuge"}, "br": {"f": "bioreactor.html", "fa": "بیوراکتور", "en": "Bioreactor"}, "ic": {"f": "incubator.html", "fa": "انکوباتور", "en": "Incubator"}, "bs": {"f": "biosafety.html", "fa": "کابین ایمنی زیستی", "en": "Biosafety Cabinet"}, "pc": {"f": "pcr.html", "fa": "ترموسایکلر (PCR)", "en": "Thermocycler"}, "ac": {"f": "autoclave.html", "fa": "اتوکلاو", "en": "Autoclave"}, "ge": {"f": "gel.html", "fa": "الکتروفورز ژل", "en": "Gel Electrophoresis"}, "mi": {"f": "microscope.html", "fa": "میکروسکوپ", "en": "Microscope"}, "sp": {"f": "spectrophotometer.html", "fa": "اسپکتروفتومتر", "en": "Spectrophotometer"}, "mp": {"f": "micropipette.html", "fa": "میکروپیپت", "en": "Micropipette"}, "el": {"f": "elisa.html", "fa": "الایزا ریدر", "en": "ELISA Plate Reader"}, "fc": {"f": "flow.html", "fa": "فلوسایتومتر", "en": "Flow Cytometer"}, "ba": {"f": "balance.html", "fa": "ترازو", "en": "Analytical Balance"}, "ph": {"f": "phmeter.html", "fa": "پی‌اچ متر", "en": "pH Meter"}, "fz": {"f": "freezer.html", "fa": "فریزر ۸۰-", "en": "-80 °C Freezer"}, "wb": {"f": "waterbath.html", "fa": "بن‌ماری و شیکر", "en": "Water Bath & Shaker"}, "lh": {"f": "laminar.html", "fa": "هود لامینار", "en": "Laminar Flow Hood"}, "ln": {"f": "lntank.html", "fa": "تانک نیتروژن مایع", "en": "Liquid Nitrogen Tank"}, "nd": {"f": "nanodrop.html", "fa": "نانودراپ", "en": "NanoDrop"}, "gd": {"f": "geldoc.html", "fa": "ژل داک", "en": "Gel Doc"}, "qp": {"f": "qpcr.html", "fa": "ریل‌تایم PCR", "en": "qPCR"}, "iv": {"f": "inverted.html", "fa": "میکروسکوپ وارونه", "en": "Inverted Microscope"}, "cc": {"f": "cellcounter.html", "fa": "شمارشگر سلول (نئوبار)", "en": "Cell Counter"}, "ly": {"f": "lyophilizer.html", "fa": "فریزدرایر", "en": "Lyophilizer"}, "sn": {"f": "sonicator.html", "fa": "سونیکاتور", "en": "Sonicator"}, "wt": {"f": "westernblot.html", "fa": "وسترن بلات", "en": "Western Blot"}};
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lw(k,v){try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
+function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+function stars(n){return '<span class="st">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hash32(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function dayIdx(d){d=d||new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
+function stOf(m){return m<=2?3:m<=5?2:1}
+var RANKS=[[0,'کارآموز'],[1,'کمک‌آزمایشگاه'],[24,'تکنسین'],[48,'مسئول بخش'],[72,'مدیر آزمایشگاه']],S=ls('labdoor-game-v1',{});
+function sv(k){var v=+S[k]||0;return v<0?0:v>3?3:v}
+function total(){return KEYS.reduce(function(a,k){return a+sv(k)},0)}
+function rk(t){var r=RANKS[0],n=null;RANKS.forEach(function(x){if(t>=x[0])r=x});RANKS.forEach(function(x){if(n===null&&x[0]>t)n=x});return [r,n]}
+function mk(){return 'LD-'+KEYS.map(sv).join('')+'-'+hash32('labdoor|'+KEYS.map(sv).join('')).toString(36).toUpperCase().padStart(7,'0')}
+function ver(c){var m=/^LD-([0-3]{26})-([0-9A-Z]{7})$/.exec(c.trim().toUpperCase());if(!m)return null;if(hash32('labdoor|'+m[1]).toString(36).toUpperCase().padStart(7,'0')!==m[2])return false;return m[1].split('').map(Number)}
+var nm=document.getElementById('nm');nm.value=ls('labdoor-name-v1','');nm.addEventListener('input',function(){lw('labdoor-name-v1',nm.value)});
+var t=total(),r=rk(t);document.getElementById('rank').textContent='رتبه: '+r[0][1];document.getElementById('tot').textContent=fa(t)+' از '+fa(KEYS.length*3)+' ستاره';
+document.getElementById('bar').style.width=Math.round(t/(KEYS.length*3)*100)+'%';document.getElementById('nxt').textContent=r[1]?(fa(r[1][0]-t)+' ستارهٔ دیگه تا «'+r[1][1]+'»'):'به بالاترین رتبه رسیدی.';
+var log=ls('labdoor-log-v1',[]);
+document.getElementById('tb').innerHTML='<tr><th>دستگاه</th><th>ستاره</th><th>تلاش</th></tr>'+KEYS.map(function(k){var n=log.filter(function(l){return l.d===k}).length;return '<tr><td><a href="'+DEV[k].f+'">'+esc(DEV[k].fa)+'</a></td><td>'+stars(sv(k))+'</td><td>'+(n?fa(n):'—')+'</td></tr>'}).join('');
+var code=mk();document.getElementById('code').textContent=code;
+document.getElementById('pr').onclick=function(){window.print()};
+document.getElementById('cp').onclick=function(){try{navigator.clipboard.writeText(code)}catch(e){}this.textContent='کپی شد'};
+document.getElementById('vb').onclick=function(){var v=ver(document.getElementById('vc').value),o=document.getElementById('vr');
+if(v===null)o.innerHTML='<span style="color:var(--bad)">فرمت کد درست نیست.</span>';else if(v===false)o.innerHTML='<span style="color:var(--bad)">این کد دستکاری شده یا اشتباهه.</span>';
+else{var tt=v.reduce(function(a,b){return a+b},0);o.innerHTML='<span style="color:var(--good);font-weight:700">کد معتبره.</span> مجموع '+fa(tt)+' ستاره، رتبه «'+rk(tt)[0][1]+'».'}};</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>

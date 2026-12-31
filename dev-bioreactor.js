@@ -28,7 +28,7 @@ function bioreactor(b){
  function fin(win){
   S.state='done';
   var st=win?stars(S.N):0;
-  if(st>0){save.br=Math.max(save.br,st);persist();updStars();
+  if(st>0){save.br=Math.max(save.br,st);persist(S.mist);updStars();
    showResult('<h2>'+(st===3?'کشت عالی شد!':'کشت قابل قبول بود')+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>جمعیت نهایی سلول‌ها <b>'+nf0(S.N)+'</b> از ۱۰۰ شد و '+fa(S.over)+' بار کف سرریز کرد. مدیریت خوراک و هوا باهم، قلب کشت دسته‌ای با خوراک‌دهی (fed-batch) هست.</p>',[{t:'دوباره',cls:'alt',f:reset},{t:'بازگشت به اتاق',f:closeBench}])}
   else showResult('<h2>کشت خراب شد</h2><p>جمعیت سلول‌ها به '+nf0(Math.max(0,S.N))+' رسید. نباید گلوکز یا اکسیژن تموم بشه و کف هم نباید سرریز کنه. دوباره امتحان کن.</p>',[{t:'دوباره',cls:'alt',f:reset},{t:'بازگشت به اتاق',f:closeBench}]);
  }

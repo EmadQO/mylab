@@ -128,7 +128,7 @@ function pipette(b){
    bt.addEventListener('click',function(){if(S.mode!=='l3')return;T.sel=p[0];Array.prototype.forEach.call(g.children,function(c){c.classList.remove('sel')});bt.classList.add('sel');A.beep(500,.04,'triangle')});g.appendChild(bt)});
   body.appendChild(g);prog(T.n,T.list.length);hs.set('','پیپت مناسب رو انتخاب کن و چاهک زرد رو بزن.');
  }
- function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.mp=Math.max(save.mp,st);persist();updStars();
+ function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.mp=Math.max(save.mp,st);persist(S.mist);updStars();
   showResult('<h2>دستت تو پیپت‌زدن حرفه‌ای شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. خوندن درست عدد، آروم رها کردن پلانجر و انتخاب پیپت با محدودهٔ مناسب، پایهٔ دقت هر آزمایشه.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
  var INTRO=[['۱. تنظیم عدد پیپت','عدد پنجرهٔ پیپت رو روی حجم خواسته‌شده تنظیم کن.',l1],['۲. کشیدن و ریختن','مایع رو با دو توقف پلانجر درست جابه‌جا کن.',l2],['۳. پیپت مناسب','برای هر حجم پیپت درست رو انتخاب کن و پلیت رو پر کن.',l3]];
  function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}

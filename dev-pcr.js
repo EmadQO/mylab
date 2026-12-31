@@ -125,7 +125,7 @@ function pcr(b){
   body.appendChild(run);hs.set('','عیب‌یابی '+fa(T3.n+1)+' از ۳')}
  function fs3(x){return String(x).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}).replace('.','٫')}
  function finish(){
-  var st=S.mist<=2?3:(S.mist<=5?2:1);save.pc=Math.max(save.pc,st);persist();updStars();
+  var st=S.mist<=2?3:(S.mist<=5?2:1);save.pc=Math.max(save.pc,st);persist(S.mist);updStars();
   showResult('<h2>PCR با موفقیت اجرا شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. پرایمر مکمل، دمای درست برای هر مرحله و کنترل‌ها که نتیجه رو قابل اعتماد می‌کنن، سه تا ستون PCR هستن.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}]);
  }
  var INTRO=[['۱. چسبوندن پرایمر','پرایمر درست رو برای هر DNA الگو انتخاب کن.',l1],['۲. کنترل دما','سه مرحلهٔ دمایی PCR رو با کنترل دستی انجام بده.',l2],['۳. عیب‌یابی واکنش','تنظیم‌های PCR رو طوری درست کن که یه باند تمیز بگیری.',l3]];

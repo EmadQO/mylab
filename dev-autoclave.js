@@ -95,7 +95,7 @@ function autoclave(b){
    else{S.mode='none';setTimeout(finish,900)}});
   hs.set('','چند تا از چرخه‌ها استریل می‌کنن؟');
  }
- function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ac=Math.max(save.ac,st);persist();updStars();
+ function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ac=Math.max(save.ac,st);persist(S.mist);updStars();
   showResult('<h2>استریل شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. بار درست، هوای خارج‌شده و دمای ۱۲۱ درجه به‌مدت کافی، سه تا شرط اصلی استریل شدن با بخارن.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
  var INTRO=[['۱. بارگذاری','هر وسیله رو بررسی کن که اتوکلاو بشه یا نه.',l1],['۲. چرخهٔ استریل','هوا رو خارج کن، فشار رو بالا ببر، نگه دار و امن تخلیه کن.',l2],['۳. گزارش چرخه‌ها','تشخیص بده کدوم چرخه‌ها واقعاً استریل کردن.',l3]];
  function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}

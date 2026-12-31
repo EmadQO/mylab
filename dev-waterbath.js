@@ -21,7 +21,7 @@ function waterbath(b){
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
  window.__intro=function(k){intro(k)};
- function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.wb=Math.max(save.wb,st);persist();updStars();
+ function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.wb=Math.max(save.wb,st);persist(S.mist);updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
  var W={lvl:0,fill:false,heat:false,tw:25,set:37,r:0,stable:0,sv:null,phase:0,rpm:0,tc:25,run:0};

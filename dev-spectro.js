@@ -125,7 +125,7 @@ function spectro(b){
  function readOK(){if(S.mode!=='l3'||K.ph!==2)return;var t=K.cu;if(Math.abs(K.mk-t)<=Math.max(4,t*.08)){A.beep(700,.1,'triangle');K.n++;prog(K.n,3);S.mode='wait';toast('درسته! غلظت نمونه حدود '+fa(t)+' µg/mL');
    if(K.n>=3)setTimeout(function(){S.mode='none';finish()},900);else setTimeout(function(){S.mode='l3';k3r()},1100)}
   else mist('هنوز دقیق نیست. جایی رو پیدا کن که خط زرد به جذب نمونه می‌رسه.')}
- function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.sp=Math.max(save.sp,st);persist();updStars();
+ function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.sp=Math.max(save.sp,st);persist(S.mist);updStars();
   showResult('<h2>اسپکتروفتومتر رو رام کردی!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. کوت درست، طول موج قله و خوندن منحنی کالیبراسیون، سه مهارت اصلی کار با اسپکتروفتومترن.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
  var INTRO=[['۱. آماده‌سازی کوت','کوت رو پر کن، تمیز کن و جنسش رو درست انتخاب کن.',l1],['۲. پیدا کردن λmax','طول موجی رو پیدا کن که نمونه بیشترین جذب رو داره.',l2],['۳. منحنی کالیبراسیون','خط کالیبراسیون رو از میان نقطه‌ها بگذرون و غلظت مجهول رو پیدا کن.',l3]];
  window.__intro=function(k){intro(k)};

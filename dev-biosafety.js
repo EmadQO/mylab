@@ -101,7 +101,7 @@ function biosafety(b){
   spot.className='spot'+(S.frz>0?' frz':(S.lv===1?(S.since>=S.th||S.first?' ok':' wait'):''));
  }
  function finish(){
-  S.mode='none';var st=S.mist<=2?3:(S.mist<=5?2:1);save.bs=Math.max(save.bs,st);persist();updStars();
+  S.mode='none';var st=S.mist<=2?3:(S.mist<=5?2:1);save.bs=Math.max(save.bs,st);persist(S.mist);updStars();
   showResult('<h2>شیفت تموم شد!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. تو کابین ایمنی، آرام و منظم کار کردن همون‌قدر مهمه که فیلتر هپا. با هر حرکت تند، پردهٔ هوا ضعیف می‌شه.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}]);
  }
  var INTRO=[['۱. چیدن','وسایل رو اسپری کن و تو سه بخش درست بذار.',startL1],['۲. کار آروم','حرکت‌هات رو یکنواخت و آروم نگه دار.',function(){startPlay(1)}],['۳. شیفت کامل','همون کار، ولی با رد شدن آدم‌ها و بدون راهنما.',function(){startPlay(2)}]];

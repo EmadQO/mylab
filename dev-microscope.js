@@ -81,7 +81,7 @@ function mic(b){
   window.addEventListener('pointerup',function(){dn=false;setTimeout(function(){P.moved=0},0)});
   art.appendChild(sv);prog(P.n,3);hs.set('','صفحه بزرگ‌تر از قابه. بکش!');
  }
- function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.mi=Math.max(save.mi,st);persist();updStars();
+ function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.mi=Math.max(save.mi,st);persist(S.mist);updStars();
   showResult('<h2>ماهر شدی!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. فوکوس دقیق، شمارش درست سلول‌های زنده و گشتن منظم تو لام، سه مهارت اصلی کار با میکروسکوپ‌ان.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
  var INTRO=[['۱. فوکوس','تصویر تار رو با پیچ ریز تیز کن.',l1],['۲. شمارش سلول','فقط سلول‌های زنده رو بشمار.',l2],['۳. پیدا کردن','تو یه میدان بزرگ سلول خاص رو پیدا کن.',l3]];
  function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}

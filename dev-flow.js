@@ -20,7 +20,7 @@ function flowc(b){
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
  var INTRO=[];function intro(k){S.lv=k;setHud();S.mode='none';var I=INTRO[k];showResult('<h2>'+I[0]+'</h2><p>'+I[1]+'</p>',[{t:'شروع',cls:'go',f:I[2]},{t:'بازگشت به اتاق',cls:'alt',f:closeBench}])}
- function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.fc=Math.max(save.fc,st);persist();updStars();
+ function finish(msg){var st=S.mist<=2?3:(S.mist<=5?2:1);save.fc=Math.max(save.fc,st);persist(S.mist);updStars();
   showResult('<h2>'+msg[0]+'</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. '+msg[1]+'</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
 
  /* ---------- L1: single-file stream ---------- */

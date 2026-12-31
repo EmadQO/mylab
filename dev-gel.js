@@ -124,7 +124,7 @@ function gel(b){
    G3.th.setAttribute('y',20+110*(1-(G3.T-20)/80));G3.th.setAttribute('height',110*((G3.T-20)/80));G3.tt.textContent=fa(Math.round(G3.T))+'°';
    var tx='دمای آگارز: <b>'+fa(Math.round(G3.T))+' °C</b> — '+(G3.T>65?'🔥 هنوز داغه؛ صبر کن.':G3.T<48?'🧊 خیلی سرد شد!':'✅ الان بریز!');if(G3.last!==tx){G3.last=tx;G3.st.innerHTML=tx}}
   else if(G3.ph===3&&G3.sb&&G3.sb.parentNode){G3.set=Math.min(1,G3.set+dt/4);G3.sb.setAttribute('width',240*G3.set);var tx=G3.set<1?'⏳ ژل داره می‌بنده…':G3.cy<1?'✅ بسته شد. شونه رو آروم به بالا بکش.':'آروم… ادامه بده.';if(G3.last!==tx){G3.last=tx;G3.st.innerHTML=tx}}}
- function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ge=Math.max(save.ge,st);persist();updStars();
+ function finish(){var st=S.mist<=2?3:(S.mist<=5?2:1);save.ge=Math.max(save.ge,st);persist(S.mist);updStars();
   showResult('<h2>الکتروفورز رو یاد گرفتی!</h2><div class="stars3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>خطاها: '+fa(S.mist)+'. ریختن دقیق نمونه، ولتاژ و زمان مناسب و ساختن درست ژل، سه کار اصلی الکتروفورز ژل‌ان.</p>',[{t:'از اول',cls:'alt',f:function(){S.mist=0;intro(0)}},{t:'بازگشت به اتاق',f:closeBench}])}
  var INTRO=[['۱. ریختن نمونه','نمونه‌ها رو دقیق تو چاهک‌ها بریز.',l1],['۲. اجرای ژل','ولتاژ رو تنظیم کن و درست قطع کن تا باندها جدا بشن.',l2],['۳. ریختن ژل','غلظت، جای شونه، دمای ریختن و برداشتن آروم شونه رو درست انجام بده.',l3]];
  window.__intro=function(k){intro(k)};
