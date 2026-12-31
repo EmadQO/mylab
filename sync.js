@@ -19,5 +19,7 @@ function push(){if(!localStorage.getItem(TK)||!window.LD_API)return;var s=JSON.s
 window.LDSync={api:api,sync:sync,user:function(){return localStorage.getItem(TK)?ls(UK,{username:'?'}):null},
  auth:function(p,b){return api('POST',p,b).then(function(r){localStorage.setItem(TK,r.token);lw(UK,r.user);return sync()})},
  logout:function(){localStorage.removeItem(TK);localStorage.removeItem(UK)}};
+function badge(){var u=window.LDSync.user(),a=document.getElementById('acct'),t=document.getElementById('acctT');if(a&&t){if(u){t.textContent=u.name||u.username;a.className=(a.className.replace(/\\bon\\b/g,'')+' on').trim()}else{t.textContent='ورود یا ثبت‌نام';a.className=a.className.replace(/\\bon\\b/g,'').trim()}}}
+window.LDSync.badge=badge;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',badge);else badge();
 if(window.LD_API&&localStorage.getItem(TK)){sync().catch(function(){});setInterval(push,20000);window.addEventListener('pagehide',push);document.addEventListener('visibilitychange',function(){if(document.hidden)push()})}
 })();
