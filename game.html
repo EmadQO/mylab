@@ -265,6 +265,7 @@ html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:tr
 #roomMore{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#14202e;color:#fff;border:3px solid #fff;font:800 13px Vazirmatn,Tahoma,sans-serif;padding:6px 14px;z-index:5;pointer-events:none;animation:rmb 1.2s steps(2) infinite}
 @keyframes rmb{50%{transform:translate(-50%,4px)}}
 #roomMore[hidden]{display:none!important}
+.hint:has(span:empty) i{visibility:hidden}
 </style>
 <div id="game" dir="rtl" lang="fa">
 <div class="top">
@@ -534,9 +535,9 @@ function go(id){
 }
 function wireRoom(){
  var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
- var x=$('#hotX');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
+ var x=$('#hotExit');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
 }
-var VER='37',loading={};
+var VER='41',loading={};
 function loadJS(src,cb){
  if(loading[src]){loading[src].push(cb);return}loading[src]=[cb];
  var s=document.createElement('script');s.src=src+'?v='+VER;
@@ -646,4 +647,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><style id="lnavcss">.lnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding-top:14px;border-top:3px dashed #2a3a4d}.lnav b{flex:0 0 100%;font-size:13px;color:#9db3c7}.lnav a{font:700 13.5px Vazirmatn,Tahoma,sans-serif;text-decoration:none;color:#e7eff6;background:#1d2b3b;border:2px solid #34506d;border-radius:12px;padding:6px 12px}.lnav a:active{transform:translateY(1px)}</style><script id="lnavjs">(function(){var L=[["rescue.html","Lab Rescue"],["daily.html","چالش روزانه"],["notebook.html","دفترچه"],["passport.html","کارنامه و گواهی"],["glossary.html","واژه‌نامه"],["index.html","خانهٔ LabDoor"]];function add(){var l=document.getElementById("lobby");if(!l||l.querySelector(".lnav")||!l.children.length)return;var d=document.createElement("div");d.className="lnav";d.innerHTML="<b>بخش‌های دیگه</b>"+L.map(function(x){return '<a href="'+x[0]+'">'+x[1]+"</a>"}).join("");l.appendChild(d)}function go(){var l=document.getElementById("lobby");if(!l)return;add();new MutationObserver(add).observe(l,{childList:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})()</script></body></html>

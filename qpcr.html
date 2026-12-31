@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>کابین ایمنی زیستی | LabDoor</title>
+<title>ریل‌تایم PCR | LabDoor</title>
 <meta name="claude:search" content="صفحهٔ آموزشی فارسی qPCR (ریل‌تایم PCR) با انیمیشن آماده‌سازی پلیت، چرخه‌های دمایی، منحنی تقویت، Ct و منحنی ذوب. با تغییر تعداد کپی و بازده منحنی رو می‌شه دید.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,9 +120,15 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28p
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
-<script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<style id="uifix">
+.steps{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media (max-width:560px){.step{font-size:12.5px!important;padding:12px 3px 8px 2px!important}.step b{font-size:26px!important}}
+.gcta{transition:transform .25s ease,opacity .25s ease}
+.gcta.hide{transform:translate(-50%,160%)!important;opacity:0;pointer-events:none}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+</style></head>
 <body>
-<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<a href="index.html" style="position:absolute;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
 <div class="app">
 <div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
 <h1>ریل‌تایم PCR</h1>
@@ -132,15 +138,15 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <svg class="main" id="svg" viewBox="0 0 420 470" direction="ltr" role="img" aria-label="دستگاه qPCR با پلیت و منحنی تقویت"><rect x="14" y="14" width="392" height="442" rx="18" fill="var(--chip)"/>
 <rect x="30" y="30" width="360" height="410" rx="14" fill="#fbeee4" stroke="#c9602b" stroke-width="3"/>
 <rect x="60" y="250" width="300" height="140" rx="12" fill="#e8e2d6" stroke="#14202e" stroke-width="5"/>
-<rect x="76" y="262" width="150" height="44" rx="6" fill="#14202e"/><text id="scr" x="151" y="291" text-anchor="middle" font-size="14" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">READY</text>
-<g id="plate"><rect x="86" y="326" width="140" height="46" rx="4" fill="#fff" stroke="#14202e" stroke-width="3"/>
+<rect x="76" y="324" width="150" height="44" rx="6" fill="#14202e"/><text id="scr" x="151" y="353" text-anchor="middle" font-size="14" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">READY</text>
+<g id="plate" transform="translate(0 -58)"><rect x="86" y="326" width="140" height="46" rx="4" fill="#fff" stroke="#14202e" stroke-width="3"/>
 <circle cx="100" cy="338" r="6" id="w1" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="120" cy="338" r="6" id="w2" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="140" cy="338" r="6" id="w3" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="160" cy="338" r="6" id="w4" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="180" cy="338" r="6" id="w5" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="200" cy="338" r="6" id="w6" fill="#d8dce6" stroke="#14202e" stroke-width="2"/>
 <circle cx="100" cy="358" r="6" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="120" cy="358" r="6" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="140" cy="358" r="6" fill="#d8dce6" stroke="#14202e" stroke-width="2"/><circle cx="160" cy="358" r="6" fill="#d8dce6" stroke="#14202e" stroke-width="2"/></g>
 <rect x="240" y="262" width="104" height="116" rx="6" fill="#14202e"/>
 <path d="M250 366H334" stroke="#4a5a6a" stroke-width="2"/><path id="amp" d="" fill="none" stroke="#6ce0a0" stroke-width="4"/><path id="thl" d="M250 330H334" stroke="#ffd84a" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>
 <text id="axl" x="292" y="276" text-anchor="middle" font-size="10" fill="#9fb2c2" font-family="Vazirmatn,Tahoma,sans-serif"></text>
 <g id="lid"><rect x="76" y="200" width="170" height="26" rx="8" fill="#c4ccd4" stroke="#14202e" stroke-width="4"/><rect x="140" y="226" width="44" height="14" fill="#9aa7b3" stroke="#14202e" stroke-width="3"/></g>
-<path id="led" d="M162 240L130 322M162 240L194 322" stroke="#6ce0a0" stroke-width="3" opacity="0"/>
+<path id="led" d="M162 240L130 270M162 240L194 270" stroke="#6ce0a0" stroke-width="3" opacity="0"/>
 <text id="lab1" x="210" y="420" text-anchor="middle" font-size="14" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
 <button class="play" id="play" type="button" aria-pressed="false">
 <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
@@ -173,7 +179,7 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg" id="pg"></div></div>
 <p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
 </div>
-<a href="game.html#qp" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#c9602b;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<a class="gcta" href="game.html#qp" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#c9602b;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 <script>
 (function(){
 'use strict';
@@ -269,5 +275,5 @@ a.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script></body>
 </html>

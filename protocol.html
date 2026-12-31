@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protocol Mode | LabDoor</title>
+<meta name="claude:search" content="پروتکل‌های چنددستگاهی: یه آزمایش کامل رو مرحله به مرحله انجام بده و اثر هر مرحله رو روی بعدی ببین.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf2f6;--surface:#fff;--fg:#0f2a4a;--muted:#46607a;--teal:#0f8f8a;--teal-ink:#0b6a66;--coral:#e8805a;--line:#c9d6e2;--chip:#e4ebf2;--good:#1c8a5c;--bad:#c0392b;--shadow:0 14px 40px rgba(15,42,74,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141f;--surface:#0f2233;--fg:#e7eff6;--muted:#9db3c7;--teal:#3fc4bd;--teal-ink:#7fe0da;--coral:#f29a76;--line:#25415a;--chip:#18304a;--shadow:0 14px 40px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:860px;margin:0 auto}a{color:var(--teal-ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.acct{font-size:13.5px;font-weight:700;text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--fg)}.acct.on{border-color:var(--teal);color:var(--teal-ink)}.acct.on:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-left:6px}.top a.back{font-weight:700;text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 14px}
+h1{font-size:clamp(24px,5vw,34px);font-weight:800;margin:6px 0 4px}.lede{color:var(--muted);margin:0 0 18px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}.btn.alt{background:var(--chip);color:var(--fg);border:1.5px solid var(--line)}
+input,textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;width:100%;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{min-width:0}
+.pill{display:inline-block;background:var(--chip);border-radius:999px;padding:0 10px;font-size:13px;font-weight:600}
+.st{letter-spacing:2px;color:#e0a526;white-space:nowrap}.st i{font-style:normal;color:var(--line)}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14.5px}th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}.sm{font-size:12.5px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.code{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;background:var(--chip);border-radius:10px;padding:8px 12px}
+nav.rn{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}nav.rn a{font-size:13.5px;font-weight:700;text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px 13px;color:var(--fg)}nav.rn a.g{background:var(--teal);border-color:var(--teal);color:#fff}
+@media print{body{background:#fff;color:#000}.noprint{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class="w"><div class="top"><a class="back" href="index.html">← خانهٔ LabDoor</a><a id="acct" class="acct noprint" href="account.html"><span id="acctT">ورود یا ثبت‌نام</span></a></div>
+<h1>Protocol Mode</h1><p class="lede">اینجا یه دستگاه تنها نیست. یه آزمایش کامل رو از اول تا آخر انجام می‌دی و هر اشتباه کوچیک تا مرحلهٔ آخر دنبالته.</p><div id="v"></div><nav class="rn noprint" aria-label="بخش‌های دیگر"><a class="g" href="game.html">Game Lab</a><a class="" href="rescue.html">Lab Rescue</a><a class="" href="daily.html">چالش روزانه</a><a class="" href="notebook.html">دفترچه</a><a class="" href="passport.html">کارنامه و گواهی</a><a class="" href="glossary.html">واژه‌نامه</a></nav></div><script>
+var KEYS=["cf", "br", "ic", "bs", "pc", "ac", "ge", "mi", "sp", "mp", "el", "fc", "ba", "ph", "fz", "wb", "lh", "ln", "nd", "gd", "qp", "iv", "cc", "ly", "sn", "wt"],DEV={"cf": {"f": "centrifuge.html", "fa": "سانتریفیوژ", "en": "Centrifuge"}, "br": {"f": "bioreactor.html", "fa": "بیوراکتور", "en": "Bioreactor"}, "ic": {"f": "incubator.html", "fa": "انکوباتور", "en": "Incubator"}, "bs": {"f": "biosafety.html", "fa": "کابین ایمنی زیستی", "en": "Biosafety Cabinet"}, "pc": {"f": "pcr.html", "fa": "ترموسایکلر (PCR)", "en": "Thermocycler"}, "ac": {"f": "autoclave.html", "fa": "اتوکلاو", "en": "Autoclave"}, "ge": {"f": "gel.html", "fa": "الکتروفورز ژل", "en": "Gel Electrophoresis"}, "mi": {"f": "microscope.html", "fa": "میکروسکوپ", "en": "Microscope"}, "sp": {"f": "spectrophotometer.html", "fa": "اسپکتروفتومتر", "en": "Spectrophotometer"}, "mp": {"f": "micropipette.html", "fa": "میکروپیپت", "en": "Micropipette"}, "el": {"f": "elisa.html", "fa": "الایزا ریدر", "en": "ELISA Plate Reader"}, "fc": {"f": "flow.html", "fa": "فلوسایتومتر", "en": "Flow Cytometer"}, "ba": {"f": "balance.html", "fa": "ترازو", "en": "Analytical Balance"}, "ph": {"f": "phmeter.html", "fa": "پی‌اچ متر", "en": "pH Meter"}, "fz": {"f": "freezer.html", "fa": "فریزر ۸۰-", "en": "-80 °C Freezer"}, "wb": {"f": "waterbath.html", "fa": "بن‌ماری و شیکر", "en": "Water Bath & Shaker"}, "lh": {"f": "laminar.html", "fa": "هود لامینار", "en": "Laminar Flow Hood"}, "ln": {"f": "lntank.html", "fa": "تانک نیتروژن مایع", "en": "Liquid Nitrogen Tank"}, "nd": {"f": "nanodrop.html", "fa": "نانودراپ", "en": "NanoDrop"}, "gd": {"f": "geldoc.html", "fa": "ژل داک", "en": "Gel Doc"}, "qp": {"f": "qpcr.html", "fa": "ریل‌تایم PCR", "en": "qPCR"}, "iv": {"f": "inverted.html", "fa": "میکروسکوپ وارونه", "en": "Inverted Microscope"}, "cc": {"f": "cellcounter.html", "fa": "شمارشگر سلول (نئوبار)", "en": "Cell Counter"}, "ly": {"f": "lyophilizer.html", "fa": "فریزدرایر", "en": "Lyophilizer"}, "sn": {"f": "sonicator.html", "fa": "سونیکاتور", "en": "Sonicator"}, "wt": {"f": "westernblot.html", "fa": "وسترن بلات", "en": "Western Blot"}};
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lw(k,v){try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
+function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+function stars(n){return '<span class="st">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hash32(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function dayIdx(d){d=d||new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
+function stOf(m){return m<=2?3:m<=5?2:1}
+var P=ls('labdoor-proto-v1',{}),v=document.getElementById('v');
+function $(i){return document.getElementById(i)}
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+function f1(x){return fa((Math.round(x*10)/10).toFixed(1).replace('.','٫'))}
+function rng(id,mn,mx,st,val){return '<input type="range" id="'+id+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+val+'" dir="ltr" style="padding:0;accent-color:var(--teal)">'}
+function dev(k,t){return '<div class="row" style="justify-content:space-between"><b>دستگاه: '+esc(DEV[k].fa)+'</b><a class="pill" style="text-decoration:none" href="'+DEV[k].f+'">صفحهٔ آموزشی</a></div>'+(t?'<p style="margin:8px 0">'+t+'</p>':'')}
+function ok3(p){return p>=3?'عالی':p==2?'خوب، ولی جای بهتر شدن داره':p==1?'ضعیف':'خراب شد'}
+
+/* ================= Protocol A: DNA -> PCR -> Gel ================= */
+function A1(b,S,done){
+ var raw=420;
+ b.innerHTML='<div class="card">'+dev('nd','DNA رو از سلول‌ها استخراج کردی و نانودراپ اینا رو نشون داده. باید برای PCR یه لولهٔ <b>۲۰ میکرولیتری</b> با غلظت مناسب آماده کنی.')+
+ '<div class="row"><span class="pill">غلظت خام: ۴۲۰ ng/µL</span><span class="pill" id="a1r">A260/280: ۱٫۶۲</span><span class="pill">A260/230: ۱٫۰۵</span></div>'+
+ '<p class="sm">نسبت A260/280 بین ۱٫۸ و ۲٫۰ یعنی DNA خالصه. کمتر از اون یعنی پروتئین توش مونده. هدف برای PCR: حدود ۵۰ ng/µL.</p>'+
+ '<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="a1c" style="width:auto"> قبل از رقیق‌سازی با ستون پاک‌سازی کن (حدود ۳۰٪ DNA از دست می‌ره)</label>'+
+ '<div>حجم نمونه: <b id="a1v"></b></div>'+rng('a1s',0.5,10,0.1,5)+'<div id="a1o" class="code" style="margin:8px 0"></div><button class="btn" id="a1g">لوله آماده‌ست، برو جلو</button></div>';
+ function up(){var c=$('a1c').checked,vol=+$('a1s').value,conc=raw*(c?0.7:1),fin=conc*vol/20;$('a1r').textContent='A260/280: '+(c?'۱٫۸۸ (بعد از پاک‌سازی)':'۱٫۶۲');$('a1v').textContent=f1(vol)+' µL';
+  $('a1o').innerHTML='نمونه '+f1(vol)+' µL + آب '+f1(20-vol)+' µL<br>غلظت نهایی: '+fa(Math.round(fin))+' ng/µL';return fin}
+ $('a1c').onchange=up;$('a1s').oninput=up;up();
+ $('a1g').onclick=function(){var c=$('a1c').checked,fin=up(),e=Math.abs(fin-50)/50,p=(e<=.1?2:e<=.25?1:0)+(c?1:0);S.conc=fin;S.pure=c;
+  var n='غلظت نهایی '+fa(Math.round(fin))+' ng/µL شد'+(e<=.1?' و تو محدودهٔ خوبه.':e<=.25?'، یکم از هدف فاصله داره.':'، از هدف (۵۰) خیلی دوره.')+(c?' DNA رو پاک‌سازی کردی و نسبت ۱٫۸۸ شد.':' DNA رو پاک‌سازی نکردی. نسبت ۱٫۶۲ یعنی پروتئین توشه و بعداً PCR رو ضعیف می‌کنه.');done(p,n)}};
+
+function A2(b,S,done){
+ b.innerHTML='<div class="card">'+dev('pc','دو تا پرایمر داری که <b>Tm</b>شون هر دو ۶۲ درجه‌ست. برنامهٔ ترموسایکلر رو تنظیم کن. (Tm یعنی دمایی که نصف پرایمرها به DNA می‌چسبن.)')+
+ '<svg viewBox="0 0 300 110" style="width:100%;max-width:420px;display:block;margin:6px auto" direction="ltr" role="img" aria-label="نمودار دمای هر سیکل"><g id="a2g"></g></svg>'+
+ '<div>دمای اتصال پرایمر (Annealing): <b id="a2t"></b></div>'+rng('a2a',45,72,1,50)+'<div style="margin-top:6px">تعداد سیکل: <b id="a2n"></b></div>'+rng('a2c',15,45,1,25)+
+ '<div id="a2p" class="sm" style="margin-top:8px"></div><button class="btn" id="a2g2" style="margin-top:8px">اجرا کن</button></div>';
+ function up(){var ta=+$('a2a').value,n=+$('a2c').value;$('a2t').textContent=fa(ta)+' °C';$('a2n').textContent=fa(n)+' سیکل';
+  var y=function(t){return 100-(t-40)*1.05},s='<polyline fill="none" stroke="var(--coral)" stroke-width="2.4" points="';var x=10;for(var i=0;i<3;i++){s+=x+','+y(95)+' '+(x+20)+','+y(95)+' '+(x+26)+','+y(ta)+' '+(x+56)+','+y(ta)+' '+(x+62)+','+y(72)+' '+(x+82)+','+y(72)+' ';x+=84}
+  s+='"/><text x="262" y="30" font-size="11" fill="var(--muted)">×'+fa(n)+'</text><text x="4" y="'+(y(95)-4)+'" font-size="10" fill="var(--muted)">95</text><text x="4" y="'+(y(72)-3)+'" font-size="10" fill="var(--muted)">72</text><text x="4" y="'+(y(ta)+11)+'" font-size="10" fill="var(--teal-ink)">'+ta+'</text>';$('a2g').innerHTML=s}
+ $('a2a').oninput=up;$('a2c').oninput=up;up();
+ $('a2g2').onclick=function(){var ta=+$('a2a').value,n=+$('a2c').value,Topt=57;this.disabled=true;
+  var spec=ta>=Topt-2?1:Math.max(0,1-(Topt-2-ta)/8),yA=ta<=Topt+3?1:Math.max(0,1-(ta-Topt-3)/7),yC=n<=10?0:1-Math.exp(-(n-10)/9),c=S.conc,tF=c<10?c/10:1,ex=c>80?(c-80)/80:0,pu=S.pure?1:.45;
+  var yld=yA*yC*tF*pu,smear=cl(Math.max(0,n-35)/10+ex,0,1);S.res={yld:yld,nons:1-spec,smear:smear};
+  var p=(spec>=.9&&yld>=.7&&smear<.25)?3:(spec>=.6&&yld>=.4&&smear<.5)?2:yld>=.15?1:0,k=0,t=this,o=$('a2p');
+  var iv=setInterval(function(){k+=2;o.textContent='سیکل '+fa(Math.min(k,n))+' از '+fa(n)+' ...';if(k>=n){clearInterval(iv);
+   var m=[];if(spec<.9)m.push('دمای اتصال کمه ('+fa(ta)+' درجه). پرایمر جاهای اشتباه هم می‌چسبه و باند اضافه می‌ده. قاعده: دمای اتصال تقریباً Tm منهای ۵ یعنی ۵۷.');
+   if(ta>Topt+3)m.push('دمای اتصال زیادیه. پرایمر کم می‌چسبه و محصول کمه.');if(n<25)m.push('سیکل‌ها کمه و محصول کم می‌شه.');if(n>35)m.push('سیکل‌ها زیاده و ژل لکه‌دار (smear) می‌شه.');
+   if(!S.pure)m.push('پروتئین باقی‌مونده از مرحلهٔ قبل آنزیم رو کند کرد.');if(c<10)m.push('DNA الگو خیلی کمه.');if(c>80)m.push('DNA الگو زیاده و باعث لکه شده.');
+   done(p,m.length?m.join(' '):'برنامه دقیق بود: دمای اتصال درست و تعداد سیکل مناسب.')}},110)}};
+
+function gelDist(bp,a,V,t){return .095*(3.7-Math.log10(bp))*(1.5/a)*(V/100)*t}
+var LAD=[100,200,300,400,500,650,850,1000];
+function gelSvg(S,t,a,V,opts){var Lh=8,u=22,y0=30,s='<rect x="20" y="20" width="260" height="'+(Lh*u+20)+'" rx="8" fill="#12202e"/>';
+ var curve=V>130?4:0,th=.16*Math.pow(1.5/a,.8)*u;
+ s+='<rect x="52" y="22" width="56" height="7" fill="#05090d"/><rect x="172" y="22" width="56" height="7" fill="#05090d"/>';
+ function band(x,bp,inten,col){var d=gelDist(bp,a,V,t);if(d>Lh||inten<=0.03)return '';var y=y0+d*u;return '<path d="M'+(x-22)+' '+(y-curve)+'Q'+x+' '+(y+curve)+' '+(x+22)+' '+(y-curve)+'" stroke="'+col+'" stroke-width="'+Math.max(2,th).toFixed(1)+'" stroke-linecap="round" fill="none" opacity="'+cl(inten,0,1).toFixed(2)+'"/>'}
+ LAD.forEach(function(bp){s+=band(80,bp,bp==500?1:.7,'#9ee8ff')});
+ var r=S.res;
+ if(r){s+=band(200,500,r.yld,'#9ee8ff');if(r.nons>.08){s+=band(200,300,r.nons*.9,'#9ee8ff');s+=band(200,800,r.nons*.7,'#9ee8ff')}
+  s+=band(200,55,.12+.5*r.nons,'#9ee8ff');
+  if(r.smear>.08){var d1=gelDist(900,a,V,t),d2=gelDist(150,a,V,t);if(d1<Lh){s+='<rect x="180" y="'+(y0+d1*u)+'" width="40" height="'+(Math.min(d2,Lh)-d1)*u+'" fill="#9ee8ff" opacity="'+(r.smear*.35).toFixed(2)+'"/>'}}}
+ s+='<text x="80" y="'+(Lh*u+48)+'" text-anchor="middle" font-size="10" fill="#9db3c7">ladder</text><text x="200" y="'+(Lh*u+48)+'" text-anchor="middle" font-size="10" fill="#9db3c7">PCR</text>';
+ if(opts&&opts.labels){[100,300,500,1000].forEach(function(bp){var d=gelDist(bp,a,V,t);if(d<=Lh)s+='<text x="50" y="'+(y0+d*u+3)+'" text-anchor="end" font-size="9" fill="#9db3c7">'+bp+'</text>'})}
+ return '<svg viewBox="0 0 300 '+(Lh*u+60)+'" style="width:100%;max-width:340px;display:block;margin:6px auto" direction="ltr" role="img" aria-label="ژل آگارز">'+s+(opts&&opts.extra||'')+'</svg>'}
+
+function A3(b,S,done){
+ b.innerHTML='<div class="card">'+dev('ge','محصول PCR رو باید روی ژل ببینی. هدف: باند ۵۰۰ جفت‌بازی (bp) وسط ژل باشه و از باندهای نزدیکش، مثل ۴۰۰، جدا دیده بشه. ژل رو بساز، برق رو روشن کن و درست وقتی باید، قطعش کن.')+
+ '<div>غلظت آگارز: <b id="a3p"></b></div>'+rng('a3a',.8,3,.1,1)+'<div style="margin-top:6px">ولتاژ: <b id="a3v"></b></div>'+rng('a3b',50,150,5,100)+
+ '<div id="a3g"></div><div class="row"><b id="a3t">زمان: ۰ دقیقه</b></div><div class="row" style="margin-top:8px"><button class="btn" id="a3on">برق رو روشن کن</button><button class="btn alt" id="a3off" disabled>قطع برق</button></div></div>';
+ var t=0,run=false,raf=0,last=0;
+ function cfg(){return {a:+$('a3a').value,V:+$('a3b').value}}
+ function draw(){var c=cfg();$('a3p').textContent=fa(c.a.toFixed(1).replace('.','٫'))+'٪';$('a3v').textContent=fa(c.V)+' ولت';$('a3g').innerHTML=gelSvg(S,t,c.a,c.V);$('a3t').textContent='زمان: '+fa(Math.round(t))+' دقیقه'}
+ $('a3a').oninput=draw;$('a3b').oninput=draw;draw();
+ function stop(){if(!run)return;run=false;cancelAnimationFrame(raf);var c=cfg();$('a3off').disabled=true;S.gel={a:c.a,V:c.V,t:t};
+  var d5=gelDist(500,c.a,c.V,t),d4=gelDist(400,c.a,c.V,t),th=.16*Math.pow(1.5/c.a,.8),pos=d5>=2.5&&d5<=7,sep=(d4-d5)>=1.5*th&&d5<=8,heat=c.V<=130,p=(pos?1:0)+(sep?1:0)+(heat?1:0),m=[];
+  if(d5>8)m.push('باند ۵۰۰ از ژل بیرون رفته. زیادی صبر کردی.');else if(d5<2.5)m.push('باند ۵۰۰ هنوز نزدیک چاهکه. زود قطع کردی یا ژل زیادی غلیظه.');else if(d5>7)m.push('باند ۵۰۰ خیلی ته ژله.');else m.push('باند ۵۰۰ جای خوبی افتاده.');
+  if(!sep&&d5<=8)m.push('باندهای ۴۰۰ و ۵۰۰ از هم جدا نشدن. بیشتر بذار بدوئه یا درصد ژل رو مناسب‌تر کن.');if(!heat)m.push('ولتاژ زیاد بود، ژل داغ شد و باندها کج و «لبخندی» شدن.');
+  done(p,m.join(' '))}
+ $('a3on').onclick=function(){if(run)return;t=0;run=true;this.disabled=true;$('a3a').disabled=true;$('a3b').disabled=true;$('a3off').disabled=false;last=performance.now();
+  (function tick(now){if(!run)return;t+=(now-last)/1000*9;last=now;if(t>=120){t=120;draw();stop();return}draw();raf=requestAnimationFrame(tick)})(last)};
+ $('a3off').onclick=stop}
+
+function A4(b,S,done){
+ var g=S.gel,r=S.res,fin=gelSvg(S,g.t,g.a,g.V,{labels:true});
+ b.innerHTML='<div class="card">'+dev('gd','ژل رو زیر نور UV توی ژل‌داک می‌بینی. خط سفید رو ببر روی باند اصلی PCR، بعد بگو چند جفت‌بازیه. با باندهای نردبان (ladder) مقایسه کن.')+
+ '<div style="position:relative" id="a4w">'+fin+'</div><div class="sm">خط رو با اسلایدر پایین ببر:</div>'+rng('a4s',0,8,.02,2)+
+ '<div class="row" style="margin-top:8px"><button class="btn" id="a4r">اندازه رو بخون</button><button class="btn alt" id="a4n">باندی نیست</button></div></div>';
+ var y0=30,u=22;
+ function line(){var d=+$('a4s').value,svg=$('a4w').querySelector('svg'),ex=svg.querySelector('#ln');if(ex)ex.remove();svg.insertAdjacentHTML('beforeend','<line id="ln" x1="30" x2="270" y1="'+(y0+d*u)+'" y2="'+(y0+d*u)+'" stroke="#fff" stroke-width="1.2" stroke-dasharray="5 3"/>')}
+ $('a4s').oninput=line;line();
+ var vis=r.yld>.15&&gelDist(500,g.a,g.V,g.t)<=8;
+ $('a4n').onclick=function(){var p=vis?0:3;done(p,vis?'باند اصلی روی ژل بود ولی تو گفتی نیست.':'درسته، باندی نبود. اینجا علت رو تو مرحله‌های قبل باید می‌گشتی، مثل DNA ناخالص یا دمای اتصال.')};
+ $('a4r').onclick=function(){if(!vis){done(0,'باند مشخصی روی ژل نبود. باید «باندی نیست» رو می‌زدی.');return}
+  var d=+$('a4s').value,pts=[];LAD.forEach(function(bp){var q=gelDist(bp,g.a,g.V,g.t);if(q<=8)pts.push([q,Math.log10(bp)])});
+  if(pts.length<2){done(0,'نردبان کافی روی ژل نمونده که اندازه بخونی.');return}
+  pts.sort(function(a,b){return a[0]-b[0]});var A=pts[0],B=pts[pts.length-1];for(var i=0;i<pts.length-1;i++){if(d>=pts[i][0]&&d<=pts[i+1][0]){A=pts[i];B=pts[i+1];break}}
+  var est=Math.pow(10,A[1]+(B[1]-A[1])*((d-A[0])/((B[0]-A[0])||1))),e=Math.abs(est-500),p=e<=40?3:e<=100?2:1;
+  done(p,'اندازه‌ای که خوندی حدود '+fa(Math.round(est/10)*10)+' bp بود. اندازهٔ واقعی محصول ۵۰۰ bp بود.')}}
+
+/* ================= Protocol B: Cell culture ================= */
+function B1(b,S,done){
+ b.innerHTML='<div class="card">'+dev('wb','یه ویال سلول رو از تانک نیتروژن مایع درآوردی. باید سریع و درست ذوبش کنی. بذارش تو بن‌ماری ۳۷ درجه و وقتی فقط یه تکه یخ کوچیک مونده درش بیار. زود دربیاری سلول‌ها سرد می‌مونن و دیر دربیاری گرما می‌کشتشون.')+
+ '<svg viewBox="0 0 300 150" style="width:100%;max-width:360px;display:block;margin:6px auto" role="img" aria-label="ویال در بن‌ماری"><rect x="40" y="70" width="220" height="70" rx="8" fill="#4aa8d8" opacity=".55"/><path d="M40 78q20-8 40 0t40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><g id="b1v"><rect x="128" y="20" width="44" height="100" rx="8" fill="var(--chip)" stroke="var(--fg)" stroke-width="2"/><rect x="124" y="12" width="52" height="14" rx="4" fill="var(--coral)"/><rect id="b1i" x="134" y="34" width="32" height="80" rx="6" fill="#d9f1ff" stroke="#9fd2ee"/></g></svg>'+
+ '<div class="row" style="justify-content:space-between"><b id="b1t">زمان: ۰ ثانیه</b><span class="sm" id="b1s">ویال هنوز بیرون از بن‌ماریه.</span></div><div class="row" style="margin-top:8px"><button class="btn" id="b1on">بذار تو بن‌ماری</button><button class="btn alt" id="b1off" disabled>بیرون بیار</button></div></div>';
+ var t=0,run=false,raf=0,last=0;
+ function draw(){var L=Math.max(0,1-t/100);$('b1i').setAttribute('height',Math.max(0.01,80*L));$('b1i').setAttribute('y',34+80*(1-L));$('b1i').setAttribute('opacity',L>0?1:0);$('b1v').setAttribute('transform','translate(0 '+(run?18:0)+')');$('b1t').textContent='زمان: '+fa(Math.round(t))+' ثانیه';$('b1s').textContent=!run?'':L>.5?'هنوز یخ زیادیه.':L>.3?'یخ داره کم می‌شه.':L>0?'فقط یه تکه یخ کوچیک مونده.':'همه‌ش آب شده.'}
+ function stop(){if(!run)return;run=false;cancelAnimationFrame(raf);$('b1off').disabled=true;var L=Math.max(0,1-t/100),over=Math.max(0,t-100),p,m;
+  if(over>0){p=over<=8?2:over<=20?1:0;m='ویال کامل آب شده بود و حدود '+fa(Math.round(over))+' ثانیه اضافه تو گرما مونده.'}else{p=L<=.3&&L>=.02?3:L<=.5?2:1;m=L<=.3?'ویال رو وقتی یه تکه یخ کوچیک مونده بود در آوردی.':'هنوز یخ زیادی مونده بود (حدود '+fa(Math.round(L*100))+'٪) و سلول‌ها بد ذوب شدن.'}
+  var pen=(L>.3?(L-.3)*.35:0)+(over>0?Math.min(.6,over*.02):0);S.viab=cl(.92-pen,.2,.95);
+  done(p,m+' زنده‌مونی سلول‌ها بعد از ذوب حدود '+fa(Math.round(S.viab*100))+'٪ شد.')}
+ $('b1on').onclick=function(){if(run)return;run=true;t=0;this.disabled=true;$('b1off').disabled=false;last=performance.now();
+  (function tick(now){if(!run)return;t+=(now-last)/1000*14;last=now;if(t>=160){t=160;draw();stop();return}draw();raf=requestAnimationFrame(tick)})(last)};
+ $('b1off').onclick=stop;draw()}
+
+function B2(b,S,done){
+ var vf=S.viab/.92,live=[Math.round(62*vf-4),Math.round(62*vf+3),Math.round(62*vf+7),Math.round(62*vf-3)],dr=(1-S.viab)/S.viab,dead=live.map(function(x,i){return Math.max(0,Math.round(x*dr+[0,1,-1,0][i]))}),avg=live.reduce(function(a,c){return a+c},0)/4,conc=avg*2*1e4,vi=live.reduce(function(a,c){return a+c},0)/(live.reduce(function(a,c){return a+c},0)+dead.reduce(function(a,c){return a+c},0));
+ b.innerHTML='<div class="card">'+dev('cc','سلول‌ها رو با ترایپان‌بلو ۱ به ۱ رقیق کردی (ضریب رقیق‌سازی ۲) و تو لام نئوبار شمردی. <b>فقط سلول‌های زنده</b> (بی‌رنگ) مهمن. می‌خوای <b>۵۰۰٬۰۰۰ سلول زنده</b> تو فلاسک بریزی. چند میکرولیتر از سوسپانسیون باید برداری؟')+
+ '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0">'+live.map(function(x,i){return '<div style="background:var(--chip);border-radius:10px;padding:6px;text-align:center"><div class="sm">مربع '+fa(i+1)+'</div><b>'+fa(x)+'</b> زنده<div class="sm" style="color:var(--bad)">'+fa(dead[i])+' مرده</div></div>'}).join('')+'</div>'+
+ '<p class="sm">فرمول: تعداد سلول در هر میلی‌لیتر = میانگین مربع‌ها × ضریب رقیق‌سازی × ۱۰٬۰۰۰</p>'+
+ '<div>حجم برداشته‌شده: <b id="b2v"></b></div>'+rng('b2s',20,1000,10,300)+'<div id="b2o" class="code" style="margin:8px 0"></div><button class="btn" id="b2g">بریز تو فلاسک</button></div>';
+ function up(){var vol=+$('b2s').value,cells=conc*vol/1000;$('b2v').textContent=fa(vol)+' µL';$('b2o').innerHTML='سلول زنده تو فلاسک: '+fa(Math.round(cells/1000))+' هزار';return cells}
+ $('b2s').oninput=up;up();
+ $('b2g').onclick=function(){var cells=up(),e=Math.abs(cells-5e5)/5e5,p=e<=.1?3:e<=.25?2:e<=.5?1:0;S.seed=cells;
+  done(p,'میانگین زنده‌ها '+fa(avg.toFixed(1).replace('.','٫'))+' شد، یعنی '+fa(Math.round(conc/1000))+' هزار سلول زنده در میلی‌لیتر و زنده‌مونی '+fa(Math.round(vi*100))+'٪. تو '+fa(Math.round(cells/1000))+' هزار سلول ریختی'+(e<=.1?' که تقریباً دقیق هدف بود.':e<=.25?'، نزدیک ولی نه دقیق.':'، از هدف خیلی دوره.')+' (حجم درست حدود '+fa(Math.round(5e5/conc*1000))+' میکرولیتر بود.)')}}
+
+function phHue(ph){var st=[[6.6,52],[7.0,28],[7.4,350],[7.8,300],[8.2,275]];if(ph<=st[0][0])return st[0][1];for(var i=0;i<st.length-1;i++)if(ph<=st[i+1][0]){var a=st[i],b=st[i+1],f=(ph-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*f}return st[4][1]}
+function B3(b,S,done){
+ b.innerHTML='<div class="card">'+dev('ic','فلاسک سلول رو می‌ذاری تو انکوباتور. سه تا تنظیم داری. رنگ محیط کشت (فنول‌رد) نشون می‌ده pH چطوره: صورتی-قرمز خوبه، زرد یعنی اسیدی، بنفش یعنی قلیایی.')+
+ '<svg viewBox="0 0 300 120" style="width:100%;max-width:320px;display:block;margin:6px auto" role="img" aria-label="فلاسک کشت سلول"><path d="M60 100V54l40-20h120a14 14 0 0 1 14 14v52a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8z" fill="none" stroke="var(--fg)" stroke-width="2.4"/><path id="b3m" d="M66 98V70h160v28z" fill="#e0537c"/><rect x="62" y="36" width="40" height="10" fill="var(--teal)"/><text id="b3e" x="150" y="62" text-anchor="middle" font-size="11" fill="var(--coral)"></text></svg>'+
+ '<div>دما: <b id="b3t"></b></div>'+rng('b3a',30,42,.5,33)+'<div style="margin-top:6px">CO₂: <b id="b3c"></b></div>'+rng('b3b',0,10,.5,2)+
+ '<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="b3h" style="width:auto"> سینی آب داخل انکوباتور هست</label><div class="row"><span class="pill" id="b3p"></span></div><button class="btn" id="b3g" style="margin-top:8px">۴۸ ساعت بگذره</button></div>';
+ function up(){var T=+$('b3a').value,C=+$('b3b').value,ph=7.4+(5-C)*.1;$('b3t').textContent=fa(T.toFixed(1).replace('.','٫'))+' °C';$('b3c').textContent=fa(C.toFixed(1).replace('.','٫'))+'٪';$('b3m').setAttribute('fill','hsl('+phHue(ph)+',72%,'+(ph<7?58:52)+'%)');$('b3p').textContent='pH محیط: '+fa(ph.toFixed(1).replace('.','٫'));return {T:T,C:C,ph:ph,h:$('b3h').checked}}
+ $('b3a').oninput=up;$('b3b').oninput=up;$('b3h').onchange=up;up();
+ $('b3g').onclick=function(){var s=up(),tf=Math.exp(-Math.pow((s.T-37)/3,2)),pf=Math.exp(-Math.pow((s.ph-7.4)/.45,2)),hf=s.h?1:.75;S.G=tf*pf*hf;
+  var p=(Math.abs(s.T-37)<=1?1:0)+(Math.abs(s.C-5)<=1?1:0)+(s.h?1:0),m=[];
+  if(Math.abs(s.T-37)>1)m.push(s.T<37?'دما پایینه و سلول‌ها کند رشد می‌کنن.':'دما بالاست و سلول‌ها استرس می‌گیرن.');if(s.C<4)m.push('CO₂ کمه، pH بالا رفته و محیط بنفش شده.');if(s.C>6)m.push('CO₂ زیاده، محیط اسیدی و زرد می‌شه.');
+  if(!s.h)m.push('سینی آب نبود، محیط تبخیر می‌شه و غلظت نمک بالا می‌ره.');done(p,m.length?m.join(' '):'دما ۳۷ درجه، CO₂ حدود ۵٪ و رطوبت: استاندارد انکوباتور سلول پستانداری.')}}
+
+var CELLS=(function(){var r=[],x=12345;function R(){x=(x*1103515245+12345)&0x7fffffff;return x/0x7fffffff}for(var i=0;i<190;i++)r.push([R()*280+10,R()*190+10,6+R()*6,R()*180,3+R()*3]);return r})();
+function B4(b,S,done){
+ var c0=cl(S.seed/3e6,.02,.6),r=.12+.75*S.G;
+ function conf(d){return .99/(1+(1/c0-1)*Math.exp(-r*d))*1}
+ b.innerHTML='<div class="card">'+dev('iv','هر روز با میکروسکوپ وارونه به فلاسک نگاه می‌کنی. سلول‌ها وقتی تراکم (confluence) حدود ۷۰ تا ۹۰٪ شد باید پاساژ بشن. زود بدی سلول کافی نداری و دیر بدی سلول‌ها از هم‌دیگه خفه می‌شن. اسلایدر رو ببر جلو و وقتی دیدی وقتشه «پاساژ بده» رو بزن.')+
+ '<svg viewBox="0 0 300 210" style="width:100%;max-width:340px;display:block;margin:6px auto;border-radius:50%/50%;background:#d9e7ee" role="img" aria-label="دید میکروسکوپ"><g id="b4g"></g></svg>'+
+ '<div>روز: <b id="b4d"></b></div>'+rng('b4s',0,8,.5,0)+'<button class="btn" id="b4g2" style="margin-top:8px">پاساژ بده</button></div>';
+ function up(){var d=+$('b4s').value,c=conf(d),n=Math.round(CELLS.length*c),s='';for(var i=0;i<n;i++){var q=CELLS[i];s+='<ellipse cx="'+q[0].toFixed(0)+'" cy="'+q[1].toFixed(0)+'" rx="'+(q[2]*1.5).toFixed(1)+'" ry="'+q[4].toFixed(1)+'" transform="rotate('+q[3].toFixed(0)+' '+q[0].toFixed(0)+' '+q[1].toFixed(0)+')" fill="#6c8aa0" opacity=".78" stroke="#4a6a80" stroke-width=".6"/>'}
+  $('b4g').innerHTML=s;$('b4d').textContent=fa(d.toFixed(1).replace('.','٫'))+' بعد از کشت';return c}
+ $('b4s').oninput=up;up();
+ $('b4g2').onclick=function(){var d=+$('b4s').value,c=up(),p=(c>=.7&&c<=.9)?3:(c>=.55&&c<=.95)?2:1;
+  done(p,'تراکم موقع پاساژ حدود '+fa(Math.round(c*100))+'٪ بود'+(c<.55?'. خیلی زود بود و سلول کافی برای پاساژ نداشتی.':c<.7?'. یکم زود بود.':c<=.9?'. زمان عالی بود.':c<=.95?'. یکم دیر شد.':'. خیلی دیر شد و سلول‌ها فشرده و ناسالم می‌شن.')+(S.G<.6?' رشد کند بود چون تنظیمات انکوباتور درست نبود.':''))}}
+
+var PROTOS=[
+ {id:'a',t:'از DNA تا باند',sub:'یه DNA استخراج‌شده رو تا دیدن باند PCR روی ژل ببر جلو. اگه اول کار اشتباه کنی، آخرش تو ژل می‌بینی.',devs:['nd','pc','ge','gd'],steps:[['نانودراپ و رقیق‌سازی',A1],['برنامهٔ PCR',A2],['الکتروفورز',A3],['خوندن ژل',A4]]},
+ {id:'b',t:'کشت سلول: از یخ تا پاساژ',sub:'سلول منجمد رو زنده کن، بشمار، بکار، تو انکوباتور نگه دار و درست وقتی پاساژ بده.',devs:['wb','cc','ic','iv'],steps:[['ذوب در بن‌ماری',B1],['شمارش و کاشت',B2],['انکوباتور',B3],['میکروسکوپ و پاساژ',B4]]}];
+function home(){v.innerHTML='<div class="card"><b>'+fa(Object.keys(P).length)+' از '+fa(PROTOS.length)+' پروتکل انجام شده</b><div class="sm">هر پروتکل چند دستگاه رو پشت‌سرهم می‌ره. نتیجهٔ هر مرحله روی مرحلهٔ بعد اثر می‌ذاره.</div></div>'+PROTOS.map(function(p,i){return '<div class="card"><div class="row" style="justify-content:space-between"><b>'+esc(p.t)+'</b>'+stars(P[p.id]||0)+'</div><p style="margin:6px 0">'+esc(p.sub)+'</p><div class="row">'+p.devs.map(function(k){return '<span class="pill">'+esc(DEV[k].fa)+'</span>'}).join('')+'</div><div class="row" style="margin-top:10px"><button class="btn" data-i="'+i+'">'+(P[p.id]?'دوباره':'شروع')+'</button></div></div>'}).join('')}
+v.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.hasAttribute('data-i'))run(PROTOS[+b.getAttribute('data-i')]);if(b&&b.id==='hm')home()});
+function run(pr){var S={},i=0,pts=[],n=pr.steps.length;
+ function frame(){v.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><b>'+esc(pr.t)+'</b><span class="pill">مرحلهٔ '+fa(i+1)+' از '+fa(n)+': '+esc(pr.steps[i][0])+'</span></div><div class="bar" style="margin-top:8px"><i style="width:'+(i/n*100)+'%"></i></div></div><div id="stp"></div><div class="row" style="margin-top:6px"><button class="btn alt" id="hm">همهٔ پروتکل‌ها</button></div>';window.scrollTo(0,0);
+  var fin=false;pr.steps[i][1]($('stp'),S,function(p,note){if(fin)return;fin=true;pts[i]=p;fb(p,note)})}
+ function fb(p,note){var last=i===n-1;$('stp').insertAdjacentHTML('beforeend','<div class="card" style="border-color:'+(p>=2?'var(--good)':'var(--bad)')+'"><div class="row" style="justify-content:space-between"><b>'+ok3(p)+'</b>'+stars(p)+'</div><p style="margin:6px 0">'+esc(note)+'</p><button class="btn" id="nx">'+(last?'نتیجهٔ پروتکل':'مرحلهٔ بعد')+'</button></div>');$('nx').onclick=function(){if(last)end();else{i++;frame()}};$('nx').scrollIntoView({block:'center'})}
+ function end(){var t=pts.reduce(function(a,c){return a+c},0),s=t>=11?3:t>=8?2:1;if(!P[pr.id]||P[pr.id]<s){P[pr.id]=s;lw('labdoor-proto-v1',P)}
+  v.innerHTML='<div class="card" style="border-color:var(--good)"><b style="color:var(--good)">پروتکل تموم شد!</b><div>'+stars(s)+'</div><div class="sm">'+fa(t)+' امتیاز از ۱۲</div><div class="tw"><table>'+pr.steps.map(function(x,j){return '<tr><td>'+esc(x[0])+'</td><td>'+stars(pts[j])+'</td></tr>'}).join('')+'</table></div><div class="row" style="margin-top:10px"><button class="btn" data-i="'+PROTOS.indexOf(pr)+'">دوباره</button><button class="btn alt" id="hm">همهٔ پروتکل‌ها</button></div></div><div class="card"><b>دستگاه‌های این پروتکل</b><div class="row" style="margin-top:8px">'+pr.devs.map(function(k){return '<a class="pill" style="text-decoration:none" href="game.html#'+k+'">بازی '+esc(DEV[k].fa)+'</a>'}).join('')+'</div></div>'}
+ frame()}
+home();
+</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>

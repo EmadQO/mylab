@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>کابین ایمنی زیستی | LabDoor</title>
+<title>تانک نیتروژن مایع | LabDoor</title>
 <meta name="claude:search" content="صفحهٔ آموزشی فارسی تانک نیتروژن مایع با انیمیشن پوشیدن محافظ، باز کردن درپوش، بالا آوردن کین و برگردوندنش. با تغییر مدت باز بودن درپوش و بیرون موندن کین می‌شه دید دمای نمونه چطور بالا می‌ره.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,9 +120,15 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28p
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
-<script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<style id="uifix">
+.steps{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media (max-width:560px){.step{font-size:12.5px!important;padding:12px 3px 8px 2px!important}.step b{font-size:26px!important}}
+.gcta{transition:transform .25s ease,opacity .25s ease}
+.gcta.hide{transform:translate(-50%,160%)!important;opacity:0;pointer-events:none}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+</style></head>
 <body>
-<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<a href="index.html" style="position:absolute;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
 <div class="app">
 <div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
 <h1>تانک نیتروژن مایع</h1>
@@ -135,9 +141,9 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <rect id="ln2" x="86" y="330" width="248" height="84" fill="#8e9bea" opacity=".85"/>
 <g id="canes"><g class="cn" id="cane0"><rect x="130" y="150" width="8" height="210" fill="#8d99a6" stroke="#14202e" stroke-width="2"/><rect x="118" y="168" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="118" y="214" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="118" y="260" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="118" y="306" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/></g><g class="cn" id="cane1"><rect x="180" y="150" width="8" height="210" fill="#8d99a6" stroke="#14202e" stroke-width="2"/><rect x="168" y="168" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="168" y="214" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="168" y="260" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="168" y="306" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/></g><g class="cn" id="cane2"><rect x="230" y="150" width="8" height="210" fill="#8d99a6" stroke="#14202e" stroke-width="2"/><rect x="218" y="168" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="218" y="214" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="218" y="260" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/><rect x="218" y="306" width="32" height="38" rx="4" fill="#e8b04a" stroke="#14202e" stroke-width="2"/></g></g>
 <rect x="150" y="90" width="120" height="30" rx="8" fill="#14202e"/><rect id="lid" x="140" y="76" width="140" height="18" rx="6" fill="#8e9bea" stroke="#14202e" stroke-width="3"/>
-<g id="vap" opacity="0"><path d="M170 70q-10-18 0-36t0-24M210 70q-10-18 0-36t0-24M250 70q-10-18 0-36t0-24" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/></g>
-<rect x="90" y="52" width="70" height="40" rx="6" fill="#14202e"/><text id="dsp" x="125" y="80" text-anchor="middle" font-size="18" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">-196</text>
-<g id="glove" opacity="0"><rect x="196" y="40" width="40" height="46" rx="12" fill="#6a7bd6" stroke="#14202e" stroke-width="3"/></g>
+<g id="vap" opacity="0"><path d="M170 72q-8-12 0-24t0-18M210 72q-8-12 0-24t0-18M250 72q-8-12 0-24t0-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/></g>
+<rect x="44" y="40" width="74" height="46" rx="6" fill="#14202e"/><text id="dsp" x="81" y="63" text-anchor="middle" font-size="18" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">-196</text><text x="81" y="79" text-anchor="middle" font-size="10" fill="#9fb2c2" font-family="Silkscreen,monospace">°C</text>
+<g id="glove" opacity="0"><rect x="206" y="66" width="20" height="10" rx="3" fill="#4a56a8" stroke="#14202e" stroke-width="3"/><rect x="200" y="42" width="32" height="28" rx="11" fill="#6a7bd6" stroke="#14202e" stroke-width="3"/><ellipse cx="196" cy="56" rx="6" ry="9" fill="#6a7bd6" stroke="#14202e" stroke-width="3"/></g>
 <text id="lab1" x="210" y="436" text-anchor="middle" font-size="13" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
 <button class="play" id="play" type="button" aria-pressed="false">
 <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
@@ -170,7 +176,7 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg" id="pg"></div></div>
 <p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
 </div>
-<a href="game.html#ln" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#4552b5;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<a class="gcta" href="game.html#ln" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#4552b5;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 <script>
 (function(){
 'use strict';
@@ -225,7 +231,7 @@ function draw(step,p){
  if(step===1){lid=ease(sg(p,.1,.4));vap=lid*.9;glove=1;ps='باز کردن';lb='بخار سرد'}
  if(step===2){lid=1;vap=.5;glove=1;cane=ease(sg(p,.1,.6))*(p>.8?1-ease(sg(p,.8,1)):1);t=-196+sg(p,.2,.8)*40;ps='بالا آوردن';lb='کین تا گردن'}
  if(step===3){lid=1-ease(sg(p,.5,.9));vap=lid*.6;glove=1;cane=1-ease(sg(p,.1,.5));ps='برگشت';lb='کین برگشت، درپوش بسته'}
- $('#lid').setAttribute('transform','translate('+(lid*80)+' '+(-lid*30)+')');$('#vap').setAttribute('opacity',vap);$('#glove').setAttribute('opacity',glove);
+ $('#lid').setAttribute('transform','translate('+(lid*80)+' '+(-lid*12)+')');$('#vap').setAttribute('opacity',vap);$('#glove').setAttribute('opacity',glove);$('#glove').setAttribute('transform','translate('+(lid*80)+' '+(-lid*12)+')');
  for(var i=0;i<3;i++){$('#cane'+i).setAttribute('transform','translate(0 '+(i===1?-cane*90:0)+')')}
  $('#lab1').textContent=lb;$('#dsp').textContent=Math.round(t);$('#dsp').setAttribute('fill',t>-130?'#ff6b5b':'#6ce0a0');
  $('#vS').textContent=ps;$('#vT').textContent=ni.format(Math.round(t));$('#vL').textContent=lid>.4?'باز':'بسته';$('#vN').textContent='۸۰';
@@ -262,5 +268,5 @@ a.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script></body>
 </html>

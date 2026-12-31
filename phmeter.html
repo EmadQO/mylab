@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>کابین ایمنی زیستی | LabDoor</title>
+<title>پی‌اچ متر | LabDoor</title>
 <meta name="claude:search" content="صفحهٔ آموزشی فارسی pH متر با انیمیشن شستن الکترود، کالیبراسیون با بافرهای ۷ و ۴ و ۱۰، اندازه‌گیری و نگهداری الکترود. با تغییر pH، دما و سلامت الکترود می‌شه دید ولتاژ و شیب چطور تغییر می‌کنن.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,9 +120,15 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28p
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
-<script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<style id="uifix">
+.steps{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media (max-width:560px){.step{font-size:12.5px!important;padding:12px 3px 8px 2px!important}.step b{font-size:26px!important}}
+.gcta{transition:transform .25s ease,opacity .25s ease}
+.gcta.hide{transform:translate(-50%,160%)!important;opacity:0;pointer-events:none}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+</style></head>
 <body>
-<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<a href="index.html" style="position:absolute;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
 <div class="app">
 <div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
 <h1>پی‌اچ متر</h1>
@@ -131,11 +137,11 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <div class="stage">
 <svg class="main" id="svg" viewBox="0 0 420 470" direction="ltr" role="img" aria-label="الکترود pH در بافر و نمایشگر عدد"><rect x="14" y="14" width="392" height="442" rx="18" fill="var(--chip)"/>
 <rect x="30" y="30" width="360" height="410" rx="14" fill="#eaf6f0" stroke="#2f9a6a" stroke-width="3"/>
-<rect x="50" y="56" width="150" height="90" rx="10" fill="#14202e"/><text id="dsp" x="125" y="112" text-anchor="middle" font-size="40" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">7.00</text><text id="mv" x="125" y="136" text-anchor="middle" font-size="12" fill="#9fb2c2" font-family="Vazirmatn,Tahoma,sans-serif"></text>
-<path d="M200 90Q260 70 262 150" fill="none" stroke="#14202e" stroke-width="4"/>
+<rect x="50" y="56" width="150" height="90" rx="10" fill="#14202e"/><text id="dsp" x="125" y="112" text-anchor="middle" font-size="40" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">7.00</text><text id="mv" x="125" y="136" direction="ltr" text-anchor="middle" font-size="12" fill="#9fb2c2" font-family="Vazirmatn,Tahoma,sans-serif"></text>
+<path id="cab" d="M200 90Q262 56 290 112" fill="none" stroke="#14202e" stroke-width="4" stroke-linecap="round"/>
 <path d="M240 300H340L330 420H250Z" fill="#dff4f8" fill-opacity=".35" stroke="#14202e" stroke-width="4" stroke-linejoin="round"/>
 <path id="liq" d="M244 330H336L330 418H250Z" fill="#9ad7a0" opacity=".75"/>
-<g id="elec"><rect x="286" y="120" width="8" height="140" fill="#cfe8f6" stroke="#14202e" stroke-width="3"/><ellipse cx="290" cy="268" rx="11" ry="14" fill="#e8d27a" stroke="#14202e" stroke-width="3"/></g>
+<g id="elec"><rect x="282" y="112" width="16" height="12" rx="3" fill="#14202e"/><rect x="286" y="120" width="8" height="140" fill="#cfe8f6" stroke="#14202e" stroke-width="3"/><ellipse cx="290" cy="268" rx="11" ry="14" fill="#e8d27a" stroke="#14202e" stroke-width="3"/></g>
 <g id="drops" opacity="0"><circle cx="290" cy="290" r="5" fill="#cfeaff"/><circle cx="276" cy="310" r="4" fill="#cfeaff"/></g>
 <g id="bufs"><rect x="60" y="330" width="40" height="80" rx="6" fill="#f08a7a" stroke="#14202e" stroke-width="3"/><text x="80" y="378" text-anchor="middle" font-size="16" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif">۴</text>
 <rect x="110" y="330" width="40" height="80" rx="6" fill="#9ad7a0" stroke="#14202e" stroke-width="3"/><text x="130" y="378" text-anchor="middle" font-size="16" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif">۷</text>
@@ -174,7 +180,7 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg" id="pg"></div></div>
 <p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
 </div>
-<a href="game.html#ph" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#2f9a6a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<a class="gcta" href="game.html#ph" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#2f9a6a;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 <script>
 (function(){
 'use strict';
@@ -230,8 +236,8 @@ function draw(step,p){
  if(step===1){var k=p<.33?0:(p<.66?1:2);var cols=['#9ad7a0','#f08a7a','#7fa0f0'];liq=cols[k];v=[7,4,10][k];var tt=(p*3)%1;ey=tt<.15?-70*(1-tt/.15):(tt>.85?-70*((tt-.85)/.15):0);var set=sg(tt,.15,.55);v=[7,4,10][k]+(1-set)*(k===0?.3:(k===1?-.4:.5));ps='کالیبره '+['۷','۴','۱۰'][k];lb='بافر '+['۷','۴','۱۰'][k];slope=p>.9?'۹۸٪':'-'}
  if(step===2){liq='#e8d27a';v=6.35;ey=p<.2?-70*(1-p/.2):0;var set=sg(p,.2,.6);v=6.35+(1-set)*.5;ps='اندازه‌گیری';lb='صبر کن عدد ثابت بشه'}
  if(step===3){liq='#f6efc0';ey=p<.4?0:-70*ease(sg(p,.4,.7));v=7;ps='ذخیره';lb=p<.6?'شستن':'تو محلول نگهدارنده';dr=1}
- el.setAttribute('transform','translate(0 '+ey+')');liqe.setAttribute('fill',liq);$('#drops').setAttribute('opacity',dr&&step===0?.9:0);
- $('#dsp').textContent=v.toFixed(2);$('#mv').textContent=(step===0||step===3)?'':ni.format(+((7-v)*59.16).toFixed(0))+' mV';$('#lab2').textContent=lb;
+ var off=ey+70;el.setAttribute('transform','translate(0 '+off+')');$('#cab').setAttribute('d','M200 90Q'+(262)+' '+(56+off*.5)+' 290 '+(112+off));liqe.setAttribute('fill',liq);$('#drops').setAttribute('opacity',dr&&step===0?.9:0);
+ $('#dsp').textContent=v.toFixed(2);$('#mv').textContent=(step===0||step===3)?'':Math.round((7-v)*59.16)+' mV';$('#lab2').textContent=lb;
  $('#vS').textContent=ps;$('#vP').textContent=step===0||step===3?'-':ni.format(+v.toFixed(2));$('#vT').textContent=ni.format(25);$('#vK').textContent=slope;
  chip('#cS',step===0?'bad':'ok',step===0?'تمیزکاری':'آماده');chip('#cP',step===1||step===2?'ok':'bad',step===1||step===2?'در حال خوندن':'-');chip('#cT',step>=1?'ok':'bad','دما ۲۵');chip('#cK',slope==='-'?'bad':'ok',slope==='-'?'کالیبره نشده':'خوبه');
 }
@@ -266,5 +272,5 @@ a.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script></body>
 </html>

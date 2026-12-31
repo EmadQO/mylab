@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>کابین ایمنی زیستی | LabDoor</title>
+<title>الایزا ریدر | LabDoor</title>
 <meta name="claude:search" content="صفحهٔ آموزشی فارسی الایزا (ELISA) و پلیت‌ریدر با انیمیشن ساندویچ آنتی‌بادی در ته چاهک: پوشش، نمونه، آنتی‌بادی دوم و رنگ‌گیری با TMB. با تغییر تعداد شستشو و زمان رنگ‌گیری می‌شه دید زمینه و سیگنال چطور تغییر می‌کنن.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,9 +120,15 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28p
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
-<script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><style id="uifix">
+.steps{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media (max-width:560px){.step{font-size:12.5px!important;padding:12px 3px 8px 2px!important}.step b{font-size:26px!important}}
+.gcta{transition:transform .25s ease,opacity .25s ease}
+.gcta.hide{transform:translate(-50%,160%)!important;opacity:0;pointer-events:none}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+</style></head>
 <body>
-<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<a href="index.html" style="position:absolute;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
 <div class="app">
 <div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
 <h1>الایزا ریدر</h1>
@@ -168,7 +174,7 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg" id="pg"></div></div>
 <p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
 </div>
-<a href="game.html#el" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#e2582f;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<a class="gcta" href="game.html#el" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#e2582f;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 <script>
 (function(){
 'use strict';
@@ -272,5 +278,5 @@ a.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script></body>
 </html>

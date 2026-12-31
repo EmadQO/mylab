@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>کابین ایمنی زیستی | LabDoor</title>
+<title>بن‌ماری و شیکر | LabDoor</title>
 <meta name="claude:search" content="صفحهٔ آموزشی فارسی بن‌ماری و شیکر انکوباتور با انیمیشن پر کردن آب، گرم کردن، گذاشتن لوله‌ها و ماندن. با تغییر دما و مدت می‌شه دید فعالیت نمونه چطور تغییر می‌کنه.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,9 +120,15 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28p
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
-<script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<style id="uifix">
+.steps{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media (max-width:560px){.step{font-size:12.5px!important;padding:12px 3px 8px 2px!important}.step b{font-size:26px!important}}
+.gcta{transition:transform .25s ease,opacity .25s ease}
+.gcta.hide{transform:translate(-50%,160%)!important;opacity:0;pointer-events:none}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+</style></head>
 <body>
-<a href="index.html" style="position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
+<a href="index.html" style="position:absolute;z-index:50;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f2a4a;border:1.5px solid #b5c6d6;font:600 14px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(15,42,74,.18)">آزمایشگاه ←</a>
 <div class="app">
 <div class="eyebrow"><i></i>دستگاه‌های آزمایشگاه</div>
 <h1>بن‌ماری و شیکر</h1>
@@ -134,12 +140,12 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <rect x="60" y="200" width="300" height="200" rx="12" fill="#cfd8e0" stroke="#14202e" stroke-width="5"/>
 <rect id="wat" x="68" y="390" width="284" height="0" fill="#6fc3e8" opacity=".85"/>
 <path id="coil" d="M85 380q22-16 44 0t44 0t44 0t44 0" stroke="#e2582f" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/>
-<rect x="100" y="160" width="220" height="8" rx="4" fill="#8d99a6" stroke="#14202e" stroke-width="2"/>
+<rect x="54" y="193" width="312" height="10" rx="5" fill="#8d99a6" stroke="#14202e" stroke-width="2"/>
 <g id="tubes"><rect x="124" y="164" width="22" height="130" rx="9" fill="#fff" fill-opacity=".8" stroke="#14202e" stroke-width="3"/><rect x="126" y="236" width="18" height="56" fill="#e8805a"/>
 <rect x="190" y="164" width="22" height="130" rx="9" fill="#fff" fill-opacity=".8" stroke="#14202e" stroke-width="3"/><rect x="192" y="236" width="18" height="56" fill="#e8805a"/>
 <rect x="256" y="164" width="22" height="130" rx="9" fill="#fff" fill-opacity=".8" stroke="#14202e" stroke-width="3"/><rect x="258" y="236" width="18" height="56" fill="#e8805a"/></g>
 <rect x="290" y="56" width="90" height="70" rx="8" fill="#14202e"/><text id="dsp" x="335" y="100" text-anchor="middle" font-size="24" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">25.0</text><text x="335" y="118" text-anchor="middle" font-size="10" fill="#9fb2c2" font-family="Silkscreen,monospace">°C</text>
-<g id="steam" opacity="0"><path d="M120 150q-8-14 0-28t0-28M200 150q-8-14 0-28t0-28M270 150q-8-14 0-28t0-28" stroke="#9fb2c2" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g id="steam" opacity="0"><path d="M166 186q-8-14 0-28t0-28M234 186q-8-14 0-28t0-28M304 186q-8-14 0-28t0-28" stroke="#9fb2c2" stroke-width="4" fill="none" stroke-linecap="round"/></g>
 <text id="lab1" x="210" y="432" text-anchor="middle" font-size="13" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
 <button class="play" id="play" type="button" aria-pressed="false">
 <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 4.5v15l13-7.5z"/></svg>
@@ -172,7 +178,7 @@ html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
 <div class="parts"><h3>اجزای دستگاه</h3><p class="pi">اسم بعضی قسمت‌ها عجیبه، اینجا ساده توضیحشون دادیم.</p><div class="pg" id="pg"></div></div>
 <p class="foot">این صفحه برای آموزشه. قبل از کار واقعی دستورالعمل و آموزش ایمنی آزمایشگاه خودتون رو دنبال کنید.</p>
 </div>
-<a href="game.html#wb" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#b5700f;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
+<a class="gcta" href="game.html#wb" style="position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#b5700f;color:#fff;font:800 15px Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(15,42,74,.3);white-space:nowrap">بازیِ این دستگاه تو Game Lab ←</a>
 <script>
 (function(){
 'use strict';
@@ -230,7 +236,7 @@ function draw(step,p){
  if(step===3){lvl=1;tmp=37;heat=1;ps='ماندن';lb='نگه می‌داریم تا زمان تموم شه'}
  var h=lvl*180;$('#wat').setAttribute('y',394-h);$('#wat').setAttribute('height',h);
  $('#tubes').setAttribute('transform','translate(0 '+(step===2?-120*tube:(step===3?0:-120))+')');
- $('#steam').setAttribute('opacity',heat*(tmp>30?.7:0));$('#coil').setAttribute('opacity',heat?.9:.3);
+ $('#tubes').setAttribute('opacity',step===2?Math.min(1,(1-tube)*4):(step===3?1:0));$('#steam').setAttribute('opacity',heat*(tmp>30?.7:0));$('#coil').setAttribute('opacity',heat?.9:.3);
  $('#dsp').textContent=tmp.toFixed(1);$('#lab1').textContent=lb;
  $('#vS').textContent=ps;$('#vL').textContent=ni.format(Math.round(lvl*100));$('#vT').textContent=ni.format(Math.round(tmp));$('#vH').textContent=heat?'روشن':'خاموش';
  chip('#cS',step===3?'ok':'bad',step===3?'پایدار':'در حال تنظیم');chip('#cL',lvl>.7?'ok':'bad',lvl>.7?'کافی':'کم');chip('#cT',step>=2?'ok':'bad',step>=2?'ثابت':'در حال تغییر');chip('#cH',heat?'ok':'bad',heat?'روشن':'خاموش');
@@ -266,5 +272,5 @@ a.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script></body>
 </html>
