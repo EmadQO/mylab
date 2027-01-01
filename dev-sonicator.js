@@ -31,14 +31,14 @@ function sonicator(b){
   mission.innerHTML='<b>شکستن سلول‌ها:</b> دکمهٔ «سونیکیشن» رو نگه دار تا سلول‌ها بشکنن (لیز ۱۰۰٪). ولی نمونه گرم می‌شه! دمای نمونه رو <b>زیر ۱۰°C</b> نگه دار: وقتی نزدیک ۸ شد دکمه رو رها کن تا تو یخ سرد بشه. عمق پروب هم تو بازهٔ سبز باشه، وگرنه کف می‌کنه.';
   var sv=mksv(300,170);sv.id='snS1';P1.svg=sv;E(sv,'rect',{x:0,y:0,width:300,height:170,fill:'#1d2b3a'});
   E(sv,'rect',{x:90,y:110,width:120,height:50,rx:6,fill:'#bfe6f5',opacity:.5,stroke:'#14202e','stroke-width':3});E(sv,'rect',{x:130,y:80,width:40,height:70,rx:6,fill:'#e8f4fa',stroke:'#14202e','stroke-width':3});
-  P1.liq=E(sv,'rect',{x:132,y:100,width:36,height:48,fill:'#f0b0c8'});E(sv,'rect',{x:147,y:10,width:6,height:60,fill:'#9aa7b3',stroke:'#14202e','stroke-width':2});P1.pr=E(sv,'rect',{x:145,y:70,width:10,height:30,fill:'#c4ccd4',stroke:'#14202e','stroke-width':2});P1.wv=E(sv,'path',{d:'',stroke:'#ffd84a','stroke-width':2,fill:'none'});
+  P1.liq=E(sv,'rect',{x:132,y:100,width:36,height:48,fill:'#f0b0c8'});P1.sh=E(sv,'rect',{x:147,y:10,width:6,height:60,fill:'#9aa7b3',stroke:'#14202e','stroke-width':2});P1.pr=E(sv,'rect',{x:145,y:70,width:10,height:30,fill:'#c4ccd4',stroke:'#14202e','stroke-width':2});P1.wv=E(sv,'path',{d:'',stroke:'#ffd84a','stroke-width':2,fill:'none'});
   P1.tx=TX(sv,60,24,'',12,'#fff');P1.tl=TX(sv,240,24,'',12,'#6ce0a0');art.appendChild(sv);
-  var w=el('div','','');w.style.cssText='text-align:center;margin:6px 0';var l=el('div','','عمق پروب (سبز: ۴۰ تا ۷۰)');var s=el('input','','');s.type='range';s.id='snD';s.min=0;s.max=100;s.value=55;s.style.width='85%';s.addEventListener('input',function(){P1.dep=+s.value;upd1()});w.appendChild(l);w.appendChild(s);body.appendChild(w);
+  var w=el('div','','');w.style.cssText='text-align:center;margin:6px 0';var l=el('div','','عمق پروب (سبز: ۴۰ تا ۷۰)');var s=el('input','','');s.type='range';s.dir='ltr';s.id='snD';s.min=0;s.max=100;s.value=55;s.style.width='85%';s.addEventListener('input',function(){P1.dep=+s.value;upd1()});w.appendChild(l);w.appendChild(s);body.appendChild(w);
   var b=el('button','btn go bigb','سونیکیشن (نگه دار)');b.id='snHold';b.type='button';b.addEventListener('pointerdown',function(e){if(S.mode==='l1'){P1.hold=true;e.preventDefault()}});['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){P1.hold=false})});body.appendChild(b);upd1();prog(0,100);hs.set('','')}
- function upd1(){P1.pr.setAttribute('y',40+P1.dep*.6);P1.svg.setAttribute('data-T',P1.T.toFixed(1));P1.svg.setAttribute('data-ly',P1.ly.toFixed(0));P1.tx.textContent='دما: '+fs(P1.T.toFixed(1))+'°C';P1.tl.textContent='لیز: '+fs(Math.round(P1.ly))+'٪'}
+ function upd1(){P1.pr.setAttribute('y',40+P1.dep*.6);P1.sh.setAttribute('height',30+P1.dep*.6);P1.svg.setAttribute('data-T',P1.T.toFixed(1));P1.svg.setAttribute('data-ly',P1.ly.toFixed(0));P1.tx.textContent='دما: '+fs(P1.T.toFixed(1))+'°C';P1.tl.textContent='لیز: '+fs(Math.round(P1.ly))+'٪'}
  function tk1(dt){if(P1.lock)return;
   if(P1.hold){if(P1.dep<40||P1.dep>70){mist(P1.dep<40?'پروب بالاست؛ نمونه کف می‌کنه و پروتئین‌ها دناتوره می‌شن.':'پروب به ته لوله خورده؛ لوله و نوک پروب آسیب می‌بینن.');P1.hold=false;return}
-   P1.T+=2.6*dt;P1.ly=Math.min(100,P1.ly+26*dt);P1.wv.setAttribute('d','M150 100q'+(Math.random()*10-5)+' 10 '+(Math.random()*10-5)+' 20');
+   P1.T+=2.6*dt;P1.ly=Math.min(100,P1.ly+26*dt);P1.wv.setAttribute('d','M150 '+(70+P1.dep*.6)+'q'+(Math.random()*10-5)+' 10 '+(Math.random()*10-5)+' 20');
    if(P1.T>10){mist('نمونه داغ شد (بالای ۱۰°C)! پروتئین‌ها دناتوره شدن. دوباره شروع کن.');P1.T=4;P1.ly=0;P1.hold=false}}
   else{P1.T=Math.max(4,P1.T-2*dt);P1.wv.setAttribute('d','')}
   P1.liq.setAttribute('fill',P1.ly>90?'#e8d8a0':'#f0b0c8');prog(Math.round(P1.ly),100);upd1();

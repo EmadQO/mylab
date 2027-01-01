@@ -1,0 +1,21 @@
+(function(){
+var DEV={"cf": {"f": "centrifuge.html", "fa": "سانتریفیوژ"}, "br": {"f": "bioreactor.html", "fa": "بیوراکتور"}, "ic": {"f": "incubator.html", "fa": "انکوباتور"}, "bs": {"f": "biosafety.html", "fa": "کابین ایمنی زیستی"}, "pc": {"f": "pcr.html", "fa": "ترموسایکلر (PCR)"}, "ac": {"f": "autoclave.html", "fa": "اتوکلاو"}, "ge": {"f": "gel.html", "fa": "الکتروفورز ژل"}, "mi": {"f": "microscope.html", "fa": "میکروسکوپ"}, "sp": {"f": "spectrophotometer.html", "fa": "اسپکتروفتومتر"}, "mp": {"f": "micropipette.html", "fa": "میکروپیپت"}, "el": {"f": "elisa.html", "fa": "الایزا ریدر"}, "fc": {"f": "flow.html", "fa": "فلوسایتومتر"}, "ba": {"f": "balance.html", "fa": "ترازو"}, "ph": {"f": "phmeter.html", "fa": "پی‌اچ متر"}, "fz": {"f": "freezer.html", "fa": "فریزر ۸۰-"}, "wb": {"f": "waterbath.html", "fa": "بن‌ماری و شیکر"}, "lh": {"f": "laminar.html", "fa": "هود لامینار"}, "ln": {"f": "lntank.html", "fa": "تانک نیتروژن مایع"}, "nd": {"f": "nanodrop.html", "fa": "نانودراپ"}, "gd": {"f": "geldoc.html", "fa": "ژل داک"}, "qp": {"f": "qpcr.html", "fa": "ریل‌تایم PCR"}, "iv": {"f": "inverted.html", "fa": "میکروسکوپ وارونه"}, "cc": {"f": "cellcounter.html", "fa": "شمارشگر سلول (نئوبار)"}, "ly": {"f": "lyophilizer.html", "fa": "فریزدرایر"}, "sn": {"f": "sonicator.html", "fa": "سونیکاتور"}, "wt": {"f": "westernblot.html", "fa": "وسترن بلات"}},RK={"pc": 1, "cf": 1, "br": 1, "nd": 1, "ph": 1, "ac": 1, "ge": 1, "wt": 1},ORDER=['mp','ph','ba','nd','pc','ge','cf','ic','wb','cc','iv','bs','lh','mi','sp','el','fc','ac','br','fz','ln','gd','qp','ly','sn','wt'];
+var box=document.getElementById('nextCard');if(!box)return;
+function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function fa(n){return Number(n).toLocaleString('fa')}
+var G=ls('labdoor-game-v1',{}),L=ls('labdoor-log-v1',[]),P=ls('labdoor-proto-v1',{}),played=0,full=0;
+ORDER.forEach(function(k){if(G[k]>0)played++;if(G[k]>=3)full++});
+var t,p,href,lab,second=null;
+var agg={};L.slice(-60).forEach(function(e){if(!e||!e.d||!DEV[e.d])return;var a=agg[e.d]||(agg[e.d]={n:0,s:0});a.n++;a.s+=+e.m||0});
+var weak=null,wv=0;Object.keys(agg).forEach(function(k){var a=agg[k],avg=a.s/a.n;if(a.n>=2&&avg>=3&&(G[k]||0)<3&&avg>wv){wv=avg;weak=k}});
+if(!played){t='از یه دستگاه ساده شروع کن';p='میکروپیپت پایهٔ تقریباً همهٔ آزمایش‌هاست. اول صفحهٔ آموزشی‌ش رو ببین، بعد بازیش کن.';href=DEV.mp.f;lab='برو سراغ میکروپیپت'}
+else if(weak){t='رو '+DEV[weak].fa+' هنوز اشتباه داری';p='تو بازی‌های اخیرت میانگین '+fa(Math.round(wv*10)/10)+' اشتباه داشتی. '+(RK[weak]?'یه کیس Lab Rescue دقیقاً دربارهٔ همین دستگاهه.':'یه دور دیگه بازیش کن.');if(RK[weak]){href='rescue.html';lab='برو Lab Rescue';second=['game.html#'+weak,'بازی دوباره']}else{href='game.html#'+weak;lab='بازی دوباره'}}
+else{var nx=ORDER.filter(function(k){return !(G[k]>0)})[0];
+ if(nx){t='دستگاه بعدی: '+DEV[nx].fa;p=fa(played)+' دستگاه رو تا اینجا بازی کردی. این یکی هنوز دست‌نخورده‌ست.';href='game.html#'+nx;lab='شروع بازی';second=[DEV[nx].f,'اول آموزشش']}
+ else if(!P.a||!P.b){t='وقتشه یه آزمایش کامل انجام بدی';p='همهٔ دستگاه‌ها رو بازی کردی. تو Protocol Mode اثر اشتباه هر مرحله رو روی مرحلهٔ بعد می‌بینی.';href='protocol.html';lab='برو Protocol Mode'}
+ else{var low=ORDER.filter(function(k){return (G[k]||0)<3})[0];if(low){t='ستارهٔ کامل '+DEV[low].fa+' رو بگیر';p='این دستگاه هنوز سه ستاره نشده.';href='game.html#'+low;lab='بازی دوباره'}else{t='همه‌چیز رو کامل کردی';p='کارنامه‌ت رو ببین و گواهی تکمیل تمرین‌هات رو ثبت کن.';href='passport.html';lab='کارنامه و گواهی'}}}
+box.innerHTML='<div class="nx"><small>قدم بعدیت</small><b></b><p></p><div class="nxr"><a class="nxb"></a></div></div>';
+var q=box.firstChild;q.querySelector('b').textContent=t;q.querySelector('p').textContent=p;var a=q.querySelector('.nxb');a.href=href;a.textContent=lab+' ←';
+var r=q.querySelector('.nxr');function ln(h,x){var e=document.createElement('a');e.className='nxl';e.href=h;e.textContent=x;r.appendChild(e)}
+if(second)ln(second[0],second[1]);ln('daily.html','چالش امروز');
+})();

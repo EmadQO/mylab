@@ -266,6 +266,7 @@ html,body,#game,#game *{touch-action:manipulation;-webkit-tap-highlight-color:tr
 @keyframes rmb{50%{transform:translate(-50%,4px)}}
 #roomMore[hidden]{display:none!important}
 .hint:has(span:empty) i{visibility:hidden}
+#rq{position:fixed;inset:auto 0 0 0;z-index:30;display:flex;gap:8px;justify-content:center;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}#rq>button{pointer-events:auto;font:700 13.5px Vazirmatn,Tahoma,sans-serif;background:#fff;color:#14202e;border:3px solid #14202e;box-shadow:0 3px 0 #14202e;border-radius:12px;padding:8px 14px;cursor:pointer}#rq>button[hidden]{display:none}#rqSheet{pointer-events:auto;position:fixed;inset:0;background:rgba(10,18,28,.78);padding:16px;overflow:auto;z-index:31}#rqSheet[hidden]{display:none}.rqh{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:12px;font:700 16px Vazirmatn,Tahoma,sans-serif}.rqh button{background:#fff;border:3px solid #14202e;border-radius:10px;font-size:16px;padding:2px 10px}.rqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.rqg button{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff;color:#14202e;border:3px solid #14202e;border-radius:12px;padding:10px;font:700 13.5px Vazirmatn,Tahoma,sans-serif;cursor:pointer}.rqg i{font-style:normal;color:#d99a1c;letter-spacing:1px;font-size:12px}
 </style>
 <div id="game" dir="rtl" lang="fa">
 <div class="top">
@@ -511,7 +512,7 @@ $('#avBtn').addEventListener('click',openChooser);
 /* ---------- walking & opening ---------- */
 var AISLE=180,curX=180,curY=780,busy=false,curLab=null,pendingGo=null;
 function walkTo(x,y,cb){
- var w=$('#walker'),d=Math.abs(x-curX)+Math.abs(y-curY),dur=reduce?0:Math.max(.25,d/105);
+ var w=$('#walker'),d=Math.abs(x-curX)+Math.abs(y-curY),dur=reduce?0:(d<=120?Math.max(.25,d/105):0.9+(d-120)/1100);
  w.style.transitionDuration=dur+'s';w.classList.add('walking');
  w.style.transform='translate('+x+'px,'+y+'px)';curX=x;curY=y;
  follow(dur*1000+500);setTimeout(function(){w.classList.remove('walking');cb()},dur*1000+40);
@@ -523,21 +524,36 @@ function follow(ms){
  (function f(now){var dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
   var r=w.getBoundingClientRect(),q=W.getBoundingClientRect();
   var tgt=r.top+r.height/2-q.top+W.scrollTop-q.height*.5;tgt=Math.max(0,Math.min(W.scrollHeight-W.clientHeight,tgt));
-  camY+=(tgt-camY)*(1-Math.exp(-dt*2.2));
+  camY+=(tgt-camY)*(1-Math.exp(-dt*4.5));
   W.scrollTop=camY;
   if(now<end)camRaf=requestAnimationFrame(f)})(performance.now());
 }
 function moreHint(){var W=$('#roomWrap'),m=$('#roomMore'),u=$('#roomLess');if(!m)return;var sc=W.scrollHeight>W.clientHeight+8;m.hidden=screen!=='room'||!sc||W.scrollTop+W.clientHeight>=W.scrollHeight-24;u.hidden=screen!=='room'||!sc||W.scrollTop<=24}
-function go(id){
- if(busy)return;busy=true;var s=curLab.devs[id];
- walkTo(AISLE,s.y,function(){walkTo(AISLE+16*s.side,s.y,function(){
-  setTimeout(function(){busy=false;openBench(id)},reduce?0:220)})});
+var tok=0,lastId=null;
+function go(id,fast){
+ if(busy&&!fast)return;busy=true;lastId=id;var t=++tok,s=curLab.devs[id],W=$('#roomWrap'),w=$('#walker');
+ function fin(ms){setTimeout(function(){if(t!==tok)return;busy=false;rqShow(false);openBench(id)},ms)}
+ if(fast){cancelAnimationFrame(camRaf);w.classList.remove('walking');w.style.transitionDuration='0s';curX=AISLE+16*s.side;curY=s.y;w.style.transform='translate('+curX+'px,'+curY+'px)';
+  var r=W.querySelector('svg').getBoundingClientRect().height/870;W.scrollTop=Math.max(0,s.y*r-W.clientHeight*.5);fin(reduce?0:180);return}
+ rqShow(true);
+ walkTo(AISLE,s.y,function(){if(t!==tok)return;walkTo(AISLE+16*s.side,s.y,function(){if(t!==tok)return;fin(reduce?0:220)})});
+}
+function rqShow(on){var b=document.getElementById('rqSkip');if(b)b.hidden=!on}
+function mkQuick(){
+ var o=document.getElementById('rq');if(o)o.remove();var W=$('#roomWrap'),d=curLab.devs,ids=Object.keys(d).filter(function(k){return d[k].n});
+ var q=document.createElement('div');q.id='rq';
+ q.innerHTML='<button type="button" id="rqSkip" hidden>رد شو ⏭</button><button type="button" id="rqList">فهرست دستگاه‌ها</button><div id="rqSheet" hidden><div class="rqh"><b>برو سراغ دستگاه</b><button type="button" id="rqX" aria-label="بستن">✕</button></div><div class="rqg">'+ids.map(function(k){var n=save[k]||0;return '<button type="button" data-k="'+k+'"><span>'+d[k].n+'</span><i>'+'★'.repeat(n)+'☆'.repeat(3-n)+'</i></button>'}).join('')+'</div></div>';
+ document.body.appendChild(q);
+ $('#rqList').onclick=function(){$('#rqSheet').hidden=false};$('#rqX').onclick=function(){$('#rqSheet').hidden=true};
+ $('#rqSkip').onclick=function(){if(lastId)go(lastId,true)};
+ $('#rqSheet').onclick=function(e){var b=e.target.closest('button[data-k]');if(b){$('#rqSheet').hidden=true;go(b.getAttribute('data-k'),true)}};
+ var Bn=$('#bench');function vis(){q.style.display=(W.hidden||Bn.classList.contains('on')||$('#result').classList.contains('on'))?'none':''}vis();var mo=new MutationObserver(vis);mo.observe(W,{attributes:true,attributeFilter:['hidden']});mo.observe(Bn,{attributes:true,attributeFilter:['class']});mo.observe($('#result'),{attributes:true,attributeFilter:['class']});
 }
 function wireRoom(){
- var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
+ mkQuick();var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
  var x=$('#hotExit');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
 }
-var VER='41',loading={};
+var VER='42',loading={};
 function loadJS(src,cb){
  if(loading[src]){loading[src].push(cb);return}loading[src]=[cb];
  var s=document.createElement('script');s.src=src+'?v='+VER;

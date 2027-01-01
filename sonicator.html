@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سونیکاتور | LabDoor</title>
 <meta name="claude:search" content="صفحهٔ آموزشی فارسی سونیکاتور پروبی با انیمیشن لیز سلول، کاویتاسیون، پالس و یخ و برش DNA. با تغییر دامنه و زمان پالس دما و لیز رو می‌شه دید.">
@@ -120,7 +120,7 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 4px;height:28p
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.cta-try{transition:none}}
 html{touch-action:manipulation}button,a,input{touch-action:manipulation}</style>
-<script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><style id="uifix">
+<style id="uifix">
 .steps{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 @media (max-width:560px){.step{font-size:12.5px!important;padding:12px 3px 8px 2px!important}.step b{font-size:26px!important}}
 .gcta{transition:transform .25s ease,opacity .25s ease}
@@ -140,9 +140,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 <rect x="60" y="70" width="140" height="300" rx="12" fill="#e2d6f2" stroke="#14202e" stroke-width="5"/>
 <rect x="215" y="90" width="150" height="110" rx="10" fill="#14202e"/><text id="scr" x="290" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#6ce0a0" font-family="Silkscreen,monospace">READY</text>
 <rect x="240" y="220" width="100" height="40" rx="8" fill="#8a5ac8" stroke="#14202e" stroke-width="4"/>
-<g id="prb"><rect x="126" y="90" width="12" height="130" fill="#9aa7b3" stroke="#14202e" stroke-width="3"/><rect x="122" y="220" width="20" height="10" fill="#c4ccd4" stroke="#14202e" stroke-width="3"/></g>
-<rect x="90" y="270" width="110" height="80" rx="10" fill="#bfe6f5" opacity=".6" stroke="#14202e" stroke-width="4"/>
-<rect x="116" y="244" width="48" height="96" rx="8" fill="#e8f4fa" stroke="#14202e" stroke-width="4"/><rect id="liq" x="120" y="270" width="40" height="66" fill="#f0b0c8"/>
+<g id="prb"><rect x="124" y="60" width="12" height="202" fill="#9aa7b3" stroke="#14202e" stroke-width="3"/><rect x="120" y="262" width="20" height="10" fill="#c4ccd4" stroke="#14202e" stroke-width="3"/></g>
+<rect x="114" y="70" width="32" height="18" rx="5" fill="#14202e"/>
+<rect x="75" y="270" width="110" height="80" rx="10" fill="#bfe6f5" opacity=".6" stroke="#14202e" stroke-width="4"/>
+<rect x="106" y="244" width="48" height="96" rx="8" fill="#e8f4fa" stroke="#14202e" stroke-width="4"/><rect id="liq" x="110" y="270" width="40" height="66" fill="#f0b0c8"/>
 <path id="wv" d="" stroke="#ffd84a" stroke-width="3" fill="none"/>
 <text id="lab1" x="210" y="410" text-anchor="middle" font-size="14" font-weight="800" fill="#14202e" font-family="Vazirmatn,Tahoma,sans-serif"></text></svg>
 <button class="play" id="play" type="button" aria-pressed="false">
@@ -231,10 +232,10 @@ function draw(step,p){
  var pr=0,wv='',lb='',scr='READY',tp='-',ly='-',liq='#f0b0c8',lc=.7;
  if(step===0){lb='نمونه روی یخ';scr='SETUP';tp='۴'}
  if(step===1){pr=ease(sg(p,.1,.9));lb='پروب پایین می‌ره';scr='PROBE';tp='۴'}
- if(step===2){pr=1;scr='PULSE';lb='کاویتاسیون';var d='M130 232';for(var i=0;i<6;i++)d+='q'+((i%2?6:-6)*Math.sin(p*60))+' 6 0 12';wv=d;tp=String(4+Math.round(p*6));ly=String(Math.round(p*60))+'٪'}
+ if(step===2){pr=1;scr='PULSE';lb='کاویتاسیون';var d='M130 274';for(var i=0;i<4;i++)d+='q'+((i%2?6:-6)*Math.sin(p*60))+' 6 0 12';wv=d;tp=String(4+Math.round(p*6));ly=String(Math.round(p*60))+'٪'}
  if(step===3){pr=1;scr='REST';lb='استراحت روی یخ';tp=String(10-Math.round(p*6));ly='۶۰٪'}
  if(step===4){pr=1;scr='DONE';lb='لیزات شفاف';tp='۵';ly='۹۵٪';liq='#e8d8a0'}
- $('#prb').setAttribute('transform','translate(0 '+((1-pr)*-50)+')');$('#wv').setAttribute('d',wv);$('#liq').setAttribute('fill',liq);$('#scr').textContent=scr;$('#lab1').textContent=lb;
+ $('#prb').setAttribute('transform','translate(0 '+((1-pr)*-30)+')');$('#wv').setAttribute('d',wv);$('#liq').setAttribute('fill',liq);$('#scr').textContent=scr;$('#lab1').textContent=lb;
  $('#vS').textContent=['نمونه','پروب','پالس','استراحت','نتیجه'][step];$('#vT').textContent=ni.format(+tp)==='NaN'?tp:ni.format(+tp);$('#vL').textContent=ly;$('#vA').textContent=step>=1?'۴۰٪':'-';
  chip('#cS','ok','فعال');chip('#cT',tp==='-'?'bad':(+tp>10?'bad':'ok'),tp==='-'?'هنوز نه':'ثبت شد');chip('#cL',ly==='-'?'bad':'ok',ly==='-'?'هنوز نه':'در حال لیز');chip('#cA',step>=1?'ok':'bad',step>=1?'تنظیم':'هنوز نه');
 }
@@ -269,5 +270,5 @@ a.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script></body>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script id="uifixjs">(function(){var a=document.querySelector('.gcta');if(!a)return;var y=window.pageYOffset,t=false;function f(){var n=window.pageYOffset,d=n-y,end=n+innerHeight>=document.documentElement.scrollHeight-80;if(n<80||end||d<-6)a.classList.remove('hide');else if(d>6)a.classList.add('hide');y=n;t=false}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true})})()</script></body>
 </html>
