@@ -1,2 +1,2 @@
-// آدرس API رو بعد از راه‌اندازی سرور اینجا بنویس، مثلاً https://labdoor-api.USER.workers.dev
-window.LD_API='https://labdoor-api.emadghorbani1383.workers.dev';
+// روی labdoor.ir از مسیر /api (بدون workers.dev) و جاهای دیگه از آدرس اصلی ورکر
+window.LD_API=(location.hostname==='labdoor.ir'||location.hostname==='www.labdoor.ir')?'/api':'https://labdoor-api.emadghorbani1383.workers.dev';

@@ -512,7 +512,7 @@ $('#avBtn').addEventListener('click',openChooser);
 /* ---------- walking & opening ---------- */
 var AISLE=180,curX=180,curY=780,busy=false,curLab=null,pendingGo=null;
 function walkTo(x,y,cb){
- var w=$('#walker'),d=Math.abs(x-curX)+Math.abs(y-curY),dur=reduce?0:(d<=120?Math.max(.25,d/105):0.9+(d-120)/1100);
+ var w=$('#walker'),d=Math.abs(x-curX)+Math.abs(y-curY),dur=reduce?0:Math.max(.3,.25+d/440);
  w.style.transitionDuration=dur+'s';w.classList.add('walking');
  w.style.transform='translate('+x+'px,'+y+'px)';curX=x;curY=y;
  follow(dur*1000+500);setTimeout(function(){w.classList.remove('walking');cb()},dur*1000+40);
@@ -553,7 +553,7 @@ function wireRoom(){
  mkQuick();var d=curLab.devs;Object.keys(d).forEach(function(id){var e=$('#'+d[id].hot);if(!e)return;e.addEventListener('click',function(){go(id)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(id)}})});
  var x=$('#hotExit');function out(){showScreen('lobby')}x.addEventListener('click',out);x.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();out()}});
 }
-var VER='42',loading={};
+var VER='46',loading={};
 function loadJS(src,cb){
  if(loading[src]){loading[src].push(cb);return}loading[src]=[cb];
  var s=document.createElement('script');s.src=src+'?v='+VER;
@@ -590,7 +590,7 @@ function frame(now){
  raf=requestAnimationFrame(frame);
 }
 function openBench(id){
- var d=curLab.devs[id];
+ var d=curLab.devs[id];window.__dev=id;
  function run(){gateOff();gateNorm='';benchT=performance.now();$('#roomMore').hidden=true;$('#roomLess').hidden=true;var b=$('#bench');b.textContent='';b.className='on '+id;b.scrollTop=0;curApp=LD.dev[id](b);lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
  if(LD.dev[id]){run();return}
  showLdg('در حال بارگذاری دستگاه…');loadJS(d.f,function(ok){hideLdg();if(ok&&LD.dev[id])run();else toast('بارگذاری نشد. اینترنتت رو چک کن')});

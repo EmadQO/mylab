@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="fa" dir="rtl"><head><script id="thm">try{var _t=localStorage.getItem("labdoor-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script><meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>واژه‌نامه | LabDoor</title>
 <meta name="claude:search" content="واژه‌نامهٔ فارسی و انگلیسی اجزای دستگاه‌های آزمایشگاه با جستجو. هر واژه به صفحهٔ دستگاه و بازی‌اش وصل می‌شه.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -41,4 +41,4 @@ function norm(s){return s.toLowerCase().replace(/[ي]/g,'ی').replace(/[ك]/g,'�
 function draw(){var t=norm(q.value.trim()),r=G.filter(function(g){return !t||norm(g.fa+' '+g.en+' '+g.d+' '+DEV[g.k].fa).indexOf(t)>-1});
 cnt.textContent=fa(r.length)+' واژه از '+fa(G.length);
 list.innerHTML=r.slice(0,150).map(function(g){return '<div class="card"><div class="row" style="justify-content:space-between"><b>'+esc(g.fa)+'</b><span dir="ltr" class="sm">'+esc(g.en)+'</span></div><div>'+esc(g.d)+'</div><div class="row" style="margin-top:6px"><span class="pill">'+esc(DEV[g.k].fa)+'</span><a href="'+DEV[g.k].f+'">صفحهٔ دستگاه</a><a href="game.html#'+g.k+'">بازی‌اش</a></div></div>'}).join('')+(r.length>150?'<p class="sm">بقیه رو با جستجو پیدا کن.</p>':'')}
-q.addEventListener('input',draw);draw();</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>
+q.addEventListener('input',draw);draw();</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script src="lang.js"></script></body></html>

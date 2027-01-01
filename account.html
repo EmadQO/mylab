@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="fa" dir="rtl"><head><script id="thm">try{var _t=localStorage.getItem("labdoor-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script><meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب کاربری | LabDoor</title>
 <meta name="claude:search" content="ورود و ثبت‌نام در LabDoor برای ذخیرهٔ پیشرفت روی سرور و ثبت گواهی قابل بررسی.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -52,4 +52,4 @@ function draw(){
  document.getElementById('af').onsubmit=function(ev){ev.preventDefault();var b={username:document.getElementById('un').value,password:document.getElementById('pw').value};
   if(reg){b.name=document.getElementById('nm2').value;b.email=document.getElementById('em').value;b.phone=document.getElementById('ph').value}
   show('صبر کن...');LDSync.auth(reg?'/register':'/login',b).then(function(){LDSync.badge();draw()}).catch(function(e){show(e.message,1)})}}
-draw();</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>
+draw();</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script src="lang.js"></script></body></html>

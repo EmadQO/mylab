@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="fa" dir="rtl"><head><script id="thm">try{var _t=localStorage.getItem("labdoor-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script><meta charset="utf-8"><script src="config.js"></script><script src="sync.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Protocol Mode | LabDoor</title>
 <meta name="claude:search" content="پروتکل‌های چنددستگاهی: یه آزمایش کامل رو مرحله به مرحله انجام بده و اثر هر مرحله رو روی بعدی ببین.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -190,4 +190,4 @@ function run(pr){var S={},i=0,pts=[],n=pr.steps.length;
   v.innerHTML='<div class="card" style="border-color:var(--good)"><b style="color:var(--good)">پروتکل تموم شد!</b><div>'+stars(s)+'</div><div class="sm">'+fa(t)+' امتیاز از ۱۲</div><div class="tw"><table>'+pr.steps.map(function(x,j){return '<tr><td>'+esc(x[0])+'</td><td>'+stars(pts[j])+'</td></tr>'}).join('')+'</table></div><div class="row" style="margin-top:10px"><button class="btn" data-i="'+PROTOS.indexOf(pr)+'">دوباره</button><button class="btn alt" id="hm">همهٔ پروتکل‌ها</button></div></div><div class="card"><b>دستگاه‌های این پروتکل</b><div class="row" style="margin-top:8px">'+pr.devs.map(function(k){return '<a class="pill" style="text-decoration:none" href="game.html#'+k+'">بازی '+esc(DEV[k].fa)+'</a>'}).join('')+'</div></div>'}
  frame()}
 home();
-</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>
+</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script src="lang.js"></script></body></html>
