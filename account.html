@@ -51,5 +51,5 @@ function draw(){
  document.getElementById('t1').onclick=function(){mode='in';draw()};document.getElementById('t2').onclick=function(){mode='up';draw()};
  document.getElementById('af').onsubmit=function(ev){ev.preventDefault();var b={username:document.getElementById('un').value,password:document.getElementById('pw').value};
   if(reg){b.name=document.getElementById('nm2').value;b.email=document.getElementById('em').value;b.phone=document.getElementById('ph').value}
-  show('صبر کن...');LDSync.auth(reg?'/register':'/login',b).then(function(){LDSync.badge();draw()}).catch(function(e){show(e.message,1)})}}
+  show('صبر کن...');LDSync.auth(reg?'/register':'/login',b).then(function(){LDSync.badge();draw();if(LDSync.syncErr)show('وارد شدی ✓ ولی همگام‌سازی پیشرفت انجام نشد. چند لحظه بعد دکمهٔ «همگام‌سازی» رو بزن.',1)}).catch(function(e){show(e.message,1)})}}
 draw();</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js").catch(function(){})</script><script src="lang.js"></script></body></html>
