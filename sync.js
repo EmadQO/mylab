@@ -3,7 +3,7 @@ function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catc
 function lw(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var TK='labdoor-token-v1',UK='labdoor-user-v1',last='';
 function api(m,p,b){if(!window.LD_API)return Promise.reject(new Error('سرور وصل نشده'));var h={'content-type':'application/json'},t=localStorage.getItem(TK);if(t)h.authorization='Bearer '+t;
- return fetch(window.LD_API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'خطا');return j})},function(){throw new Error('به سرور وصل نشد')})}
+ var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},10000):0;return fetch(window.LD_API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined,signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(tm);return r},function(e){clearTimeout(tm);throw e}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'خطا');return j})},function(){throw new Error('به سرور وصل نشد')})}
 function collect(){return {save:ls('labdoor-game-v1',{}),log:ls('labdoor-log-v1',[]),rescue:ls('labdoor-rescue-v1',{}),proto:ls('labdoor-proto-v1',{}),notes:ls('labdoor-notes-v1',{}),name:localStorage.getItem('labdoor-name-v1')?ls('labdoor-name-v1',''):'',char:ls('labdoor-char-v2',null)}}
 function mx(a,b){var o={},k;a=a||{};b=b||{};for(k in a)o[k]=a[k];for(k in b)o[k]=Math.max(+o[k]||0,+b[k]||0);return o}
 function merge(a,b){b=b||{};var seen={},L=[];(a.log||[]).concat(b.log||[]).forEach(function(l){var k=l.t+'|'+l.d;if(!seen[k]){seen[k]=1;L.push(l)}});L.sort(function(x,y){return x.t-y.t});
